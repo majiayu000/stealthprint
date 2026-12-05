@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T23:09:59.293562+00:00",
+  "checked_at": "2026-12-05T04:20:21.593500+00:00",
   "events": [
     {
       "after": {
@@ -227669,12 +227669,2325 @@
       "observed_at": "2026-12-04T23:09:59.293562+00:00",
       "published_at": null,
       "source_id": "models-dev"
+    },
+    {
+      "after": null,
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": "chatml",
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Qwen"
+        },
+        "canonical_slug": "anthracite-org/magnum-v4-72b",
+        "context_length": 32768,
+        "expiration_date": null,
+        "name": "Magnum v4 72B",
+        "pricing": {
+          "completion": "0.000005",
+          "input_cache_read": "0.0000025",
+          "prompt": "0.0000025"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "top_a",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/anthracite-org/magnum-v4-72b"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "anthracite-org/magnum-v4-72b",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "f4f4cb44f26eb2c695bf7629",
+      "kind": "missing",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "DeepSeek"
+        },
+        "canonical_slug": "deepseek/deepseek-v3.2-20251201",
+        "context_length": 163840,
+        "expiration_date": null,
+        "name": "DeepSeek: DeepSeek V3.2",
+        "pricing": {
+          "completion": "0.0000008",
+          "input_cache_read": "0.00000014",
+          "prompt": "0.000000259"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/deepseek/deepseek-v3.2"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "DeepSeek"
+        },
+        "canonical_slug": "deepseek/deepseek-v3.2-20251201",
+        "context_length": 163840,
+        "expiration_date": null,
+        "name": "DeepSeek: DeepSeek V3.2",
+        "pricing": {
+          "completion": "0.00000038",
+          "input_cache_read": "0.00000013",
+          "prompt": "0.00000026"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/deepseek/deepseek-v3.2"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "deepseek/deepseek-v3.2",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "1f2ae069b57177ae47f62368",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "DeepSeek"
+        },
+        "canonical_slug": "deepseek/deepseek-v4-flash-20260423",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "DeepSeek: DeepSeek V4 Flash 0423",
+        "pricing": {
+          "completion": "0.00000018",
+          "input_cache_read": "0.000000018",
+          "prompt": "0.00000009"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/deepseek/deepseek-v4-flash"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "DeepSeek"
+        },
+        "canonical_slug": "deepseek/deepseek-v4-flash-20260423",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "DeepSeek: DeepSeek V4 Flash 0423",
+        "pricing": {
+          "completion": "0.00000018",
+          "input_cache_read": "0.000000018",
+          "prompt": "0.00000009"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_a",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/deepseek/deepseek-v4-flash"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "deepseek/deepseek-v4-flash",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "f87a6bc2f5deebbb9fadd525",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "DeepSeek"
+        },
+        "canonical_slug": "deepseek/deepseek-v4-flash-20260731",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "DeepSeek: DeepSeek V4 Flash 0731",
+        "pricing": {
+          "completion": "0.00000027",
+          "input_cache_read": "0.000000035",
+          "prompt": "0.0000000458"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/deepseek/deepseek-v4-flash-0731"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "DeepSeek"
+        },
+        "canonical_slug": "deepseek/deepseek-v4-flash-20260731",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "DeepSeek: DeepSeek V4 Flash 0731",
+        "pricing": {
+          "completion": "0.00000027",
+          "input_cache_read": "0.000000035",
+          "prompt": "0.0000000458"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_a",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/deepseek/deepseek-v4-flash-0731"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "deepseek/deepseek-v4-flash-0731",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "1a971aef14f54c7fc7c33351",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "DeepSeek"
+        },
+        "canonical_slug": "deepseek/deepseek-v4-pro-20260423",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "DeepSeek: DeepSeek V4 Pro 0423",
+        "pricing": {
+          "completion": "0.0000015851",
+          "input_cache_read": "0.00000023",
+          "prompt": "0.00000049362"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/deepseek/deepseek-v4-pro"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "DeepSeek"
+        },
+        "canonical_slug": "deepseek/deepseek-v4-pro-20260423",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "DeepSeek: DeepSeek V4 Pro 0423",
+        "pricing": {
+          "completion": "0.000001578",
+          "input_cache_read": "0.00000022",
+          "prompt": "0.00000063558"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/deepseek/deepseek-v4-pro"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "deepseek/deepseek-v4-pro",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "1937a922dd0bcb58b8fb4e35",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "DeepSeek"
+        },
+        "canonical_slug": "deepseek/deepseek-v4.1-flash-20260910",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "DeepSeek: DeepSeek V4.1 Flash",
+        "pricing": {
+          "completion": "0.00000048",
+          "input_cache_read": "0.000000018",
+          "prompt": "0.0000000503"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "DeepSeek"
+        },
+        "canonical_slug": "deepseek/deepseek-v4.1-flash-20260910",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "DeepSeek: DeepSeek V4.1 Flash",
+        "pricing": {
+          "completion": "0.00000048",
+          "input_cache_read": "0.000000018",
+          "prompt": "0.0000000503"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_a",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "deepseek/deepseek-v4.1-flash",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "39c489e8e4cdd101b318b301",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": "alpaca",
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Llama2"
+        },
+        "canonical_slug": "gryphe/mythomax-l2-13b",
+        "context_length": 4096,
+        "expiration_date": null,
+        "name": "MythoMax 13B",
+        "pricing": {
+          "completion": "0.00000011",
+          "prompt": "0.00000008"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "presence_penalty",
+          "repetition_penalty",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/gryphe/mythomax-l2-13b"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": "alpaca",
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Llama2"
+        },
+        "canonical_slug": "gryphe/mythomax-l2-13b",
+        "context_length": 8192,
+        "expiration_date": null,
+        "name": "MythoMax 13B",
+        "pricing": {
+          "completion": "0.0000005",
+          "input_cache_read": "0.0000002",
+          "prompt": "0.0000003"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "top_a",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/gryphe/mythomax-l2-13b"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "gryphe/mythomax-l2-13b",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "f473c8012c8bcfdc9d078fc6",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": null,
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": "alpaca",
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Llama2"
+        },
+        "canonical_slug": "mancer/weaver",
+        "context_length": 8000,
+        "expiration_date": null,
+        "name": "Mancer: Weaver (alpha)",
+        "pricing": {
+          "completion": "0.0000005",
+          "input_cache_read": "0.0000003",
+          "prompt": "0.0000003"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "temperature",
+          "top_a",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/mancer/weaver"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "mancer/weaver",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "f8a4b176132a34e66a64eda1",
+      "kind": "missing",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video",
+            "file",
+            "audio"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file+audio+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "meta/muse-wonder-20261012",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "Meta: Muse Wonder",
+        "pricing": {
+          "completion": "0.00002",
+          "input_cache_read": "0.0000002",
+          "prompt": "0.000004",
+          "web_search": "0.0025"
+        },
+        "supported_parameters": [
+          "include_reasoning",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/meta/muse-wonder"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video",
+            "file",
+            "audio"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file+audio+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "meta/muse-wonder-20261012",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "Meta: Muse Wonder",
+        "pricing": {
+          "completion": "0.00002",
+          "input_cache_read": "0.0000002",
+          "prompt": "0.000004"
+        },
+        "supported_parameters": [
+          "include_reasoning",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/meta/muse-wonder"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "meta/muse-wonder",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "2b296f479e4a24ea23f8668f",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "minimax/minimax-m3.1-flash-20261019",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "MiniMax: MiniMax M3.1 Flash",
+        "pricing": {
+          "completion": "0.0000006",
+          "input_cache_read": "0.000000015",
+          "overrides": [
+            {
+              "completion": "0.0000003",
+              "input_cache_read": "0.0000000075",
+              "prompt": "0.000000075",
+              "utc_end": 100,
+              "utc_start": 1500
+            },
+            {
+              "completion": "0.0000006",
+              "input_cache_read": "0.000000015",
+              "prompt": "0.00000015",
+              "utc_end": 1500,
+              "utc_start": 100
+            }
+          ],
+          "prompt": "0.00000015"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/minimax/minimax-m3.1-flash"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "minimax/minimax-m3.1-flash-20261019",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "MiniMax: MiniMax M3.1 Flash",
+        "pricing": {
+          "completion": "0.0000003",
+          "input_cache_read": "0.0000000075",
+          "overrides": [
+            {
+              "completion": "0.0000003",
+              "input_cache_read": "0.0000000075",
+              "prompt": "0.000000075",
+              "utc_end": 100,
+              "utc_start": 1500
+            },
+            {
+              "completion": "0.0000006",
+              "input_cache_read": "0.000000015",
+              "prompt": "0.00000015",
+              "utc_end": 1500,
+              "utc_start": 100
+            }
+          ],
+          "prompt": "0.000000075"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/minimax/minimax-m3.1-flash"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "minimax/minimax-m3.1-flash",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "39a1b498111d9bf6ef6e879d",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "audio",
+            "file",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file+audio+video->text+image",
+          "output_modalities": [
+            "text",
+            "image"
+          ],
+          "tokenizer": "Router"
+        },
+        "canonical_slug": "openrouter/auto-beta",
+        "context_length": 2000000,
+        "expiration_date": null,
+        "name": "Auto Router (Beta)",
+        "pricing": {
+          "completion": "-1",
+          "prompt": "-1"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "strict_tool_schemas",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p",
+          "verbosity"
+        ],
+        "url": "https://openrouter.ai/openrouter/auto-beta"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "audio",
+            "file",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file+audio+video->text+image",
+          "output_modalities": [
+            "text",
+            "image"
+          ],
+          "tokenizer": "Router"
+        },
+        "canonical_slug": "openrouter/auto-beta",
+        "context_length": 2000000,
+        "expiration_date": null,
+        "name": "Auto Router (Beta)",
+        "pricing": {
+          "completion": "-1",
+          "prompt": "-1"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "strict_tool_schemas",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_a",
+          "top_k",
+          "top_logprobs",
+          "top_p",
+          "verbosity"
+        ],
+        "url": "https://openrouter.ai/openrouter/auto-beta"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "openrouter/auto-beta",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "8cb3632da12b8b81b14ccedb",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "audio",
+            "file",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file+audio+video->text+image",
+          "output_modalities": [
+            "text",
+            "image"
+          ],
+          "tokenizer": "Router"
+        },
+        "canonical_slug": "openrouter/auto-code",
+        "context_length": 2000000,
+        "expiration_date": null,
+        "name": "Auto Code",
+        "pricing": {
+          "completion": "-1",
+          "prompt": "-1"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "strict_tool_schemas",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p",
+          "verbosity"
+        ],
+        "url": "https://openrouter.ai/openrouter/auto-code"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "audio",
+            "file",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file+audio+video->text+image",
+          "output_modalities": [
+            "text",
+            "image"
+          ],
+          "tokenizer": "Router"
+        },
+        "canonical_slug": "openrouter/auto-code",
+        "context_length": 2000000,
+        "expiration_date": null,
+        "name": "Auto Code",
+        "pricing": {
+          "completion": "-1",
+          "prompt": "-1"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "strict_tool_schemas",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_a",
+          "top_k",
+          "top_logprobs",
+          "top_p",
+          "verbosity"
+        ],
+        "url": "https://openrouter.ai/openrouter/auto-code"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "openrouter/auto-code",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "953fcda199a42493993a8451",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Router"
+        },
+        "canonical_slug": "openrouter/pareto-code",
+        "context_length": 2000000,
+        "expiration_date": null,
+        "name": "Pareto Code Router",
+        "pricing": {
+          "completion": "-1",
+          "prompt": "-1"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p",
+          "verbosity"
+        ],
+        "url": "https://openrouter.ai/openrouter/pareto-code"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Router"
+        },
+        "canonical_slug": "openrouter/pareto-code",
+        "context_length": 2000000,
+        "expiration_date": null,
+        "name": "Pareto Code Router",
+        "pricing": {
+          "completion": "-1",
+          "prompt": "-1"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_a",
+          "top_k",
+          "top_logprobs",
+          "top_p",
+          "verbosity"
+        ],
+        "url": "https://openrouter.ai/openrouter/pareto-code"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "openrouter/pareto-code",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "d4ca6da3edca6fecf08a8da0",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Qwen3"
+        },
+        "canonical_slug": "qwen/qwen3.5-9b-20260310",
+        "context_length": 262144,
+        "expiration_date": null,
+        "name": "Qwen: Qwen3.5-9B",
+        "pricing": {
+          "completion": "0.000000122",
+          "input_cache_read": "0.000000075",
+          "prompt": "0.000000083"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/qwen/qwen3.5-9b"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Qwen3"
+        },
+        "canonical_slug": "qwen/qwen3.5-9b-20260310",
+        "context_length": 262144,
+        "expiration_date": null,
+        "name": "Qwen: Qwen3.5-9B",
+        "pricing": {
+          "completion": "0.000000125",
+          "input_cache_read": "0.0000000765",
+          "prompt": "0.000000085"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/qwen/qwen3.5-9b"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "qwen/qwen3.5-9b",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "2bb1c3ec776f4d5d86b54939",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Qwen"
+        },
+        "canonical_slug": "qwen/qwen3.6-35b-a3b-20260415",
+        "context_length": 262144,
+        "expiration_date": null,
+        "name": "Qwen: Qwen3.6 35B A3B",
+        "pricing": {
+          "completion": "0.000000765",
+          "input_cache_read": "0.000000092",
+          "prompt": "0.000000102"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/qwen/qwen3.6-35b-a3b"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Qwen"
+        },
+        "canonical_slug": "qwen/qwen3.6-35b-a3b-20260415",
+        "context_length": 262144,
+        "expiration_date": null,
+        "name": "Qwen: Qwen3.6 35B A3B",
+        "pricing": {
+          "completion": "0.000000875",
+          "input_cache_read": "0.000000105",
+          "prompt": "0.000000117"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/qwen/qwen3.6-35b-a3b"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "qwen/qwen3.6-35b-a3b",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "805e8557770a1eb2b889f67a",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video",
+            "file",
+            "audio"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file+audio+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "stealth/tinsel-alpha",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "Tinsel Alpha",
+        "pricing": {
+          "completion": "0",
+          "prompt": "0"
+        },
+        "supported_parameters": [
+          "include_reasoning",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/stealth/tinsel-alpha"
+      },
+      "before": null,
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "stealth/tinsel-alpha",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "737c49c0aac86bfa4ffd32e0",
+      "kind": "added",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "tencent/hy3-20260706",
+        "context_length": 262144,
+        "expiration_date": null,
+        "name": "Tencent: Hy3",
+        "pricing": {
+          "completion": "0.000000528",
+          "input_cache_read": "0.000000033",
+          "overrides": [
+            {
+              "completion": "0.000000528",
+              "input_cache_read": "0.000000033",
+              "prompt": "0.000000132",
+              "utc_end": 1600,
+              "utc_start": 0
+            },
+            {
+              "completion": "0.00000033",
+              "input_cache_read": "0.000000020625",
+              "prompt": "0.0000000825",
+              "utc_end": 0,
+              "utc_start": 1600
+            }
+          ],
+          "prompt": "0.000000132"
+        },
+        "supported_parameters": [
+          "include_reasoning",
+          "max_completion_tokens",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools"
+        ],
+        "url": "https://openrouter.ai/tencent/hy3"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "tencent/hy3-20260706",
+        "context_length": 262144,
+        "expiration_date": null,
+        "name": "Tencent: Hy3",
+        "pricing": {
+          "completion": "0.00000033",
+          "input_cache_read": "0.000000020625",
+          "overrides": [
+            {
+              "completion": "0.000000528",
+              "input_cache_read": "0.000000033",
+              "prompt": "0.000000132",
+              "utc_end": 1600,
+              "utc_start": 0
+            },
+            {
+              "completion": "0.00000033",
+              "input_cache_read": "0.000000020625",
+              "prompt": "0.0000000825",
+              "utc_end": 0,
+              "utc_start": 1600
+            }
+          ],
+          "prompt": "0.0000000825"
+        },
+        "supported_parameters": [
+          "include_reasoning",
+          "max_completion_tokens",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools"
+        ],
+        "url": "https://openrouter.ai/tencent/hy3"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "tencent/hy3",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "de1b1b5f2f62cf0d64b8f994",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "tencent/hy4-20261104",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "Tencent: Hy4",
+        "pricing": {
+          "completion": "0.000002501",
+          "input_cache_read": "0.000000042",
+          "prompt": "0.000000834"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/tencent/hy4"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "tencent/hy4-20261104",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "Tencent: Hy4",
+        "pricing": {
+          "completion": "0.0000012505",
+          "input_cache_read": "0.000000021",
+          "prompt": "0.000000417"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/tencent/hy4"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "tencent/hy4",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "9251213bc49b1523cafee904",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "tencent/hy4-preview-20260827",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "Tencent: Hy4 preview",
+        "pricing": {
+          "completion": "0.000002501",
+          "input_cache_read": "0.000000042",
+          "overrides": [
+            {
+              "completion": "0.000002501",
+              "input_cache_read": "0.000000042",
+              "prompt": "0.000000834",
+              "utc_end": 1600,
+              "utc_start": 0
+            },
+            {
+              "completion": "0.0000022509",
+              "input_cache_read": "0.0000000378",
+              "prompt": "0.0000007506",
+              "utc_end": 0,
+              "utc_start": 1600
+            }
+          ],
+          "prompt": "0.000000834"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "max_completion_tokens",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/tencent/hy4-preview"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "tencent/hy4-preview-20260827",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "Tencent: Hy4 preview",
+        "pricing": {
+          "completion": "0.0000022509",
+          "input_cache_read": "0.0000000378",
+          "overrides": [
+            {
+              "completion": "0.000002501",
+              "input_cache_read": "0.000000042",
+              "prompt": "0.000000834",
+              "utc_end": 1600,
+              "utc_start": 0
+            },
+            {
+              "completion": "0.0000022509",
+              "input_cache_read": "0.0000000378",
+              "prompt": "0.0000007506",
+              "utc_end": 0,
+              "utc_start": 1600
+            }
+          ],
+          "prompt": "0.0000007506"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "max_completion_tokens",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/tencent/hy4-preview"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "tencent/hy4-preview",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "b2f3c6be893ebc655bb056ad",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "audio",
+            "file",
+            "image",
+            "text",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file+audio+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Router"
+        },
+        "canonical_slug": "typesafe/jev-router",
+        "context_length": 1000000,
+        "expiration_date": null,
+        "name": "TypeSafe: Jev Router",
+        "pricing": {
+          "completion": "-1",
+          "prompt": "-1"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "strict_tool_schemas",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p",
+          "verbosity"
+        ],
+        "url": "https://openrouter.ai/typesafe/jev-router"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "audio",
+            "file",
+            "image",
+            "text",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file+audio+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Router"
+        },
+        "canonical_slug": "typesafe/jev-router",
+        "context_length": 1000000,
+        "expiration_date": null,
+        "name": "TypeSafe: Jev Router",
+        "pricing": {
+          "completion": "-1",
+          "prompt": "-1"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "strict_tool_schemas",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_a",
+          "top_k",
+          "top_logprobs",
+          "top_p",
+          "verbosity"
+        ],
+        "url": "https://openrouter.ai/typesafe/jev-router"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "typesafe/jev-router",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "6e0d56bbf9c5a5ba6c043160",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": null,
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": "alpaca",
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Llama2"
+        },
+        "canonical_slug": "undi95/remm-slerp-l2-13b",
+        "context_length": 6144,
+        "expiration_date": null,
+        "name": "ReMM SLERP 13B",
+        "pricing": {
+          "completion": "0.0000005",
+          "input_cache_read": "0.0000002",
+          "prompt": "0.0000003"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "top_a",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/undi95/remm-slerp-l2-13b"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "undi95/remm-slerp-l2-13b",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "10d8f78f60e80afcbc1858d3",
+      "kind": "missing",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "z-ai/glm-4.7-20251222",
+        "context_length": 202752,
+        "expiration_date": null,
+        "name": "Z.ai: GLM 4.7",
+        "pricing": {
+          "completion": "0.00000175",
+          "input_cache_read": "0.00000008",
+          "prompt": "0.0000004"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/z-ai/glm-4.7"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "z-ai/glm-4.7-20251222",
+        "context_length": 202752,
+        "expiration_date": null,
+        "name": "Z.ai: GLM 4.7",
+        "pricing": {
+          "completion": "0.00000175",
+          "input_cache_read": "0.00000008",
+          "prompt": "0.0000004"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_a",
+          "top_k",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/z-ai/glm-4.7"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "z-ai/glm-4.7",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "e08034aa72e435ef3adebef9",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": {
+          "name": "DeepSeek: DeepSeek V4 Flash 0731",
+          "slug": "deepseek/deepseek-v4-flash-0731"
+        },
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Router"
+        },
+        "canonical_slug": "~deepseek/deepseek-v4-flash-latest",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "DeepSeek: DeepSeek V4 Flash Latest",
+        "pricing": {
+          "completion": "0.00000027",
+          "input_cache_read": "0.000000035",
+          "prompt": "0.0000000458"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/~deepseek/deepseek-v4-flash-latest"
+      },
+      "before": {
+        "alias_target": {
+          "name": "DeepSeek: DeepSeek V4 Flash 0731",
+          "slug": "deepseek/deepseek-v4-flash-0731"
+        },
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": null,
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Router"
+        },
+        "canonical_slug": "~deepseek/deepseek-v4-flash-latest",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "DeepSeek: DeepSeek V4 Flash Latest",
+        "pricing": {
+          "completion": "0.00000027",
+          "input_cache_read": "0.000000035",
+          "prompt": "0.0000000458"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_a",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/~deepseek/deepseek-v4-flash-latest"
+      },
+      "before_evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "entity_id": "~deepseek/deepseek-v4-flash-latest",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
+      "id": "22602d0b2f201e0913303fdf",
+      "kind": "changed",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "canonical_model_id": null,
+        "cost": {
+          "cache_read": 0,
+          "input": 0,
+          "output": 0
+        },
+        "limit": {
+          "context": 1048576,
+          "output": 524288
+        },
+        "modalities": {
+          "input": [
+            "text",
+            "image",
+            "video",
+            "audio",
+            "pdf"
+          ],
+          "output": [
+            "text"
+          ]
+        },
+        "name": "Tinsel Alpha Free",
+        "reasoning": true,
+        "status": null,
+        "url": "https://models.dev/#opencode"
+      },
+      "before": null,
+      "before_evidence": "evidence/30b14bcbdb7214c9177d8b31a6970570805d5ad0848a092bb6e3580b9a01996b.json.gz",
+      "entity_id": "tinsel-alpha-free",
+      "evidence": "evidence/bde7bbed7c7a40e312274f07369af89a0b2b39475bc759f8c110d8fd8f73ba0d.json.gz",
+      "id": "492f2bc8b9eba97aa05b543c",
+      "kind": "added",
+      "observed_at": "2026-12-05T04:20:21.593500+00:00",
+      "published_at": null,
+      "source_id": "models-dev"
     }
   ],
   "sources": {
     "aitracker-catalog": {
       "baseline_at": "2026-10-19T22:29:44.347714+00:00",
-      "checked_at": "2026-12-04T23:09:59.293562+00:00",
+      "checked_at": "2026-12-05T04:20:21.593500+00:00",
       "error": null,
       "etag": "W/\"11cc5-bBFi4mrT5xRM3aSZMPZYWiJhfgo\"",
       "evidence": "evidence/bb5391b56a6bd20cfaf059e5198034dd29ab8ea6fb26413c70cd7395366a12c0.json.gz",
@@ -229244,23 +231557,23 @@
       "kind": "tracker",
       "last_changed_at": "2026-12-04T23:09:59.293562+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-04T23:09:59.293562+00:00",
+      "last_success_at": "2026-12-05T04:20:21.593500+00:00",
       "name": "AI Tracker 目录",
-      "next_check_at": "2026-12-04T23:24:59.293562+00:00",
+      "next_check_at": "2026-12-05T04:35:21.593500+00:00",
       "url": "https://live.aitracker.bot/api/model-pages"
     },
     "aitracker-feed": {
-      "checked_at": "2026-12-04T23:09:59.293562+00:00",
+      "checked_at": "2026-12-05T04:20:21.593500+00:00",
       "error": "ValueError: Source has an empty or duplicate identifier",
       "interval": 300,
       "kind": "feed",
       "name": "AI Tracker 消息",
-      "next_check_at": "2026-12-04T23:14:59.293562+00:00",
+      "next_check_at": "2026-12-05T04:25:21.593500+00:00",
       "url": "https://live.aitracker.bot/feeds/all.json"
     },
     "anthropic-sdk": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-04T23:09:59.293562+00:00",
+      "checked_at": "2026-12-05T04:20:21.593500+00:00",
       "error": null,
       "etag": "\"2b7acfc2c59b9ff978d0ce975ff28a6395cf6a27\"",
       "evidence": "evidence/3382392e6e28a10571eb60165ea400a42290396b44ccceaffd03fd833c9a1edf.json.gz",
@@ -229299,9 +231612,9 @@
       "kind": "sdk",
       "last_changed_at": "2026-11-30T22:27:41.315098+00:00",
       "last_modified": "Mon, 30 Nov 2026 19:28:38 GMT",
-      "last_success_at": "2026-12-04T23:09:59.293562+00:00",
+      "last_success_at": "2026-12-05T04:20:21.593500+00:00",
       "name": "Anthropic SDK",
-      "next_check_at": "2026-12-04T23:24:59.293562+00:00",
+      "next_check_at": "2026-12-05T04:35:21.593500+00:00",
       "url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/contents/src/anthropic/types/model.py?ref=main"
     },
     "gemini-cli-build": {
@@ -229312,7 +231625,7 @@
         "version": "0.72.0"
       },
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-04T23:09:59.293562+00:00",
+      "checked_at": "2026-12-05T04:20:21.593500+00:00",
       "error": null,
       "etag": null,
       "evidence": "evidence/34990d549efc87e793c5e23b41b96317609dfe08af05409c8711f8e946118196.json.gz",
@@ -229426,16 +231739,16 @@
       "kind": "gemini-build",
       "last_changed_at": "2026-10-28T06:21:39.408622+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-04T23:09:59.293562+00:00",
+      "last_success_at": "2026-12-05T04:20:21.593500+00:00",
       "name": "Gemini CLI · 公开构建",
-      "next_check_at": "2026-12-05T00:09:59.293562+00:00",
+      "next_check_at": "2026-12-05T05:20:21.593500+00:00",
       "url": "https://registry.npmjs.org/@google/gemini-cli-core/latest"
     },
     "huggingface-deepseek": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-04T23:09:59.293562+00:00",
+      "checked_at": "2026-12-05T04:20:21.593500+00:00",
       "error": null,
-      "etag": "W/\"44df4-MHZNS0rMqt15BbW9gyZbzEH5x6c\"",
+      "etag": "W/\"44df6-+zHr5Da8ByEUU31WMflkC2lG0GU\"",
       "evidence": "evidence/2c6f1bc5bf72f20e764cd508f7e392ba3c3af9d794ff31ad98bcd90b3ee682b4.json.gz",
       "interval": 900,
       "inventory": {
@@ -235336,16 +237649,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-11-10T02:59:00.989990+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-04T23:09:59.293562+00:00",
+      "last_success_at": "2026-12-05T04:20:21.593500+00:00",
       "name": "Hugging Face · DeepSeek",
-      "next_check_at": "2026-12-04T23:24:59.293562+00:00",
+      "next_check_at": "2026-12-05T04:35:21.593500+00:00",
       "url": "https://huggingface.co/api/models?author=deepseek-ai&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-minimax": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-04T23:09:59.293562+00:00",
+      "checked_at": "2026-12-05T04:20:21.593500+00:00",
       "error": null,
-      "etag": "W/\"388f5-/5Yuq28yEv+OGJpMlTwmwwM5Ei4\"",
+      "etag": "W/\"388f5-pJYZB+o+yv7GKa6rVxAux+9lIxg\"",
       "evidence": "evidence/0c1284e4bb2763a982aabcf5236cde05c4aa2d7592492bacca0d45456b0e0183.json.gz",
       "interval": 900,
       "inventory": {
@@ -240025,16 +242338,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-11-24T10:21:50.241353+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-04T23:09:59.293562+00:00",
+      "last_success_at": "2026-12-05T04:20:21.593500+00:00",
       "name": "Hugging Face · MiniMax",
-      "next_check_at": "2026-12-04T23:24:59.293562+00:00",
+      "next_check_at": "2026-12-05T04:35:21.593500+00:00",
       "url": "https://huggingface.co/api/models?author=MiniMaxAI&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-mistral": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-04T23:09:59.293562+00:00",
+      "checked_at": "2026-12-05T04:20:21.593500+00:00",
       "error": null,
-      "etag": "W/\"2eac0-IoPTbDEvUaYeBDXi6F2+Vgz+LBI\"",
+      "etag": "W/\"2eac1-CYLBG+EFJyK/d13o/RtGjlYz71E\"",
       "evidence": "evidence/1eaa01ffeb8d8d50071cddfefba941af1a18543420a4047d0a9f28f18a18c761.json.gz",
       "interval": 900,
       "inventory": {
@@ -243673,16 +245986,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-02T08:54:00.643061+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-04T23:09:59.293562+00:00",
+      "last_success_at": "2026-12-05T04:20:21.593500+00:00",
       "name": "Hugging Face · Mistral",
-      "next_check_at": "2026-12-04T23:24:59.293562+00:00",
+      "next_check_at": "2026-12-05T04:35:21.593500+00:00",
       "url": "https://huggingface.co/api/models?author=mistralai&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-moonshot": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-04T23:09:59.293562+00:00",
+      "checked_at": "2026-12-05T04:20:21.593500+00:00",
       "error": null,
-      "etag": "W/\"11128-Gk61kcoiV4NvoGcpRbfqZGIS5p0\"",
+      "etag": "W/\"11129-RP5p5FsFxCSsIOo9lg4Qgu76Tec\"",
       "evidence": "evidence/4f119ff3448b228ae7dd10617ff0e6108ca6c3ba7701cd673bd19abbf96440b7.json.gz",
       "interval": 900,
       "inventory": {
@@ -245172,16 +247485,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-02T08:54:00.643061+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-04T23:09:59.293562+00:00",
+      "last_success_at": "2026-12-05T04:20:21.593500+00:00",
       "name": "Hugging Face · Moonshot",
-      "next_check_at": "2026-12-04T23:24:59.293562+00:00",
+      "next_check_at": "2026-12-05T04:35:21.593500+00:00",
       "url": "https://huggingface.co/api/models?author=moonshotai&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-qwen": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-04T23:09:59.293562+00:00",
+      "checked_at": "2026-12-05T04:20:21.593500+00:00",
       "error": null,
-      "etag": "W/\"37287-vqsexQlCpZitZJipDIzOCXQEdVc\"",
+      "etag": "W/\"3728e-fJn0xPZ164xoGokFZ7pP3JQLF9A\"",
       "evidence": "evidence/f3f24e5b37f600d576049349383b9788e875f9c5a6742ab7e71cd38749058760.json.gz",
       "interval": 900,
       "inventory": {
@@ -261168,17 +263481,17 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-04T07:17:15.926280+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-04T23:09:59.293562+00:00",
+      "last_success_at": "2026-12-05T04:20:21.593500+00:00",
       "name": "Hugging Face · Qwen",
-      "next_check_at": "2026-12-04T23:24:59.293562+00:00",
+      "next_check_at": "2026-12-05T04:35:21.593500+00:00",
       "url": "https://huggingface.co/api/models?author=Qwen&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "models-dev": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-04T23:09:59.293562+00:00",
+      "checked_at": "2026-12-05T04:20:21.593500+00:00",
       "error": null,
-      "etag": "\"39aedb0071c985d9ad9c52c2dfdf2946\"",
-      "evidence": "evidence/30b14bcbdb7214c9177d8b31a6970570805d5ad0848a092bb6e3580b9a01996b.json.gz",
+      "etag": "\"a5e3fb5c4b9e5e67c71224c59c9c1b7c\"",
+      "evidence": "evidence/bde7bbed7c7a40e312274f07369af89a0b2b39475bc759f8c110d8fd8f73ba0d.json.gz",
       "interval": 900,
       "inventory": {
         "beam-free": {
@@ -265287,6 +267600,34 @@
           "status": null,
           "url": "https://models.dev/#opencode"
         },
+        "tinsel-alpha-free": {
+          "canonical_model_id": null,
+          "cost": {
+            "cache_read": 0,
+            "input": 0,
+            "output": 0
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 524288
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "video",
+              "audio",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "name": "Tinsel Alpha Free",
+          "reasoning": true,
+          "status": null,
+          "url": "https://models.dev/#opencode"
+        },
         "trinity-large-preview-free": {
           "canonical_model_id": "arcee-ai/trinity-large-preview",
           "cost": {
@@ -265338,16 +267679,16 @@
         }
       },
       "kind": "models-dev",
-      "last_changed_at": "2026-12-04T23:09:59.293562+00:00",
+      "last_changed_at": "2026-12-05T04:20:21.593500+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-04T23:09:59.293562+00:00",
+      "last_success_at": "2026-12-05T04:20:21.593500+00:00",
       "name": "models.dev · OpenCode",
-      "next_check_at": "2026-12-04T23:24:59.293562+00:00",
+      "next_check_at": "2026-12-05T04:35:21.593500+00:00",
       "url": "https://models.dev/api.json"
     },
     "openai-sdk": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-04T23:09:59.293562+00:00",
+      "checked_at": "2026-12-05T04:20:21.593500+00:00",
       "error": null,
       "etag": "\"ffeaf29bd599fcca4122e00173d3a1ac4d448cc0\"",
       "evidence": "evidence/a542bf5dd26e110ba3ffabad9072d083f09a23f69bc63933de5e3f1983e7271d.json.gz",
@@ -265458,17 +267799,17 @@
       "kind": "sdk",
       "last_changed_at": "2026-11-17T20:46:13.005859+00:00",
       "last_modified": "Tue, 17 Nov 2026 18:34:32 GMT",
-      "last_success_at": "2026-12-04T23:09:59.293562+00:00",
+      "last_success_at": "2026-12-05T04:20:21.593500+00:00",
       "name": "OpenAI SDK",
-      "next_check_at": "2026-12-04T23:24:59.293562+00:00",
+      "next_check_at": "2026-12-05T04:35:21.593500+00:00",
       "url": "https://api.github.com/repos/openai/openai-python/contents/src/openai/types/shared/chat_model.py?ref=main"
     },
     "openrouter": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-04T23:09:59.293562+00:00",
+      "checked_at": "2026-12-05T04:20:21.593500+00:00",
       "error": null,
       "etag": null,
-      "evidence": "evidence/2c396ede8a0cdc7a7419f6a8142042fbbf7219c542c89757cf24c326dd1dffc3.json.gz",
+      "evidence": "evidence/dd19a266c6eba798bf743eb49f5d1dde37edf73b82cc1f965792fd06ac814675.json.gz",
       "interval": 300,
       "inventory": {
         "aion-labs/aion-2.0": {
@@ -265881,48 +268222,6 @@
             "top_p"
           ],
           "url": "https://openrouter.ai/amazon/nova-pro-v1"
-        },
-        "anthracite-org/magnum-v4-72b": {
-          "alias_target": null,
-          "architecture": {
-            "input_modalities": [
-              "text"
-            ],
-            "instruct_type": "chatml",
-            "modality": "text->text",
-            "output_modalities": [
-              "text"
-            ],
-            "tokenizer": "Qwen"
-          },
-          "canonical_slug": "anthracite-org/magnum-v4-72b",
-          "context_length": 32768,
-          "expiration_date": null,
-          "name": "Magnum v4 72B",
-          "pricing": {
-            "completion": "0.000005",
-            "input_cache_read": "0.0000025",
-            "prompt": "0.0000025"
-          },
-          "supported_parameters": [
-            "frequency_penalty",
-            "logit_bias",
-            "logprobs",
-            "max_tokens",
-            "min_p",
-            "presence_penalty",
-            "repetition_penalty",
-            "response_format",
-            "seed",
-            "stop",
-            "structured_outputs",
-            "temperature",
-            "top_a",
-            "top_k",
-            "top_logprobs",
-            "top_p"
-          ],
-          "url": "https://openrouter.ai/anthracite-org/magnum-v4-72b"
         },
         "anthropic/claude-fable-5": {
           "alias_target": null,
@@ -268057,9 +270356,9 @@
           "expiration_date": null,
           "name": "DeepSeek: DeepSeek V3.2",
           "pricing": {
-            "completion": "0.00000038",
-            "input_cache_read": "0.00000013",
-            "prompt": "0.00000026"
+            "completion": "0.0000008",
+            "input_cache_read": "0.00000014",
+            "prompt": "0.000000259"
           },
           "supported_parameters": [
             "frequency_penalty",
@@ -268160,7 +270459,6 @@
             "temperature",
             "tool_choice",
             "tools",
-            "top_a",
             "top_k",
             "top_logprobs",
             "top_p"
@@ -268208,7 +270506,6 @@
             "temperature",
             "tool_choice",
             "tools",
-            "top_a",
             "top_k",
             "top_logprobs",
             "top_p"
@@ -268322,9 +270619,9 @@
           "expiration_date": null,
           "name": "DeepSeek: DeepSeek V4 Pro 0423",
           "pricing": {
-            "completion": "0.000001578",
-            "input_cache_read": "0.00000022",
-            "prompt": "0.00000063558"
+            "completion": "0.0000015851",
+            "input_cache_read": "0.00000023",
+            "prompt": "0.00000049362"
           },
           "supported_parameters": [
             "frequency_penalty",
@@ -268437,7 +270734,6 @@
             "temperature",
             "tool_choice",
             "tools",
-            "top_a",
             "top_k",
             "top_logprobs",
             "top_p"
@@ -270840,28 +273136,24 @@
             "tokenizer": "Llama2"
           },
           "canonical_slug": "gryphe/mythomax-l2-13b",
-          "context_length": 8192,
+          "context_length": 4096,
           "expiration_date": null,
           "name": "MythoMax 13B",
           "pricing": {
-            "completion": "0.0000005",
-            "input_cache_read": "0.0000002",
-            "prompt": "0.0000003"
+            "completion": "0.00000011",
+            "prompt": "0.00000008"
           },
           "supported_parameters": [
             "frequency_penalty",
             "logit_bias",
             "logprobs",
             "max_tokens",
-            "min_p",
             "presence_penalty",
             "repetition_penalty",
-            "response_format",
             "seed",
             "stop",
             "structured_outputs",
             "temperature",
-            "top_a",
             "top_k",
             "top_logprobs",
             "top_p"
@@ -271381,47 +273673,6 @@
             "top_p"
           ],
           "url": "https://openrouter.ai/liquid/lfm-3-1.7b:free"
-        },
-        "mancer/weaver": {
-          "alias_target": null,
-          "architecture": {
-            "input_modalities": [
-              "text"
-            ],
-            "instruct_type": "alpaca",
-            "modality": "text->text",
-            "output_modalities": [
-              "text"
-            ],
-            "tokenizer": "Llama2"
-          },
-          "canonical_slug": "mancer/weaver",
-          "context_length": 8000,
-          "expiration_date": null,
-          "name": "Mancer: Weaver (alpha)",
-          "pricing": {
-            "completion": "0.0000005",
-            "input_cache_read": "0.0000003",
-            "prompt": "0.0000003"
-          },
-          "supported_parameters": [
-            "frequency_penalty",
-            "logit_bias",
-            "logprobs",
-            "max_tokens",
-            "min_p",
-            "presence_penalty",
-            "repetition_penalty",
-            "response_format",
-            "seed",
-            "stop",
-            "temperature",
-            "top_a",
-            "top_k",
-            "top_logprobs",
-            "top_p"
-          ],
-          "url": "https://openrouter.ai/mancer/weaver"
         },
         "meta-llama/llama-3.1-70b-instruct": {
           "alias_target": null,
@@ -272119,7 +274370,8 @@
           "pricing": {
             "completion": "0.00002",
             "input_cache_read": "0.0000002",
-            "prompt": "0.000004"
+            "prompt": "0.000004",
+            "web_search": "0.0025"
           },
           "supported_parameters": [
             "include_reasoning",
@@ -272314,8 +274566,8 @@
           "expiration_date": null,
           "name": "MiniMax: MiniMax M3.1 Flash",
           "pricing": {
-            "completion": "0.0000003",
-            "input_cache_read": "0.0000000075",
+            "completion": "0.0000006",
+            "input_cache_read": "0.000000015",
             "overrides": [
               {
                 "completion": "0.0000003",
@@ -272332,7 +274584,7 @@
                 "utc_start": 100
               }
             ],
-            "prompt": "0.000000075"
+            "prompt": "0.00000015"
           },
           "supported_parameters": [
             "frequency_penalty",
@@ -278900,7 +281152,6 @@
             "temperature",
             "tool_choice",
             "tools",
-            "top_a",
             "top_k",
             "top_logprobs",
             "top_p",
@@ -278955,7 +281206,6 @@
             "temperature",
             "tool_choice",
             "tools",
-            "top_a",
             "top_k",
             "top_logprobs",
             "top_p",
@@ -279098,7 +281348,6 @@
             "temperature",
             "tool_choice",
             "tools",
-            "top_a",
             "top_k",
             "top_logprobs",
             "top_p",
@@ -280470,9 +282719,9 @@
           "expiration_date": null,
           "name": "Qwen: Qwen3.5-9B",
           "pricing": {
-            "completion": "0.000000125",
-            "input_cache_read": "0.0000000765",
-            "prompt": "0.000000085"
+            "completion": "0.000000122",
+            "input_cache_read": "0.000000075",
+            "prompt": "0.000000083"
           },
           "supported_parameters": [
             "frequency_penalty",
@@ -280708,9 +282957,9 @@
           "expiration_date": null,
           "name": "Qwen: Qwen3.6 35B A3B",
           "pricing": {
-            "completion": "0.000000875",
-            "input_cache_read": "0.000000105",
-            "prompt": "0.000000117"
+            "completion": "0.000000765",
+            "input_cache_read": "0.000000092",
+            "prompt": "0.000000102"
           },
           "supported_parameters": [
             "frequency_penalty",
@@ -282087,6 +284336,45 @@
           ],
           "url": "https://openrouter.ai/scaledown/toolcall:free"
         },
+        "stealth/tinsel-alpha": {
+          "alias_target": null,
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image",
+              "video",
+              "file",
+              "audio"
+            ],
+            "instruct_type": null,
+            "modality": "text+image+file+audio+video->text",
+            "output_modalities": [
+              "text"
+            ],
+            "tokenizer": "Other"
+          },
+          "canonical_slug": "stealth/tinsel-alpha",
+          "context_length": 1048576,
+          "expiration_date": null,
+          "name": "Tinsel Alpha",
+          "pricing": {
+            "completion": "0",
+            "prompt": "0"
+          },
+          "supported_parameters": [
+            "include_reasoning",
+            "max_tokens",
+            "reasoning",
+            "reasoning_effort",
+            "response_format",
+            "structured_outputs",
+            "temperature",
+            "tool_choice",
+            "tools",
+            "top_p"
+          ],
+          "url": "https://openrouter.ai/stealth/tinsel-alpha"
+        },
         "stepfun/step-3.7-flash": {
           "alias_target": null,
           "architecture": {
@@ -282285,8 +284573,8 @@
           "expiration_date": null,
           "name": "Tencent: Hy3",
           "pricing": {
-            "completion": "0.00000033",
-            "input_cache_read": "0.000000020625",
+            "completion": "0.000000528",
+            "input_cache_read": "0.000000033",
             "overrides": [
               {
                 "completion": "0.000000528",
@@ -282303,7 +284591,7 @@
                 "utc_start": 1600
               }
             ],
-            "prompt": "0.0000000825"
+            "prompt": "0.000000132"
           },
           "supported_parameters": [
             "include_reasoning",
@@ -282339,9 +284627,9 @@
           "expiration_date": null,
           "name": "Tencent: Hy4",
           "pricing": {
-            "completion": "0.0000012505",
-            "input_cache_read": "0.000000021",
-            "prompt": "0.000000417"
+            "completion": "0.000002501",
+            "input_cache_read": "0.000000042",
+            "prompt": "0.000000834"
           },
           "supported_parameters": [
             "frequency_penalty",
@@ -282433,8 +284721,8 @@
           "expiration_date": null,
           "name": "Tencent: Hy4 preview",
           "pricing": {
-            "completion": "0.0000022509",
-            "input_cache_read": "0.0000000378",
+            "completion": "0.000002501",
+            "input_cache_read": "0.000000042",
             "overrides": [
               {
                 "completion": "0.000002501",
@@ -282451,7 +284739,7 @@
                 "utc_start": 1600
               }
             ],
-            "prompt": "0.0000007506"
+            "prompt": "0.000000834"
           },
           "supported_parameters": [
             "frequency_penalty",
@@ -282903,55 +285191,12 @@
             "temperature",
             "tool_choice",
             "tools",
-            "top_a",
             "top_k",
             "top_logprobs",
             "top_p",
             "verbosity"
           ],
           "url": "https://openrouter.ai/typesafe/jev-router"
-        },
-        "undi95/remm-slerp-l2-13b": {
-          "alias_target": null,
-          "architecture": {
-            "input_modalities": [
-              "text"
-            ],
-            "instruct_type": "alpaca",
-            "modality": "text->text",
-            "output_modalities": [
-              "text"
-            ],
-            "tokenizer": "Llama2"
-          },
-          "canonical_slug": "undi95/remm-slerp-l2-13b",
-          "context_length": 6144,
-          "expiration_date": null,
-          "name": "ReMM SLERP 13B",
-          "pricing": {
-            "completion": "0.0000005",
-            "input_cache_read": "0.0000002",
-            "prompt": "0.0000003"
-          },
-          "supported_parameters": [
-            "frequency_penalty",
-            "logit_bias",
-            "logprobs",
-            "max_tokens",
-            "min_p",
-            "presence_penalty",
-            "repetition_penalty",
-            "response_format",
-            "seed",
-            "stop",
-            "structured_outputs",
-            "temperature",
-            "top_a",
-            "top_k",
-            "top_logprobs",
-            "top_p"
-          ],
-          "url": "https://openrouter.ai/undi95/remm-slerp-l2-13b"
         },
         "upstage/solar-mini-4-5": {
           "alias_target": null,
@@ -283962,7 +286207,6 @@
             "temperature",
             "tool_choice",
             "tools",
-            "top_a",
             "top_k",
             "top_p"
           ],
@@ -285000,7 +287244,6 @@
             "temperature",
             "tool_choice",
             "tools",
-            "top_a",
             "top_k",
             "top_logprobs",
             "top_p"
@@ -285894,11 +288137,11 @@
         }
       },
       "kind": "openrouter",
-      "last_changed_at": "2026-12-04T23:09:59.293562+00:00",
-      "last_modified": "Fri, 04 Dec 2026 23:09:00 GMT",
-      "last_success_at": "2026-12-04T23:09:59.293562+00:00",
+      "last_changed_at": "2026-12-05T04:20:21.593500+00:00",
+      "last_modified": null,
+      "last_success_at": "2026-12-05T04:20:21.593500+00:00",
       "name": "OpenRouter · 文本输出",
-      "next_check_at": "2026-12-04T23:14:59.293562+00:00",
+      "next_check_at": "2026-12-05T04:25:21.593500+00:00",
       "url": "https://openrouter.ai/api/v1/models"
     }
   }
