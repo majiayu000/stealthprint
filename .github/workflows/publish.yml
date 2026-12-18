@@ -6,8 +6,8 @@ name: publish
 # publish.yml, environment pypi.
 #
 # A pushed version tag (for example v0.2.1) publishes automatically. To publish
-# a tag that already exists, such as v0.2.0, run this workflow from the Actions
-# tab and enter the tag.
+# a tag that already exists, run this workflow from the Actions tab and enter
+# the tag.
 
 on:
   push:
@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing release tag to publish, for example v0.2.0
+        description: Existing release tag to publish, for example v0.2.1
         required: true
 
 permissions:
