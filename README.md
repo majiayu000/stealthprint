@@ -12,10 +12,16 @@ new model means changing two parameters and rerunning the same playbook.
 ## Install
 
 ```bash
-pip install "stealthprint @ git+https://github.com/majiayu000/stealthprint.git"
-# or with fingerprint-layer dependencies:
-pip install -e "git+https://github.com/majiayu000/stealthprint.git#egg=stealthprint[all]"
+pip install stealthprint
+# or with fingerprint-layer dependencies (tokenizers, tiktoken, Pillow):
+pip install "stealthprint[all]"
+# or as an isolated command-line tool:
+pipx install "stealthprint[all]"    # or: uv tool install "stealthprint[all]"
 ```
+
+`fetch_tokenizers.sh`, `tokenizers.lock` and the `fingerprints/` library live in
+this repository; clone it to use them. To track unreleased changes, install from
+GitHub: `pip install "stealthprint[all] @ git+https://github.com/majiayu000/stealthprint.git"`.
 
 ## Investigation website
 
