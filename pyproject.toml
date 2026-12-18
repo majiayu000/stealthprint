@@ -12,9 +12,9 @@ license = "MIT"
 dependencies = []
 
 [project.optional-dependencies]
-tokenizer = ["tokenizers>=0.15", "tiktoken>=0.7"]
+tokenizer = ["tokenizers>=0.15,<1.0", "tiktoken>=0.7"]
 vision = ["pillow>=10.0"]
-all = ["tokenizers>=0.15", "tiktoken>=0.7", "pillow>=10.0"]
+all = ["tokenizers>=0.15,<1.0", "tiktoken>=0.7", "pillow>=10.0"]
 site = ["Markdown>=3.8"]
 
 [project.scripts]
