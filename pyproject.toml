@@ -9,7 +9,26 @@ description = "Fingerprint OpenAI-compatible stealth models: tokenizer different
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["llm", "fingerprinting", "tokenizer", "openai-compatible", "model-identification"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Security",
+]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/majiayu000/stealthprint"
+Repository = "https://github.com/majiayu000/stealthprint"
+Issues = "https://github.com/majiayu000/stealthprint/issues"
+Changelog = "https://github.com/majiayu000/stealthprint/releases"
 
 [project.optional-dependencies]
 tokenizer = ["tokenizers>=0.15,<1.0", "tiktoken>=0.7"]

@@ -9,10 +9,15 @@
 ## 安装
 
 ```bash
-pip install "stealthprint @ git+https://github.com/majiayu000/stealthprint.git"
-# 带指纹层依赖：
-pip install -e "git+https://github.com/majiayu000/stealthprint.git#egg=stealthprint[all]"
+pip install stealthprint
+# 带指纹层依赖（tokenizers、tiktoken、Pillow）：
+pip install "stealthprint[all]"
+# 或作为独立的命令行工具安装：
+pipx install "stealthprint[all]"    # 或：uv tool install "stealthprint[all]"
 ```
+
+`fetch_tokenizers.sh`、`tokenizers.lock` 和 `fingerprints/` 指纹库在本仓库里，需要时请克隆仓库。
+想用尚未发布的改动，可从 GitHub 安装：`pip install "stealthprint[all] @ git+https://github.com/majiayu000/stealthprint.git"`。
 
 ## 调查档案网站
 
