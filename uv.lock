@@ -1269,8 +1269,8 @@ requires-dist = [
     { name = "pillow", marker = "extra == 'vision'", specifier = ">=10.0" },
     { name = "tiktoken", marker = "extra == 'all'", specifier = ">=0.7" },
     { name = "tiktoken", marker = "extra == 'tokenizer'", specifier = ">=0.7" },
-    { name = "tokenizers", marker = "extra == 'all'", specifier = ">=0.15" },
-    { name = "tokenizers", marker = "extra == 'tokenizer'", specifier = ">=0.15" },
+    { name = "tokenizers", marker = "extra == 'all'", specifier = ">=0.15,<1.0" },
+    { name = "tokenizers", marker = "extra == 'tokenizer'", specifier = ">=0.15,<1.0" },
 ]
 provides-extras = ["tokenizer", "vision", "all", "site"]
 
