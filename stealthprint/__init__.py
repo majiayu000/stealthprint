@@ -1,6 +1,6 @@
 """stealthprint — fingerprint openai-compatible stealth models, model-agnostic."""
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 from .client import ChatClient
 from .layers import (
