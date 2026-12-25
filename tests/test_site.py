@@ -163,6 +163,30 @@ class SiteTests(unittest.TestCase):
         changed = (self.builder.OUT / 'updates/index.html').read_text()
         self.assertEqual(anchors, [value for value in Document(changed).ids if value.startswith('update-')])
 
+    def test_catalog_row_uses_latest_name_and_source_link(self):
+        old = {'name': 'Old catalog title', 'url': 'https://example.com/retired'}
+        current = {'name': 'Revised catalog title', 'url': 'https://example.com/current'}
+        base = {'source_id': 'aitracker-catalog', 'entity_id': 'stable-slug', 'published_at': None}
+        added = {**base, 'id': 'first', 'kind': 'added', 'before': None, 'after': old,
+                 'observed_at': '2026-10-22T00:00:00Z'}
+        renamed = {**base, 'id': 'renamed', 'kind': 'changed', 'before': old, 'after': current,
+                   'observed_at': '2026-10-22T01:00:00Z'}
+        missing = {**base, 'id': 'gone', 'kind': 'missing', 'before': current, 'after': None,
+                   'observed_at': '2026-10-22T02:00:00Z'}
+        for latest, events in [('renamed', [added, renamed]), ('reordered', [renamed, added]),
+                               ('missing', [added, missing, renamed])]:
+            with self.subTest(latest=latest):
+                state = {'checked_at': None, 'sources': {}, 'events': events}
+                with mock.patch.object(self.builder, 'load_state', return_value=state), \
+                     mock.patch.object(self.builder, 'render_page') as render:
+                    self.builder.updates()
+                html = render.call_args.args[3]
+                self.assertIn('<h2>Revised catalog title</h2>', html)
+                self.assertIn('data-search="Revised catalog title ', html)
+                self.assertIn('href="https://example.com/current"', html)
+                self.assertNotIn('href="https://example.com/retired"', html)
+                self.assertIn('Old catalog title', html)  # Retained in the historical diff.
+
     def test_failed_build_keeps_previous_complete_site(self):
         self.build()
         root = self.builder.OUT

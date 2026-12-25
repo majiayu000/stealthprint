@@ -526,6 +526,11 @@ def updates():
     for group in groups[:200]:
         anchor = "update-" + hashlib.sha256((group["source_id"] + ':' + group["identity"]).encode()).hexdigest()[:12]
         latest = group["events"][0]
+        # Feed groups use catalog-level titles across multiple reported stories.
+        # Other groups represent one entity whose name or source URL can change.
+        if group["source_id"] != "aitracker-feed":
+            record = latest["after"] or latest["before"]
+            group["model"], group["url"] = record["name"], record["url"]
         title, tone = label(latest)
         candidates = sorted({identity for item in group['events'] for identity in item.get('candidates', [])})
         signals = sorted({"candidate" if item.get("candidates") else "report" if item["kind"] == "reported" else "change"
