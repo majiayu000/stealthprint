@@ -26,7 +26,10 @@ function selectCandidate(button, updateUrl = true) {
     url.hash = 'probe-details';
     history.replaceState(null, '', url);
   }
-  details.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
+  // Restoring a candidate must not override a link to another section.
+  if (updateUrl || !location.hash) {
+    details.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
+  }
 }
 document.querySelectorAll('[data-candidate]').forEach(button => {
   button.addEventListener('click', () => selectCandidate(button));
@@ -84,11 +87,11 @@ function revealHash() {
   target?.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 window.addEventListener('hashchange', revealHash);
-revealHash();
 
 const selectedCandidate = new URL(location.href).searchParams.get('candidate');
 const selectedButton = [...document.querySelectorAll('[data-candidate]')].find(button => button.dataset.candidate === selectedCandidate);
 if (selectedButton) selectCandidate(selectedButton, false);
+revealHash();
 
 const updateSearch = document.getElementById('update-search');
 if (updateSearch) {
