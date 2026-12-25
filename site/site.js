@@ -95,6 +95,8 @@ if (updateSearch) {
   const kind = document.getElementById('update-kind');
   const signal = document.getElementById('update-signal');
   const rows = [...document.querySelectorAll('[data-update]')];
+  const count = document.getElementById('update-count');
+  const archiveSummary = count.textContent;
   function filterUpdates() {
     const query = updateSearch.value.trim().toLocaleLowerCase();
     let visible = 0;
@@ -104,7 +106,9 @@ if (updateSearch) {
         (signal.value !== '' && !row.dataset.signals.split(' ').includes(signal.value));
       if (!row.hidden) visible++;
     }
-    document.getElementById('update-count').textContent = `${visible} / ${rows.length} 组记录`;
+    count.textContent = query || kind.value || signal.value
+      ? `本页匹配 ${visible} 组 · 筛选范围：${archiveSummary}`
+      : archiveSummary;
     document.getElementById('update-empty').hidden = visible !== 0;
   }
   updateSearch.addEventListener('input', filterUpdates);
