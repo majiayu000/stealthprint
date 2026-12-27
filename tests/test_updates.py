@@ -92,6 +92,40 @@ class UpdateTests(unittest.TestCase):
         repeated, _ = self.run_refresh(response(feed('old', 'corrected', 'release')), sources=(FEED,), minutes=15)
         self.assertEqual(repeated['events'], revised['events'])
 
+    def test_feed_accepts_missing_tags_without_masking_other_stories(self):
+        untagged = feed('ordinary')['items'][0]
+        del untagged['tags']
+        tagged = feed('release', kind='release')['items'][0]
+        state, _ = self.run_refresh(response({'items': [untagged, tagged]}), sources=(FEED,))
+        saved = state['sources'][FEED['id']]
+        self.assertIsNone(saved['error'])
+        self.assertEqual(saved['inventory']['ordinary']['tags'], [])
+        self.assertEqual(saved['inventory']['release']['tags'], ['release'])
+        self.assertEqual([(e['entity_id'], e['kind']) for e in state['events']],
+                         [('ordinary', 'reported'), ('release', 'reported')])
+        evidence = gzip.decompress((self.directory / saved['evidence']).read_bytes())
+        raw = json.loads(json.loads(evidence)['responses'][0]['body'])
+        self.assertNotIn('tags', raw['items'][0])
+
+        repeated, _ = self.run_refresh(response({'items': [{**untagged, 'tags': []}, tagged]}),
+                                       sources=(FEED,), minutes=5)
+        self.assertEqual(repeated['events'], state['events'])
+        self.assertEqual(repeated['sources'][FEED['id']]['evidence'], saved['evidence'])
+
+    def test_feed_rejects_invalid_explicit_tags_without_replacing_history(self):
+        initial, _ = self.run_refresh(response(feed('known')), sources=(FEED,))
+        before = initial['sources'][FEED['id']]
+        for index, tags in enumerate((None, 'release', ['release', 2]), start=1):
+            with self.subTest(tags=tags):
+                malformed = feed('bad')
+                malformed['items'][0]['tags'] = tags
+                state, _ = self.run_refresh(response(malformed), sources=(FEED,), minutes=index * 5)
+                after = state['sources'][FEED['id']]
+                self.assertIsNotNone(after['error'])
+                self.assertEqual(state['events'], initial['events'])
+                for key in ('inventory', 'evidence', 'last_success_at'):
+                    self.assertEqual(after[key], before[key])
+
     def test_one_source_failure_does_not_block_other_and_keeps_baseline(self):
         self.run_refresh(response(catalog('a')))
         state, _ = self.run_refresh(OSError('offline'), response(feed('news')), sources=(ROUTER, FEED), minutes=5)
