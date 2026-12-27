@@ -15,8 +15,10 @@ import os
 import re
 import statistics
 import sys
+import tempfile
 import time
 import urllib.request
+import zlib
 from datetime import date, datetime, timezone
 
 CATALOG = "openrouter.ai/api/v1/models"
@@ -30,6 +32,22 @@ def get(url, timeout=60):
     return gzip.decompress(body) if body[:2] == b"\x1f\x8b" else body
 
 
+def catalog_rows(body):
+    if body[:2] == b"\x1f\x8b":
+        try:
+            body = gzip.decompress(body)
+        except (OSError, EOFError, zlib.error) as error:
+            raise ValueError("invalid gzip snapshot") from error
+    payload = json.loads(body)
+    rows = payload.get("data") if isinstance(payload, dict) else None
+    if not isinstance(rows, list) or not all(
+        isinstance(row, dict) and isinstance(row.get("id"), str) and row["id"].strip()
+        for row in rows
+    ):
+        raise ValueError("expected a catalog data array with model IDs")
+    return rows
+
+
 def snapshots(cache, since="2025"):
     os.makedirs(cache, exist_ok=True)
     cdx = json.loads(get("https://web.archive.org/cdx/search/cdx?url=%s&from=%s&output=json"
@@ -37,25 +55,33 @@ def snapshots(cache, since="2025"):
     out = {}
     for (stamp,) in cdx[1:]:
         path = os.path.join(cache, stamp + ".json")
-        if not os.path.exists(path):
-            try:
-                body = get("https://web.archive.org/web/%sid_/https://%s" % (stamp, CATALOG))
-            except OSError as error:
-                print("skip %s: %s" % (stamp, error), file=sys.stderr)
-                continue
-            with open(path, "wb") as stream:
-                stream.write(body)
-            time.sleep(0.2)
-        with open(path, "rb") as stream:
-            body = stream.read()
-        if body[:2] == b"\x1f\x8b":
-            body = gzip.decompress(body)
         try:
-            data = json.loads(body).get("data")
-        except ValueError:
+            with open(path, "rb") as stream:
+                cached = stream.read()
+        except FileNotFoundError:
+            pass
+        else:
+            try:
+                out[stamp] = catalog_rows(cached)
+                continue
+            except ValueError as error:
+                print("retry invalid cache %s: %s" % (stamp, error), file=sys.stderr)
+
+        try:
+            body = get("https://web.archive.org/web/%sid_/https://%s" % (stamp, CATALOG))
+            time.sleep(0.2)
+            rows = catalog_rows(body)
+        except (OSError, EOFError, ValueError, zlib.error) as error:
+            print("skip %s: %s" % (stamp, error), file=sys.stderr)
             continue
-        if isinstance(data, list):
-            out[stamp] = data
+        # Publish only complete, usable snapshots; an interrupted write must
+        # not leave a cache hit at the final path.
+        with tempfile.TemporaryDirectory(dir=cache) as temporary:
+            staged = os.path.join(temporary, "snapshot.json")
+            with open(staged, "wb") as stream:
+                stream.write(body)
+            os.replace(staged, path)
+        out[stamp] = rows
     return out
 
 
@@ -106,6 +132,8 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     snaps = snapshots(args.cache, args.since)
+    if not snaps:
+        ap.error("no usable Wayback catalog snapshots in the requested window")
     seen = first_seen(snaps)
     start = date(int(min(snaps)[:4]), int(min(snaps)[4:6]), int(min(snaps)[6:8]))
     reveals = json.load(open(args.reveals, encoding="utf-8"))["reveals"]
