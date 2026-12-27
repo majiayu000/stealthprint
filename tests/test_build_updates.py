@@ -176,7 +176,7 @@ throw new Error('This must never execute');
         sdk = next(source for source in SOURCES if source['id'] == 'openai-sdk')
 
         def snapshot(*models):
-            text = 'from typing import Literal\nModel = Literal[' + repr(models)[1:-1] + ']'
+            text = 'from typing import Literal\nChatModel = Literal[' + repr(models)[1:-1] + ']'
             return reply({'name': 'model.py', 'html_url': 'https://example.com/model.py',
                           'encoding': 'base64', 'content': base64.b64encode(text.encode()).decode()})
 
