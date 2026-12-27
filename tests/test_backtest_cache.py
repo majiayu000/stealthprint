@@ -26,13 +26,13 @@ class CatalogCacheTests(unittest.TestCase):
         (self.root / "reveals.json").write_text('{"reveals": []}')
         (self.root / "chronicle.json").write_text('[]')
 
-    def run_backtest(self, responses):
+    def run_backtest(self, responses, stamps=(FIRST, SECOND)):
         requested = []
 
         def open_fixture(request, **_):
             url = request.full_url
             if "/cdx/search/cdx?" in url:
-                return io.BytesIO(json.dumps([["timestamp"], [FIRST], [SECOND]]).encode())
+                return io.BytesIO(json.dumps([["timestamp"]] + [[stamp] for stamp in stamps]).encode())
             stamp = url.split("/web/")[1].split("id_/")[0]
             requested.append(stamp)
             return io.BytesIO(responses[stamp])
@@ -56,6 +56,27 @@ class CatalogCacheTests(unittest.TestCase):
         self.assertEqual(requests, [SECOND])
         self.assertEqual((report["window"], report["snapshots"]), ([FIRST, SECOND], 2))
         self.assertEqual(self.run_backtest({})[1], [])
+
+    def test_report_distinguishes_an_unusable_snapshot_from_an_unlisted_day(self):
+        third = "20250103000000"
+        empty = b'{"data": []}'
+        complete, _ = self.run_backtest({FIRST: VALID, third: empty}, stamps=(FIRST, third))
+        partial, requests = self.run_backtest({SECOND: b"<html>error</html>"},
+                                              stamps=(FIRST, SECOND, third))
+        self.assertEqual(requests, [SECOND])  # The two usable endpoints were cached.
+        self.assertEqual(complete["window"], partial["window"])
+        self.assertEqual((complete["snapshots"], partial["snapshots"]), (2, 2))
+        self.assertNotEqual(complete, partial)
+        self.assertEqual(complete["archive_coverage"],
+                         {"listed_snapshots": 2, "unavailable_timestamps": []})
+        self.assertEqual(partial["archive_coverage"],
+                         {"listed_snapshots": 3, "unavailable_timestamps": [SECOND]})
+
+        repaired, requests = self.run_backtest({SECOND: empty}, stamps=(FIRST, SECOND, third))
+        self.assertEqual(requests, [SECOND])
+        self.assertEqual(repaired["snapshots"], 3)
+        self.assertEqual(repaired["archive_coverage"],
+                         {"listed_snapshots": 3, "unavailable_timestamps": []})
 
     def test_named_leads_keep_preview_and_final_releases_separate(self):
         def catalog(*ids):
