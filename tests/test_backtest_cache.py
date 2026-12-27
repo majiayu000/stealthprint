@@ -79,6 +79,27 @@ class CatalogCacheTests(unittest.TestCase):
         })
         self.assertEqual(report["named_summary"]["matched"], 3)
 
+    def test_bad_optional_created_dates_keep_the_observed_snapshot_day(self):
+        ids = ("boolean", "out-of-range", "before-range", "dated", "revised", "epoch")
+        models = [{"id": name, "name": name, "dates": {"announced": "2025-01-03"}}
+                  for name in ids]
+        (self.root / "chronicle.json").write_text(json.dumps(models))
+
+        def catalog(entries):
+            return json.dumps({"data": [{"id": "fixture/" + name, "created": value}
+                                        for name, value in entries]}).encode()
+
+        report, _ = self.run_backtest({
+            FIRST: catalog([("revised", 1735603200)]),  # 2024-12-31 UTC
+            SECOND: catalog(zip(ids, (True, 10**60, -(10**60), 1735689600.5, False, 0))),
+        })
+        self.assertEqual({row["chronicle"]: row["first_seen"] for row in report["named"]}, {
+            "boolean": "2025-01-02", "out-of-range": "2025-01-02", "before-range": "2025-01-02",
+            "dated": "2025-01-01", "revised": "2024-12-31", "epoch": "1970-01-01",
+        })
+        self.assertEqual(report["snapshots"], 2)
+        self.assertEqual(self.run_backtest({})[1], [])  # Usable archives stay reusable.
+
     def test_no_usable_days_leaves_report_unchanged(self):
         out = self.root / "report.json"
         out.write_text("previous report")

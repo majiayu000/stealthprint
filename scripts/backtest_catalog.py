@@ -92,8 +92,13 @@ def first_seen(snaps):
         for entry in snaps[stamp]:
             row = seen.setdefault(entry["id"], {"first": day, "last": day, "created": None})
             row["last"] = day
-            if isinstance(entry.get("created"), (int, float)):
-                created = datetime.fromtimestamp(entry["created"], timezone.utc).date()
+            value = entry.get("created")
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                try:
+                    created = datetime.fromtimestamp(value, timezone.utc).date()
+                except (OverflowError, OSError, ValueError):
+                    # Bad optional metadata must not discard a dated archive observation.
+                    continue
                 row["created"] = created
                 row["first"] = min(row["first"], created)
     return seen
