@@ -100,6 +100,32 @@ class CatalogCacheTests(unittest.TestCase):
         })
         self.assertEqual(report["named_summary"]["matched"], 3)
 
+    def test_different_archive_observations_remain_visible_when_first_seen_ties(self):
+        third = "20250103000000"
+        names = ("observed", "backdated")
+        models = [{"id": name, "name": name, "dates": {"announced": "2025-01-02"}}
+                  for name in names]
+        reveals = [{"stealth": "fixture/" + name, "release": "2025-01-02",
+                    "status": "confirmed", "chronicle": name, "revealed": name}
+                   for name in (*names, "absent")]
+        (self.root / "chronicle.json").write_text(json.dumps(models))
+        (self.root / "reveals.json").write_text(json.dumps({"reveals": reveals}))
+        report, _ = self.run_backtest({
+            FIRST: b'{"data": [{"id": "fixture/observed"}]}',
+            third: b'{"data": [{"id": "fixture/observed"},'
+                   b'{"id": "fixture/backdated", "created": 1735689600}]}',
+        }, stamps=(FIRST, third))
+
+        for collection, key in (("named", "catalog"), ("stealth", "stealth")):
+            rows = {row[key]: row for row in report[collection]}
+            for name, archived in zip(names, ("2025-01-01", "2025-01-03")):
+                with self.subTest(collection=collection, name=name):
+                    row = rows["fixture/" + name]
+                    self.assertEqual((row["first_seen"], row["lead_days"]), ("2025-01-01", 1))
+                    self.assertEqual(row["first_archived"], archived)
+        missing = next(row for row in report["stealth"] if row["stealth"] == "fixture/absent")
+        self.assertIsNone(missing["first_archived"])
+
     def test_bad_optional_created_dates_keep_the_observed_snapshot_day(self):
         ids = ("boolean", "out-of-range", "before-range", "dated", "revised", "epoch")
         models = [{"id": name, "name": name, "dates": {"announced": "2025-01-03"}}
