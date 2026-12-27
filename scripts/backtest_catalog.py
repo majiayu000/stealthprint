@@ -91,7 +91,7 @@ def first_seen(snaps):
     for stamp in sorted(snaps):
         day = date(int(stamp[:4]), int(stamp[4:6]), int(stamp[6:8]))
         for entry in snaps[stamp]:
-            row = seen.setdefault(entry["id"], {"first": day, "last": day, "created": None})
+            row = seen.setdefault(entry["id"], {"first": day, "first_archived": day, "last": day, "created": None})
             row["last"] = day
             value = entry.get("created")
             if isinstance(value, (int, float)) and not isinstance(value, bool):
@@ -125,6 +125,7 @@ def named_leads(seen, chronicle, start):
             first, catalog_id = min(hits)
             rows.append({"chronicle": model["id"], "catalog": catalog_id, "announced": announced[:10],
                          "first_seen": first.isoformat(),
+                         "first_archived": seen[catalog_id]["first_archived"].isoformat(),
                          "lead_days": (date.fromisoformat(announced[:10]) - first).days})
     return rows
 
@@ -151,6 +152,7 @@ def main(argv=None):
         if row and item["release"] and item["status"] == "confirmed":
             lead = (date.fromisoformat(item["release"]) - row["first"]).days
         stealth.append(dict(item, first_seen=row["first"].isoformat() if row else None,
+                            first_archived=row["first_archived"].isoformat() if row else None,
                             last_seen=row["last"].isoformat() if row else None, lead_days=lead))
 
     if args.chronicle.startswith("http"):
