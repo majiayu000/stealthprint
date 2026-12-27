@@ -13,6 +13,7 @@ import gzip
 import json
 import os
 import re
+import stat
 import statistics
 import sys
 import tempfile
@@ -130,6 +131,32 @@ def named_leads(seen, chronicle, start):
     return rows
 
 
+def write_report(path, text):
+    # open(..., "w") follows output symlinks. Keep the link itself intact.
+    target = os.path.realpath(path)
+    try:
+        info = os.stat(target)
+    except FileNotFoundError:
+        info = None
+    if info is not None and (not stat.S_ISREG(info.st_mode) or info.st_nlink > 1):
+        # A stream or shared inode cannot be replaced without changing its meaning.
+        with open(target, "w", encoding="utf-8") as stream:
+            stream.write(text)
+        return
+    if info is not None and not os.access(target, os.W_OK):
+        raise PermissionError("report is not writable: " + target)
+
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(target)) as temporary:
+        staged = os.path.join(temporary, "report.json")
+        with open(staged, "w", encoding="utf-8") as stream:
+            stream.write(text)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if info is not None:
+            os.chmod(staged, stat.S_IMODE(info.st_mode))
+        os.replace(staged, target)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--cache", default="wayback-cache")
@@ -187,8 +214,7 @@ def main(argv=None):
     }
     text = json.dumps(report, ensure_ascii=False, indent=1, default=str)
     if args.out:
-        with open(args.out, "w", encoding="utf-8") as stream:
-            stream.write(text)
+        write_report(args.out, text)
     print(json.dumps({k: report[k] for k in ("snapshots", "window", "catalog_ids", "archive_coverage", "stealth_summary")}, indent=1))
     for row in stealth:
         print("%-34s first=%s release=%s lead=%s %s" % (row["stealth"], row["first_seen"], row["release"],
