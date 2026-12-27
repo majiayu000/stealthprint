@@ -172,11 +172,14 @@ def _normalize(source, payload):
         rows = []
         for item in _array_field(payload, "items"):
             parse_time(item["date_published"])
-            if not isinstance(item["content_text"], str) or not isinstance(item["tags"], list):
-                raise ValueError("Feed item has invalid text or tags")
+            if not isinstance(item["content_text"], str):
+                raise ValueError("Feed item has invalid text")
+            tags = item.get("tags", [])
+            if not isinstance(tags, list) or any(not isinstance(tag, str) for tag in tags):
+                raise ValueError("Feed tags must be an array of strings")
             rows.append((item["id"], {"name": item["title"], "url": item["url"],
                          "published_at": item["date_published"], "summary": item["content_text"],
-                         "tags": item["tags"]}))
+                         "tags": tags}))
         return _index(rows)
     if kind == "tracker":
         return _index((item["slug"], {"name": item["model"], "maker": item.get("maker"),
