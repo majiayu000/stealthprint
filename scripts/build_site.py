@@ -533,6 +533,9 @@ def updates():
         if group["source_id"] != "aitracker-feed":
             record = latest["after"] or latest["before"]
             group["model"], group["url"] = record["name"], record["url"]
+            if group["source_id"] == "aitracker-catalog":
+                maker = record.get("maker")
+                group["maker"] = maker.strip() if isinstance(maker, str) and maker.strip() else "来源未注明"
         title, tone = label(latest)
         candidates = sorted({identity for item in group['events'] for identity in item.get('candidates', [])})
         signals = sorted({"candidate" if item.get("candidates") else "report" if item["kind"] == "reported" else "change"
