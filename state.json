@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T07:01:46.433384+00:00",
+  "checked_at": "2026-12-27T07:07:41.888866+00:00",
   "events": [
     {
       "after": {
@@ -331276,6 +331276,109 @@
       "observed_at": "2026-12-27T06:35:12.411592+00:00",
       "published_at": null,
       "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "tencent/hy4.1-flash-20261224",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "Tencent: Hy4.1 flash",
+        "pricing": {
+          "completion": "0.0000001405",
+          "input_cache_read": "0.0000000015",
+          "prompt": "0.000000035"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/tencent/hy4.1-flash"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "tencent/hy4.1-flash-20261224",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "Tencent: Hy4.1 flash",
+        "pricing": {
+          "completion": "0.0000001405",
+          "input_cache_read": "0.0000000015",
+          "prompt": "0.000000035"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/tencent/hy4.1-flash"
+      },
+      "before_evidence": "evidence/de340e46c38d61e61b5abba0c8fb94b3a135be455888fdaa82cd836c0611ad27.json.gz",
+      "entity_id": "tencent/hy4.1-flash",
+      "evidence": "evidence/b7acafac7c39726417397d9f7efa9c44c7b92d21d545968ed325de408d911777.json.gz",
+      "id": "9b53f50ce4fd257bde1d8f52",
+      "kind": "changed",
+      "observed_at": "2026-12-27T07:07:41.888866+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
     }
   ],
   "sources": {
@@ -333553,12 +333656,12 @@
       "url": "https://live.aitracker.bot/api/model-pages"
     },
     "aitracker-feed": {
-      "checked_at": "2026-12-27T07:01:46.433384+00:00",
+      "checked_at": "2026-12-27T07:07:41.888866+00:00",
       "error": "ValueError: Source has an empty or duplicate identifier",
       "interval": 300,
       "kind": "feed",
       "name": "AI Tracker 消息",
-      "next_check_at": "2026-12-27T07:06:46.433384+00:00",
+      "next_check_at": "2026-12-27T07:12:41.888866+00:00",
       "url": "https://live.aitracker.bot/feeds/all.json"
     },
     "anthropic-sdk": {
@@ -370460,10 +370563,10 @@
     },
     "openrouter": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-27T07:01:46.433384+00:00",
+      "checked_at": "2026-12-27T07:07:41.888866+00:00",
       "error": null,
       "etag": null,
-      "evidence": "evidence/de340e46c38d61e61b5abba0c8fb94b3a135be455888fdaa82cd836c0611ad27.json.gz",
+      "evidence": "evidence/b7acafac7c39726417397d9f7efa9c44c7b92d21d545968ed325de408d911777.json.gz",
       "interval": 300,
       "inventory": {
         "aion-labs/aion-2.0": {
@@ -388342,6 +388445,7 @@
             "max_completion_tokens",
             "max_tokens",
             "min_p",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -391980,11 +392084,11 @@
         }
       },
       "kind": "openrouter",
-      "last_changed_at": "2026-12-27T06:35:12.411592+00:00",
+      "last_changed_at": "2026-12-27T07:07:41.888866+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T07:01:46.433384+00:00",
+      "last_success_at": "2026-12-27T07:07:41.888866+00:00",
       "name": "OpenRouter · 文本输出",
-      "next_check_at": "2026-12-27T07:06:46.433384+00:00",
+      "next_check_at": "2026-12-27T07:12:41.888866+00:00",
       "url": "https://openrouter.ai/api/v1/models"
     }
   }
