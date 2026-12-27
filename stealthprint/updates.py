@@ -154,6 +154,16 @@ def _array_field(payload, key):
     return rows
 
 
+def _huggingface_files(item):
+    files = []
+    for sibling in _array_field(item, "siblings"):
+        name = sibling.get("rfilename") if isinstance(sibling, dict) else None
+        if not isinstance(name, str) or not name:
+            raise ValueError("Hugging Face file entry must have a nonempty rfilename")
+        files.append(name)
+    return sorted(files)
+
+
 def _normalize(source, payload):
     kind = source["kind"]
     if not isinstance(payload, list if kind == "huggingface" else dict):
@@ -198,7 +208,7 @@ def _normalize(source, payload):
         return _index((item["id"], {"name": item["id"],
                       "url": "https://huggingface.co/" + quote(item["id"], safe="/"),
                       "revision": item["sha"], "pipeline_tag": item.get("pipeline_tag"),
-                      "gated": item.get("gated"), "files": sorted(file["rfilename"] for file in item["siblings"])})
+                      "gated": item.get("gated"), "files": _huggingface_files(item)})
                       for item in payload)
     if kind == "sdk":
         if payload["encoding"] != "base64":
