@@ -9,6 +9,7 @@ python scripts/backtest_catalog.py --cache wayback-cache --out backtest.json
 ## 数据
 
 - Wayback Machine 对 `openrouter.ai/api/v1/models` 的 180 份有效快照，时间范围 2025-01-17 ~ 2026-10-19，共 1056 个 id，其中 585 个已从目录中消失。
+- JSON 报告的 `snapshots` 是有效快照数；`archive_coverage.listed_snapshots` 是 CDX 返回的不重复时间戳数，`unavailable_timestamps` 列出本次未能读取的快照。有效的空目录也计为成功。CDX 从未列出的日期不在此统计内。
 - 首见日期取"最早出现该 id 的快照"和"OpenRouter 自带 `created` 字段"中较早的一个。
 - 揭晓身份见 [`eval/reveals.json`](../eval/reveals.json)：只把 OpenRouter 或厂商正式确认的身份计为 `confirmed`。部署方自述且有争议的（union-alpha）、社区推测的（space-bunny）、身份未知的（cypher、aurora）都不计分。
 - 发布日期优先用 model-chronicle 的 `announced`。

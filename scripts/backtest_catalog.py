@@ -53,7 +53,8 @@ def snapshots(cache, since="2025"):
     cdx = json.loads(get("https://web.archive.org/cdx/search/cdx?url=%s&from=%s&output=json"
                          "&fl=timestamp&filter=statuscode:200&collapse=timestamp:8" % (CATALOG, since)))
     out = {}
-    for (stamp,) in cdx[1:]:
+    listed = [stamp for (stamp,) in cdx[1:]]
+    for stamp in listed:
         path = os.path.join(cache, stamp + ".json")
         try:
             with open(path, "rb") as stream:
@@ -82,7 +83,7 @@ def snapshots(cache, since="2025"):
                 stream.write(body)
             os.replace(staged, path)
         out[stamp] = rows
-    return out
+    return out, sorted(set(listed).difference(out))
 
 
 def first_seen(snaps):
@@ -137,7 +138,7 @@ def main(argv=None):
     ap.add_argument("--out", default=None)
     args = ap.parse_args(argv)
 
-    snaps = snapshots(args.cache, args.since)
+    snaps, unavailable = snapshots(args.cache, args.since)
     if not snaps:
         ap.error("no usable Wayback catalog snapshots in the requested window")
     seen = first_seen(snaps)
@@ -170,6 +171,8 @@ def main(argv=None):
     stealth_leads = sorted(events.values())
     report = {
         "snapshots": len(snaps), "window": [min(snaps), max(snaps)], "catalog_ids": len(seen),
+        "archive_coverage": {"listed_snapshots": len(snaps) + len(unavailable),
+                             "unavailable_timestamps": unavailable},
         "stealth": stealth,
         "stealth_summary": {"confirmed_release_events": len(stealth_leads),
                             "median_lead_days": statistics.median(stealth_leads) if stealth_leads else None,
@@ -184,7 +187,7 @@ def main(argv=None):
     if args.out:
         with open(args.out, "w", encoding="utf-8") as stream:
             stream.write(text)
-    print(json.dumps({k: report[k] for k in ("snapshots", "window", "catalog_ids", "stealth_summary")}, indent=1))
+    print(json.dumps({k: report[k] for k in ("snapshots", "window", "catalog_ids", "archive_coverage", "stealth_summary")}, indent=1))
     for row in stealth:
         print("%-34s first=%s release=%s lead=%s %s" % (row["stealth"], row["first_seen"], row["release"],
                                                        row["lead_days"], row["status"]))
