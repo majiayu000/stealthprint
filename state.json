@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T08:20:20.346872+00:00",
+  "checked_at": "2026-12-27T09:37:39.828983+00:00",
   "events": [
     {
       "after": {
@@ -331717,12 +331717,224 @@
       "observed_at": "2026-12-27T08:15:09.181515+00:00",
       "published_at": null,
       "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "moonshotai/kimi-k3.1-pro-20261023",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "MoonshotAI: Kimi K3.1 Pro (TEE)",
+        "pricing": {
+          "completion": "0.0000135",
+          "input_cache_read": "0.00000027",
+          "prompt": "0.0000027"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logprobs",
+          "max_tokens",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro:tee"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "moonshotai/kimi-k3.1-pro-20261023",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "MoonshotAI: Kimi K3.1 Pro (TEE)",
+        "pricing": {
+          "completion": "0.0000135",
+          "input_cache_read": "0.00000027",
+          "prompt": "0.0000027"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logprobs",
+          "max_tokens",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro:tee"
+      },
+      "before_evidence": "evidence/2c401d0626005339437b97bfcc9258d113b1cd3596cdd5a806c96a5c46f55458.json.gz",
+      "entity_id": "moonshotai/kimi-k3.1-pro:tee",
+      "evidence": "evidence/a613ace225063b611a8259236a489a1a6def877c1f3000ba2a739eecac1ad10d.json.gz",
+      "id": "969b4421cc7c8e21f5bd2425",
+      "kind": "changed",
+      "observed_at": "2026-12-27T09:37:39.828983+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": {
+          "name": "MoonshotAI: Kimi K3.1 Pro",
+          "slug": "moonshotai/kimi-k3.1-pro"
+        },
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Router"
+        },
+        "canonical_slug": "~moonshotai/kimi-pro-latest",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "MoonshotAI: Kimi Pro Latest (TEE)",
+        "pricing": {
+          "completion": "0.0000135",
+          "input_cache_read": "0.00000027",
+          "prompt": "0.0000027"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logprobs",
+          "max_tokens",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/~moonshotai/kimi-pro-latest:tee"
+      },
+      "before": {
+        "alias_target": {
+          "name": "MoonshotAI: Kimi K3.1 Pro",
+          "slug": "moonshotai/kimi-k3.1-pro"
+        },
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Router"
+        },
+        "canonical_slug": "~moonshotai/kimi-pro-latest",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "MoonshotAI: Kimi Pro Latest (TEE)",
+        "pricing": {
+          "completion": "0.0000135",
+          "input_cache_read": "0.00000027",
+          "prompt": "0.0000027"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logprobs",
+          "max_tokens",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/~moonshotai/kimi-pro-latest:tee"
+      },
+      "before_evidence": "evidence/2c401d0626005339437b97bfcc9258d113b1cd3596cdd5a806c96a5c46f55458.json.gz",
+      "entity_id": "~moonshotai/kimi-pro-latest:tee",
+      "evidence": "evidence/a613ace225063b611a8259236a489a1a6def877c1f3000ba2a739eecac1ad10d.json.gz",
+      "id": "5df712be919e6c1ed8e0cd7d",
+      "kind": "changed",
+      "observed_at": "2026-12-27T09:37:39.828983+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
     }
   ],
   "sources": {
     "aitracker-catalog": {
       "baseline_at": "2026-10-19T22:29:44.347714+00:00",
-      "checked_at": "2026-12-27T08:15:09.181515+00:00",
+      "checked_at": "2026-12-27T09:37:39.828983+00:00",
       "error": null,
       "etag": "W/\"194f4-Gyi9BkCx8XgFCbXEGyo8b/ZRWE8\"",
       "evidence": "evidence/1cbcd6d51e3e67d76656b73c48efa7fa2b814e762f57fec0218a6ad3b408bd6a.json.gz",
@@ -333988,23 +334200,23 @@
       "kind": "tracker",
       "last_changed_at": "2026-12-27T03:33:42.210778+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T08:15:09.181515+00:00",
+      "last_success_at": "2026-12-27T09:37:39.828983+00:00",
       "name": "AI Tracker 目录",
-      "next_check_at": "2026-12-27T08:30:09.181515+00:00",
+      "next_check_at": "2026-12-27T09:52:39.828983+00:00",
       "url": "https://live.aitracker.bot/api/model-pages"
     },
     "aitracker-feed": {
-      "checked_at": "2026-12-27T08:20:20.346872+00:00",
+      "checked_at": "2026-12-27T09:37:39.828983+00:00",
       "error": "ValueError: Source has an empty or duplicate identifier",
       "interval": 300,
       "kind": "feed",
       "name": "AI Tracker 消息",
-      "next_check_at": "2026-12-27T08:25:20.346872+00:00",
+      "next_check_at": "2026-12-27T09:42:39.828983+00:00",
       "url": "https://live.aitracker.bot/feeds/all.json"
     },
     "anthropic-sdk": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-27T08:15:09.181515+00:00",
+      "checked_at": "2026-12-27T09:37:39.828983+00:00",
       "error": null,
       "etag": "\"c6d0c5a7ec39f7c60b92b987dec79be65e63673e\"",
       "evidence": "evidence/b9ce16a2dca938f9c1a4fab3a44369b91a560b4ac66617e643f68c2cee14ae5c.json.gz",
@@ -334044,9 +334256,9 @@
       "kind": "sdk",
       "last_changed_at": "2026-12-22T01:47:00.082099+00:00",
       "last_modified": "Mon, 21 Dec 2026 19:29:20 GMT",
-      "last_success_at": "2026-12-27T08:15:09.181515+00:00",
+      "last_success_at": "2026-12-27T09:37:39.828983+00:00",
       "name": "Anthropic SDK",
-      "next_check_at": "2026-12-27T08:30:09.181515+00:00",
+      "next_check_at": "2026-12-27T09:52:39.828983+00:00",
       "url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/contents/src/anthropic/types/model.py?ref=main"
     },
     "gemini-cli-build": {
@@ -334057,7 +334269,7 @@
         "version": "0.74.1"
       },
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-27T08:15:09.181515+00:00",
+      "checked_at": "2026-12-27T09:37:39.828983+00:00",
       "error": null,
       "etag": null,
       "evidence": "evidence/34990d549efc87e793c5e23b41b96317609dfe08af05409c8711f8e946118196.json.gz",
@@ -334171,16 +334383,16 @@
       "kind": "gemini-build",
       "last_changed_at": "2026-10-28T06:21:39.408622+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T08:15:09.181515+00:00",
+      "last_success_at": "2026-12-27T09:37:39.828983+00:00",
       "name": "Gemini CLI · 公开构建",
-      "next_check_at": "2026-12-27T09:15:09.181515+00:00",
+      "next_check_at": "2026-12-27T10:37:39.828983+00:00",
       "url": "https://registry.npmjs.org/@google/gemini-cli-core/latest"
     },
     "huggingface-deepseek": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-27T08:15:09.181515+00:00",
+      "checked_at": "2026-12-27T09:37:39.828983+00:00",
       "error": null,
-      "etag": "W/\"45a7d-V5KEHMVCg2rjrNrvu0iqUcjj8uU\"",
+      "etag": "W/\"45a7e-RccQ2mJjlv5y6j0qhWoBM+Ncahs\"",
       "evidence": "evidence/57fb90a562a2052308428132c76e939d4d4c4b73bfc29a2e913c6483a1b834e9.json.gz",
       "interval": 900,
       "inventory": {
@@ -340175,16 +340387,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-14T21:29:26.171108+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T08:15:09.181515+00:00",
+      "last_success_at": "2026-12-27T09:37:39.828983+00:00",
       "name": "Hugging Face · DeepSeek",
-      "next_check_at": "2026-12-27T08:30:09.181515+00:00",
+      "next_check_at": "2026-12-27T09:52:39.828983+00:00",
       "url": "https://huggingface.co/api/models?author=deepseek-ai&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-minimax": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-27T08:15:09.181515+00:00",
+      "checked_at": "2026-12-27T09:37:39.828983+00:00",
       "error": null,
-      "etag": "W/\"388d8-C0DK4vGeWwgsnHTLZnHUsYDKis0\"",
+      "etag": "W/\"388d8-HlVH+XdCl3atJMUD3n9fmrDv17g\"",
       "evidence": "evidence/0c1284e4bb2763a982aabcf5236cde05c4aa2d7592492bacca0d45456b0e0183.json.gz",
       "interval": 900,
       "inventory": {
@@ -344864,16 +345076,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-11-24T10:21:50.241353+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T08:15:09.181515+00:00",
+      "last_success_at": "2026-12-27T09:37:39.828983+00:00",
       "name": "Hugging Face · MiniMax",
-      "next_check_at": "2026-12-27T08:30:09.181515+00:00",
+      "next_check_at": "2026-12-27T09:52:39.828983+00:00",
       "url": "https://huggingface.co/api/models?author=MiniMaxAI&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-mistral": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-27T08:15:09.181515+00:00",
+      "checked_at": "2026-12-27T09:37:39.828983+00:00",
       "error": null,
-      "etag": "W/\"2fa04-AU1bG0MP6Amoo3HwlVek5WkK/UM\"",
+      "etag": "W/\"2fa04-dFZ7bGHCOL7Yj3LszjY76emV7dQ\"",
       "evidence": "evidence/8feda3393f70c7d1d9d001916b152a83da0ac06c76904873a37b6c4fad354dd2.json.gz",
       "interval": 900,
       "inventory": {
@@ -348588,16 +348800,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-21T09:45:34.477807+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T08:15:09.181515+00:00",
+      "last_success_at": "2026-12-27T09:37:39.828983+00:00",
       "name": "Hugging Face · Mistral",
-      "next_check_at": "2026-12-27T08:30:09.181515+00:00",
+      "next_check_at": "2026-12-27T09:52:39.828983+00:00",
       "url": "https://huggingface.co/api/models?author=mistralai&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-moonshot": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-27T08:15:09.181515+00:00",
+      "checked_at": "2026-12-27T09:37:39.828983+00:00",
       "error": null,
-      "etag": "W/\"1112a-nho5GoO/rVhVbANUdrrFv41i+gA\"",
+      "etag": "W/\"1112a-Yb5F5iYPpHj4q2GDb75eDbHnNk8\"",
       "evidence": "evidence/cbea7a318e1f4bf5acd81f17536c8f2924a1d717b7f154e5e466ec80841b3ef7.json.gz",
       "interval": 900,
       "inventory": {
@@ -350087,16 +350299,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-17T11:56:49.026251+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T08:15:09.181515+00:00",
+      "last_success_at": "2026-12-27T09:37:39.828983+00:00",
       "name": "Hugging Face · Moonshot",
-      "next_check_at": "2026-12-27T08:30:09.181515+00:00",
+      "next_check_at": "2026-12-27T09:52:39.828983+00:00",
       "url": "https://huggingface.co/api/models?author=moonshotai&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-qwen": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-27T08:15:09.181515+00:00",
+      "checked_at": "2026-12-27T09:37:39.828983+00:00",
       "error": null,
-      "etag": "W/\"3710a-sU3jLK6KxuIwoVmvPtRq5J3BjE4\"",
+      "etag": "W/\"3710a-DvWC0yrzK3V277zVbHVpx6odzZM\"",
       "evidence": "evidence/4df72b0f1589cf6fadf0c06ee94014d9a5f26e0923e0842a27531a8fcc960aa1.json.gz",
       "interval": 900,
       "inventory": {
@@ -366083,14 +366295,14 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-08T08:11:59.179081+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T08:15:09.181515+00:00",
+      "last_success_at": "2026-12-27T09:37:39.828983+00:00",
       "name": "Hugging Face · Qwen",
-      "next_check_at": "2026-12-27T08:30:09.181515+00:00",
+      "next_check_at": "2026-12-27T09:52:39.828983+00:00",
       "url": "https://huggingface.co/api/models?author=Qwen&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "models-dev": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-27T08:15:09.181515+00:00",
+      "checked_at": "2026-12-27T09:37:39.828983+00:00",
       "error": null,
       "etag": "\"5d31be514fc4864ddee953faf2dee584\"",
       "evidence": "evidence/2e621b4b3fcee96e472874de1a64d0386ca8afca207a315b126aa835998c4cfa.json.gz",
@@ -370775,14 +370987,14 @@
       "kind": "models-dev",
       "last_changed_at": "2026-12-25T05:56:07.230879+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T08:15:09.181515+00:00",
+      "last_success_at": "2026-12-27T09:37:39.828983+00:00",
       "name": "models.dev · OpenCode",
-      "next_check_at": "2026-12-27T08:30:09.181515+00:00",
+      "next_check_at": "2026-12-27T09:52:39.828983+00:00",
       "url": "https://models.dev/api.json"
     },
     "openai-sdk": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-27T08:15:09.181515+00:00",
+      "checked_at": "2026-12-27T09:37:39.828983+00:00",
       "error": null,
       "etag": "\"6dde7c2a43fe8a7a84434cc0a76f0ae309fc646d\"",
       "evidence": "evidence/3c0a238a5fed0a39c8fbecd21a44e76e2c0b590374da40a64b69937fe54fb866.json.gz",
@@ -370894,17 +371106,17 @@
       "kind": "sdk",
       "last_changed_at": "2026-12-12T08:16:27.713098+00:00",
       "last_modified": "Sat, 12 Dec 2026 04:21:54 GMT",
-      "last_success_at": "2026-12-27T08:15:09.181515+00:00",
+      "last_success_at": "2026-12-27T09:37:39.828983+00:00",
       "name": "OpenAI SDK",
-      "next_check_at": "2026-12-27T08:30:09.181515+00:00",
+      "next_check_at": "2026-12-27T09:52:39.828983+00:00",
       "url": "https://api.github.com/repos/openai/openai-python/contents/src/openai/types/shared/chat_model.py?ref=main"
     },
     "openrouter": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-27T08:20:20.346872+00:00",
+      "checked_at": "2026-12-27T09:37:39.828983+00:00",
       "error": null,
       "etag": null,
-      "evidence": "evidence/2c401d0626005339437b97bfcc9258d113b1cd3596cdd5a806c96a5c46f55458.json.gz",
+      "evidence": "evidence/a613ace225063b611a8259236a489a1a6def877c1f3000ba2a739eecac1ad10d.json.gz",
       "interval": 300,
       "inventory": {
         "aion-labs/aion-2.0": {
@@ -379807,6 +380019,7 @@
             "include_reasoning",
             "logprobs",
             "max_tokens",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -391786,6 +391999,7 @@
             "include_reasoning",
             "logprobs",
             "max_tokens",
+            "parallel_tool_calls",
             "presence_penalty",
             "reasoning",
             "reasoning_effort",
@@ -392424,11 +392638,11 @@
         }
       },
       "kind": "openrouter",
-      "last_changed_at": "2026-12-27T08:15:09.181515+00:00",
+      "last_changed_at": "2026-12-27T09:37:39.828983+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T08:20:20.346872+00:00",
+      "last_success_at": "2026-12-27T09:37:39.828983+00:00",
       "name": "OpenRouter · 文本输出",
-      "next_check_at": "2026-12-27T08:25:20.346872+00:00",
+      "next_check_at": "2026-12-27T09:42:39.828983+00:00",
       "url": "https://openrouter.ai/api/v1/models"
     }
   }
