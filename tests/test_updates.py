@@ -1,6 +1,7 @@
 """Exercise source failures and history transitions without model/API calls."""
 import base64
 from datetime import datetime, timedelta, timezone
+from email.message import Message
 import gzip
 import hashlib
 from http.client import IncompleteRead
@@ -11,6 +12,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
+from urllib.response import addinfourl
 
 from stealthprint.updates import SOURCES, group_updates, load_state, refresh_monitor
 
@@ -204,6 +206,34 @@ class UpdateTests(unittest.TestCase):
         failed, _ = self.run_refresh(first, OSError('page two failed'), sources=(HF,), minutes=15)
         self.assertEqual(failed['sources'][HF['id']]['inventory'], before)
         self.assertEqual(failed['events'], [])
+
+    def test_repeated_link_fields_keep_paginated_catalog_complete(self):
+        self.run_refresh(response([hf_model('org/a'), hf_model('org/b')]), sources=(HF,))
+        next_url = HF['url'] + '&cursor=page2'
+        next_link = f'<{next_url}>; rel="next"'
+        first_link = f'<{HF["url"]}>; rel="first"'
+        updated = {**hf_model('org/b'), 'sha': 'revision2'}
+
+        def http_page(items, links=()):
+            body = json.dumps(items).encode()
+            headers = Message()
+            headers['Content-Length'] = str(len(body))
+            for name, link in links:
+                headers[name] = link
+            return addinfourl(io.BytesIO(body), headers, HF['url'], 200)
+
+        pages = [http_page([hf_model('org/a')], [('Link', next_link), ('LINK', first_link)]),
+                 http_page([updated])]
+        with patch('urllib.request.urlopen', side_effect=pages) as fetch:
+            state = refresh_monitor(self.directory, sources=(HF,), now=NOW + timedelta(minutes=15))
+        saved = state['sources'][HF['id']]
+        self.assertEqual([(event['entity_id'], event['kind']) for event in state['events']],
+                         [('org/b', 'changed')])
+        self.assertIsNone(saved['error'])
+        self.assertEqual(saved['inventory']['org/b']['revision'], 'revision2')
+        self.assertEqual([call.args[0].full_url for call in fetch.call_args_list], [HF['url'], next_url])
+        evidence = json.loads(gzip.decompress((self.directory / saved['evidence']).read_bytes()))
+        self.assertEqual(evidence['responses'][0]['headers']['link'], f'{next_link}, {first_link}')
 
     def test_non_array_huggingface_page_preserves_last_complete_snapshot(self):
         baseline, _ = self.run_refresh(response([hf_model('org/a'), hf_model('org/b')]), sources=(HF,))

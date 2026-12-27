@@ -96,7 +96,14 @@ def _fetch(url, headers, deadline):
     with response:
         if time.monotonic() >= deadline:
             raise TimeoutError(timeout_message)
-        headers = {k.lower(): v for k, v in response.headers.items() if k.lower() in HEADER_NAMES}
+        headers = {}
+        for name, value in response.headers.items():
+            name = name.lower()
+            if name in HEADER_NAMES:
+                # Link is a list field; separate lines are equivalent to one comma-separated value.
+                if name == "link" and name in headers:
+                    value = headers[name] + ", " + value
+                headers[name] = value
         if response.code == 304:
             return 304, headers, b""
         chunks, size = [], 0
