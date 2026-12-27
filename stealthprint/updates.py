@@ -230,6 +230,8 @@ def _collect(source, previous, deadline):
             return inventory, headers, envelope
         if source["kind"] != "huggingface":
             return _normalize(source["kind"], data), headers, {"responses": responses}
+        if not isinstance(data, list):
+            raise ValueError("Hugging Face page must be a JSON array")
         records.extend(data)
         link = re.search(r'<([^>]+)>;\s*rel="next"', headers.get("link", ""))
         url = link.group(1) if link else None
