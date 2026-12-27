@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T07:07:41.888866+00:00",
+  "checked_at": "2026-12-27T07:17:28.459750+00:00",
   "events": [
     {
       "after": {
@@ -331379,12 +331379,248 @@
       "observed_at": "2026-12-27T07:07:41.888866+00:00",
       "published_at": null,
       "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "file"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Claude"
+        },
+        "canonical_slug": "anthropic/claude-haiku-5.5-20261007",
+        "context_length": 1000000,
+        "expiration_date": null,
+        "name": "Anthropic: Claude Haiku 5.5",
+        "pricing": {
+          "completion": "0.0000005",
+          "input_cache_read": "0.00000001",
+          "input_cache_write": "0.000000125",
+          "input_cache_write_1h": "0.0000002",
+          "overrides": [
+            {
+              "completion": "0.0000025",
+              "input_cache_read": "0.00000005",
+              "input_cache_write": "0.000000625",
+              "input_cache_write_1h": "0.000001",
+              "min_prompt_tokens": 100000,
+              "prompt": "0.0000005"
+            }
+          ],
+          "prompt": "0.0000001",
+          "web_search": "0.01"
+        },
+        "supported_parameters": [
+          "include_reasoning",
+          "max_completion_tokens",
+          "max_tokens",
+          "parallel_tool_calls",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "verbosity"
+        ],
+        "url": "https://openrouter.ai/anthropic/claude-haiku-5.5"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "file"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Claude"
+        },
+        "canonical_slug": "anthropic/claude-haiku-5.5-20261007",
+        "context_length": 1000000,
+        "expiration_date": null,
+        "name": "Anthropic: Claude Haiku 5.5",
+        "pricing": {
+          "completion": "0.0000005",
+          "input_cache_read": "0.00000001",
+          "input_cache_write": "0.000000125",
+          "input_cache_write_1h": "0.0000002",
+          "overrides": [
+            {
+              "completion": "0.0000025",
+              "input_cache_read": "0.00000005",
+              "input_cache_write": "0.000000625",
+              "input_cache_write_1h": "0.000001",
+              "min_prompt_tokens": 100000,
+              "prompt": "0.0000005"
+            }
+          ],
+          "prompt": "0.0000001",
+          "web_search": "0.01"
+        },
+        "supported_parameters": [
+          "include_reasoning",
+          "max_completion_tokens",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "verbosity"
+        ],
+        "url": "https://openrouter.ai/anthropic/claude-haiku-5.5"
+      },
+      "before_evidence": "evidence/b7acafac7c39726417397d9f7efa9c44c7b92d21d545968ed325de408d911777.json.gz",
+      "entity_id": "anthropic/claude-haiku-5.5",
+      "evidence": "evidence/02d37c21aac989a57e2dbc4f5caaf22410fcbfc05d3c510adda0635225b66a32.json.gz",
+      "id": "ed9b3680a9abaf0c05ce46be",
+      "kind": "changed",
+      "observed_at": "2026-12-27T07:17:28.459750+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": {
+          "name": "Anthropic: Claude Haiku 5.5",
+          "slug": "anthropic/claude-haiku-5.5"
+        },
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "file"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Router"
+        },
+        "canonical_slug": "~anthropic/claude-haiku-latest",
+        "context_length": 1000000,
+        "expiration_date": null,
+        "name": "Anthropic: Claude Haiku Latest",
+        "pricing": {
+          "completion": "0.0000005",
+          "input_cache_read": "0.00000001",
+          "input_cache_write": "0.000000125",
+          "input_cache_write_1h": "0.0000002",
+          "overrides": [
+            {
+              "completion": "0.0000025",
+              "input_cache_read": "0.00000005",
+              "input_cache_write": "0.000000625",
+              "input_cache_write_1h": "0.000001",
+              "min_prompt_tokens": 100000,
+              "prompt": "0.0000005"
+            }
+          ],
+          "prompt": "0.0000001",
+          "web_search": "0.01"
+        },
+        "supported_parameters": [
+          "include_reasoning",
+          "max_completion_tokens",
+          "max_tokens",
+          "parallel_tool_calls",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "verbosity"
+        ],
+        "url": "https://openrouter.ai/~anthropic/claude-haiku-latest"
+      },
+      "before": {
+        "alias_target": {
+          "name": "Anthropic: Claude Haiku 5.5",
+          "slug": "anthropic/claude-haiku-5.5"
+        },
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "file"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Router"
+        },
+        "canonical_slug": "~anthropic/claude-haiku-latest",
+        "context_length": 1000000,
+        "expiration_date": null,
+        "name": "Anthropic: Claude Haiku Latest",
+        "pricing": {
+          "completion": "0.0000005",
+          "input_cache_read": "0.00000001",
+          "input_cache_write": "0.000000125",
+          "input_cache_write_1h": "0.0000002",
+          "overrides": [
+            {
+              "completion": "0.0000025",
+              "input_cache_read": "0.00000005",
+              "input_cache_write": "0.000000625",
+              "input_cache_write_1h": "0.000001",
+              "min_prompt_tokens": 100000,
+              "prompt": "0.0000005"
+            }
+          ],
+          "prompt": "0.0000001",
+          "web_search": "0.01"
+        },
+        "supported_parameters": [
+          "include_reasoning",
+          "max_completion_tokens",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "verbosity"
+        ],
+        "url": "https://openrouter.ai/~anthropic/claude-haiku-latest"
+      },
+      "before_evidence": "evidence/b7acafac7c39726417397d9f7efa9c44c7b92d21d545968ed325de408d911777.json.gz",
+      "entity_id": "~anthropic/claude-haiku-latest",
+      "evidence": "evidence/02d37c21aac989a57e2dbc4f5caaf22410fcbfc05d3c510adda0635225b66a32.json.gz",
+      "id": "802f80e55543387d7f15c66e",
+      "kind": "changed",
+      "observed_at": "2026-12-27T07:17:28.459750+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
     }
   ],
   "sources": {
     "aitracker-catalog": {
       "baseline_at": "2026-10-19T22:29:44.347714+00:00",
-      "checked_at": "2026-12-27T06:55:42.464061+00:00",
+      "checked_at": "2026-12-27T07:17:28.459750+00:00",
       "error": null,
       "etag": "W/\"194f4-Gyi9BkCx8XgFCbXEGyo8b/ZRWE8\"",
       "evidence": "evidence/1cbcd6d51e3e67d76656b73c48efa7fa2b814e762f57fec0218a6ad3b408bd6a.json.gz",
@@ -333650,23 +333886,23 @@
       "kind": "tracker",
       "last_changed_at": "2026-12-27T03:33:42.210778+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T06:55:42.464061+00:00",
+      "last_success_at": "2026-12-27T07:17:28.459750+00:00",
       "name": "AI Tracker 目录",
-      "next_check_at": "2026-12-27T07:10:42.464061+00:00",
+      "next_check_at": "2026-12-27T07:32:28.459750+00:00",
       "url": "https://live.aitracker.bot/api/model-pages"
     },
     "aitracker-feed": {
-      "checked_at": "2026-12-27T07:07:41.888866+00:00",
+      "checked_at": "2026-12-27T07:17:28.459750+00:00",
       "error": "ValueError: Source has an empty or duplicate identifier",
       "interval": 300,
       "kind": "feed",
       "name": "AI Tracker 消息",
-      "next_check_at": "2026-12-27T07:12:41.888866+00:00",
+      "next_check_at": "2026-12-27T07:22:28.459750+00:00",
       "url": "https://live.aitracker.bot/feeds/all.json"
     },
     "anthropic-sdk": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-27T06:55:42.464061+00:00",
+      "checked_at": "2026-12-27T07:17:28.459750+00:00",
       "error": null,
       "etag": "\"c6d0c5a7ec39f7c60b92b987dec79be65e63673e\"",
       "evidence": "evidence/b9ce16a2dca938f9c1a4fab3a44369b91a560b4ac66617e643f68c2cee14ae5c.json.gz",
@@ -333706,9 +333942,9 @@
       "kind": "sdk",
       "last_changed_at": "2026-12-22T01:47:00.082099+00:00",
       "last_modified": "Mon, 21 Dec 2026 19:29:20 GMT",
-      "last_success_at": "2026-12-27T06:55:42.464061+00:00",
+      "last_success_at": "2026-12-27T07:17:28.459750+00:00",
       "name": "Anthropic SDK",
-      "next_check_at": "2026-12-27T07:10:42.464061+00:00",
+      "next_check_at": "2026-12-27T07:32:28.459750+00:00",
       "url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/contents/src/anthropic/types/model.py?ref=main"
     },
     "gemini-cli-build": {
@@ -333840,9 +334076,9 @@
     },
     "huggingface-deepseek": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-27T06:55:42.464061+00:00",
+      "checked_at": "2026-12-27T07:17:28.459750+00:00",
       "error": null,
-      "etag": "W/\"45a7d-2WgjdN64i7T4znPPf3sWrGnYGq4\"",
+      "etag": "W/\"45a7d-qLvAbmHnOwMsV/f232y56/Gd3yU\"",
       "evidence": "evidence/57fb90a562a2052308428132c76e939d4d4c4b73bfc29a2e913c6483a1b834e9.json.gz",
       "interval": 900,
       "inventory": {
@@ -339837,14 +340073,14 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-14T21:29:26.171108+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T06:55:42.464061+00:00",
+      "last_success_at": "2026-12-27T07:17:28.459750+00:00",
       "name": "Hugging Face · DeepSeek",
-      "next_check_at": "2026-12-27T07:10:42.464061+00:00",
+      "next_check_at": "2026-12-27T07:32:28.459750+00:00",
       "url": "https://huggingface.co/api/models?author=deepseek-ai&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-minimax": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-27T06:55:42.464061+00:00",
+      "checked_at": "2026-12-27T07:17:28.459750+00:00",
       "error": null,
       "etag": "W/\"388d8-l5H9Mu+z3VybrSfqjW+r8sPajbA\"",
       "evidence": "evidence/0c1284e4bb2763a982aabcf5236cde05c4aa2d7592492bacca0d45456b0e0183.json.gz",
@@ -344526,14 +344762,14 @@
       "kind": "huggingface",
       "last_changed_at": "2026-11-24T10:21:50.241353+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T06:55:42.464061+00:00",
+      "last_success_at": "2026-12-27T07:17:28.459750+00:00",
       "name": "Hugging Face · MiniMax",
-      "next_check_at": "2026-12-27T07:10:42.464061+00:00",
+      "next_check_at": "2026-12-27T07:32:28.459750+00:00",
       "url": "https://huggingface.co/api/models?author=MiniMaxAI&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-mistral": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-27T06:55:42.464061+00:00",
+      "checked_at": "2026-12-27T07:17:28.459750+00:00",
       "error": null,
       "etag": "W/\"2fa04-hZt3yd6ONl/x2HJEMzKl39QVABo\"",
       "evidence": "evidence/8feda3393f70c7d1d9d001916b152a83da0ac06c76904873a37b6c4fad354dd2.json.gz",
@@ -348250,14 +348486,14 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-21T09:45:34.477807+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T06:55:42.464061+00:00",
+      "last_success_at": "2026-12-27T07:17:28.459750+00:00",
       "name": "Hugging Face · Mistral",
-      "next_check_at": "2026-12-27T07:10:42.464061+00:00",
+      "next_check_at": "2026-12-27T07:32:28.459750+00:00",
       "url": "https://huggingface.co/api/models?author=mistralai&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-moonshot": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-27T06:55:42.464061+00:00",
+      "checked_at": "2026-12-27T07:17:28.459750+00:00",
       "error": null,
       "etag": "W/\"1112a-2p4MwlcRV88qDuwp3QVwa9Bv1ls\"",
       "evidence": "evidence/cbea7a318e1f4bf5acd81f17536c8f2924a1d717b7f154e5e466ec80841b3ef7.json.gz",
@@ -349749,16 +349985,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-17T11:56:49.026251+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T06:55:42.464061+00:00",
+      "last_success_at": "2026-12-27T07:17:28.459750+00:00",
       "name": "Hugging Face · Moonshot",
-      "next_check_at": "2026-12-27T07:10:42.464061+00:00",
+      "next_check_at": "2026-12-27T07:32:28.459750+00:00",
       "url": "https://huggingface.co/api/models?author=moonshotai&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-qwen": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-27T06:55:42.464061+00:00",
+      "checked_at": "2026-12-27T07:17:28.459750+00:00",
       "error": null,
-      "etag": "W/\"3710a-7Lf79pkBWM6MTO5nAfWMfBT3LRw\"",
+      "etag": "W/\"3710a-l6YWrH0PwuLMM+7Bp5tzVxLLHb0\"",
       "evidence": "evidence/4df72b0f1589cf6fadf0c06ee94014d9a5f26e0923e0842a27531a8fcc960aa1.json.gz",
       "interval": 900,
       "inventory": {
@@ -365745,14 +365981,14 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-08T08:11:59.179081+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T06:55:42.464061+00:00",
+      "last_success_at": "2026-12-27T07:17:28.459750+00:00",
       "name": "Hugging Face · Qwen",
-      "next_check_at": "2026-12-27T07:10:42.464061+00:00",
+      "next_check_at": "2026-12-27T07:32:28.459750+00:00",
       "url": "https://huggingface.co/api/models?author=Qwen&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "models-dev": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-27T06:55:42.464061+00:00",
+      "checked_at": "2026-12-27T07:17:28.459750+00:00",
       "error": null,
       "etag": "\"5d31be514fc4864ddee953faf2dee584\"",
       "evidence": "evidence/2e621b4b3fcee96e472874de1a64d0386ca8afca207a315b126aa835998c4cfa.json.gz",
@@ -370437,14 +370673,14 @@
       "kind": "models-dev",
       "last_changed_at": "2026-12-25T05:56:07.230879+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T06:55:42.464061+00:00",
+      "last_success_at": "2026-12-27T07:17:28.459750+00:00",
       "name": "models.dev · OpenCode",
-      "next_check_at": "2026-12-27T07:10:42.464061+00:00",
+      "next_check_at": "2026-12-27T07:32:28.459750+00:00",
       "url": "https://models.dev/api.json"
     },
     "openai-sdk": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-27T06:55:42.464061+00:00",
+      "checked_at": "2026-12-27T07:17:28.459750+00:00",
       "error": null,
       "etag": "\"6dde7c2a43fe8a7a84434cc0a76f0ae309fc646d\"",
       "evidence": "evidence/3c0a238a5fed0a39c8fbecd21a44e76e2c0b590374da40a64b69937fe54fb866.json.gz",
@@ -370556,17 +370792,17 @@
       "kind": "sdk",
       "last_changed_at": "2026-12-12T08:16:27.713098+00:00",
       "last_modified": "Sat, 12 Dec 2026 04:21:54 GMT",
-      "last_success_at": "2026-12-27T06:55:42.464061+00:00",
+      "last_success_at": "2026-12-27T07:17:28.459750+00:00",
       "name": "OpenAI SDK",
-      "next_check_at": "2026-12-27T07:10:42.464061+00:00",
+      "next_check_at": "2026-12-27T07:32:28.459750+00:00",
       "url": "https://api.github.com/repos/openai/openai-python/contents/src/openai/types/shared/chat_model.py?ref=main"
     },
     "openrouter": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-27T07:07:41.888866+00:00",
+      "checked_at": "2026-12-27T07:17:28.459750+00:00",
       "error": null,
       "etag": null,
-      "evidence": "evidence/b7acafac7c39726417397d9f7efa9c44c7b92d21d545968ed325de408d911777.json.gz",
+      "evidence": "evidence/02d37c21aac989a57e2dbc4f5caaf22410fcbfc05d3c510adda0635225b66a32.json.gz",
       "interval": 300,
       "inventory": {
         "aion-labs/aion-2.0": {
@@ -371410,6 +371646,7 @@
             "include_reasoning",
             "max_completion_tokens",
             "max_tokens",
+            "parallel_tool_calls",
             "reasoning",
             "reasoning_effort",
             "response_format",
@@ -390756,6 +390993,7 @@
             "include_reasoning",
             "max_completion_tokens",
             "max_tokens",
+            "parallel_tool_calls",
             "reasoning",
             "reasoning_effort",
             "response_format",
@@ -392084,11 +392322,11 @@
         }
       },
       "kind": "openrouter",
-      "last_changed_at": "2026-12-27T07:07:41.888866+00:00",
+      "last_changed_at": "2026-12-27T07:17:28.459750+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-27T07:07:41.888866+00:00",
+      "last_success_at": "2026-12-27T07:17:28.459750+00:00",
       "name": "OpenRouter · 文本输出",
-      "next_check_at": "2026-12-27T07:12:41.888866+00:00",
+      "next_check_at": "2026-12-27T07:22:28.459750+00:00",
       "url": "https://openrouter.ai/api/v1/models"
     }
   }
