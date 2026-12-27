@@ -246,6 +246,8 @@ def _collect(source, previous, deadline):
         if code == 304:
             if responses or "inventory" not in previous:
                 raise ValueError("Received 304 without a complete stored baseline")
+            if not request_headers:
+                raise ValueError("Received 304 for an unconditional catalog request")
             return None, headers, None
         if code != 200:
             raise ValueError("Unexpected source HTTP status: " + str(code))

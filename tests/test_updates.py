@@ -190,6 +190,35 @@ class UpdateTests(unittest.TestCase):
                 self.assertIsNotNone(state['sources'][source['id']]['error'])
                 self.assertIsNone(state['sources'][other['id']]['error'])
 
+    def test_unsolicited_304_cannot_mark_a_catalog_healthy(self):
+        sources = (ROUTER, HF)
+        # The router has no validator; HF deliberately re-reads every page even
+        # when the first page of the previous collection supplied an ETag.
+        baseline, _ = self.run_refresh(response(catalog('example')),
+                                       response([hf_model('org/example')], {'etag': 'page-one'}),
+                                       sources=sources)
+        self.run_refresh(OSError('offline'), OSError('offline'), sources=sources, minutes=15)
+        state, fetch = self.run_refresh((304, {}, b''), (304, {}, b''), sources=sources, minutes=30)
+        self.assertEqual([call.args[1] for call in fetch.call_args_list], [{}, {}])
+        for source in sources:
+            with self.subTest(source=source['id']):
+                old = baseline['sources'][source['id']]
+                saved = state['sources'][source['id']]
+                self.assertEqual(saved['last_success_at'], old['last_success_at'])
+                self.assertIn('304', saved['error'])
+                self.assertEqual(saved['inventory'], old['inventory'])
+                self.assertEqual(saved['evidence'], old['evidence'])
+        self.assertEqual(state['events'], baseline['events'])
+
+    def test_last_modified_validation_can_confirm_a_stored_catalog(self):
+        modified = 'Tue, 20 Oct 2026 00:00:00 GMT'
+        self.run_refresh(response(catalog('example'), {'last-modified': modified}))
+        state, fetch = self.run_refresh((304, {}, b''), minutes=5)
+        self.assertEqual(fetch.call_args.args[1], {'If-Modified-Since': modified})
+        saved = state['sources'][ROUTER['id']]
+        self.assertIsNone(saved['error'])
+        self.assertEqual(saved['last_success_at'], (NOW + timedelta(minutes=5)).isoformat())
+
     def test_304_without_baseline_is_not_success(self):
         state, _ = self.run_refresh((304, {}, b''))
         self.assertNotIn('last_success_at', state['sources']['openrouter'])
