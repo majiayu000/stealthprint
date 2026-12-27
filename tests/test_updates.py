@@ -264,6 +264,25 @@ class UpdateTests(unittest.TestCase):
         evidence = json.loads(gzip.decompress((self.directory / saved['evidence']).read_bytes()))
         self.assertEqual(evidence['responses'][0]['headers']['link'], f'{next_link}, {first_link}')
 
+    def test_relative_continuations_refresh_the_complete_catalog(self):
+        self.run_refresh(response([hf_model('org/a'), hf_model('org/b'), hf_model('org/c')]),
+                         sources=(HF,))
+        first_url = HF['url']
+        endpoint, query = first_url.split('?', 1)
+        second_query, third_query = query + '&cursor=two', query + '&cursor=three'
+        first = response([hf_model('org/a')], {'link': f'<?{second_query}>; rel="next"'})
+        second = response([hf_model('org/b')], {'link': f'<models?{third_query}>; rel="next"'})
+        revised = {**hf_model('org/c'), 'sha': 'revision2'}
+        state, fetch = self.run_refresh(first, second, response([revised]), sources=(HF,), minutes=15)
+        saved = state['sources'][HF['id']]
+        self.assertIsNone(saved['error'])
+        expected_urls = [first_url, endpoint + '?' + second_query, endpoint + '?' + third_query]
+        self.assertEqual([call.args[0] for call in fetch.call_args_list], expected_urls)
+        self.assertEqual(set(saved['inventory']), {'org/a', 'org/b', 'org/c'})
+        self.assertEqual([(e['entity_id'], e['kind']) for e in state['events']], [('org/c', 'changed')])
+        evidence = json.loads(gzip.decompress((self.directory / saved['evidence']).read_bytes()))
+        self.assertEqual([page['url'] for page in evidence['responses']], expected_urls)
+
     def test_non_array_huggingface_page_preserves_last_complete_snapshot(self):
         baseline, _ = self.run_refresh(response([hf_model('org/a'), hf_model('org/b')]), sources=(HF,))
         original = baseline['sources'][HF['id']]

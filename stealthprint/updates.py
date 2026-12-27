@@ -19,7 +19,7 @@ import time
 import urllib.error
 import urllib.request
 import uuid
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 
 
 SOURCES = (
@@ -263,7 +263,8 @@ def _collect(source, previous, deadline):
             raise ValueError("Hugging Face page must be a JSON array")
         records.extend(data)
         link = re.search(r'<([^>]+)>;\s*rel="next"', headers.get("link", ""))
-        url = link.group(1) if link else None
+        # A Link target is a URI reference relative to the page that supplied it.
+        url = urljoin(url, link.group(1)) if link else None
         if url and (urlsplit(url).scheme, urlsplit(url).netloc, urlsplit(url).path) != (
                 urlsplit(source["url"]).scheme, urlsplit(source["url"]).netloc, urlsplit(source["url"]).path):
             raise ValueError("Pagination left the source endpoint")
