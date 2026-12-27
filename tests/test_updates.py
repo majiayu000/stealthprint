@@ -224,6 +224,44 @@ class UpdateTests(unittest.TestCase):
         self.assertNotIn('last_success_at', state['sources']['openrouter'])
         self.assertIn('304', state['sources']['openrouter']['error'])
 
+    def test_malformed_huggingface_file_list_keeps_the_last_good_inventory(self):
+        model = hf_model('org/example')
+        invalid_lists = [{}, '', [{'rfilename': 17}], [{'rfilename': None}],
+                         [{'rfilename': ''}], ['config.json'], [{}]]
+        for index, malformed in enumerate(invalid_lists):
+            with self.subTest(siblings=malformed):
+                directory = self.directory / str(index)
+
+                def refresh(siblings, minutes):
+                    with patch('stealthprint.updates._fetch', side_effect=[
+                            response([{**model, 'siblings': siblings}]),
+                            response(catalog('healthy'))]):
+                        return refresh_monitor(directory, sources=(HF, ROUTER),
+                                               now=NOW + timedelta(minutes=minutes))
+
+                baseline = refresh(model['siblings'], 0)
+                broken = refresh(malformed, 15)
+                status = broken['sources'][HF['id']]
+                self.assertIsNotNone(status['error'])
+                for key in ('inventory', 'evidence', 'last_success_at'):
+                    self.assertEqual(status[key], baseline['sources'][HF['id']][key])
+                self.assertEqual(broken['events'], [])
+                self.assertEqual(broken['sources'][ROUTER['id']]['last_success_at'],
+                                 (NOW + timedelta(minutes=15)).isoformat())
+                self.assertEqual(load_state(directory), broken)
+
+                recovered = refresh(model['siblings'], 30)
+                self.assertIsNone(recovered['sources'][HF['id']]['error'])
+                self.assertEqual(recovered['events'], [])
+
+                # A genuine empty array does clear the files, exactly once.
+                emptied = refresh([], 45)
+                self.assertIsNone(emptied['sources'][HF['id']]['error'])
+                self.assertEqual(len(emptied['events']), 1)
+                event = emptied['events'][0]
+                self.assertEqual((event['kind'], event['before']['files'], event['after']['files']),
+                                 ('changed', ['config.json'], []))
+
     def test_huggingface_follows_all_pages_and_never_partially_commits(self):
         next_url = HF['url'] + '&cursor=next'
         first = response([hf_model('deepseek-ai/a')], {'link': '<' + next_url + '>; rel="next"'})
