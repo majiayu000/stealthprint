@@ -170,6 +170,26 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(failed['sources'][HF['id']]['inventory'], before)
         self.assertEqual(failed['events'], [])
 
+    def test_non_array_huggingface_page_preserves_last_complete_snapshot(self):
+        baseline, _ = self.run_refresh(response([hf_model('org/a'), hf_model('org/b')]), sources=(HF,))
+        original = baseline['sources'][HF['id']]
+        next_url = HF['url'] + '&cursor=page2'
+        first = response([hf_model('org/a')], {'link': '<' + next_url + '>; rel="next"'})
+        for minutes, pages in [(15, [response({})]), (30, [first, response('')])]:
+            with self.subTest(minutes=minutes):
+                state, _ = self.run_refresh(*pages, response(feed('news')), sources=(HF, FEED), minutes=minutes)
+                saved = state['sources'][HF['id']]
+                self.assertIsNotNone(saved['error'])
+                for key in ('inventory', 'evidence', 'last_success_at'):
+                    self.assertEqual(saved[key], original[key])
+                self.assertFalse(any(e['source_id'] == HF['id'] for e in state['events']))
+                self.assertIsNone(state['sources'][FEED['id']]['error'])
+
+        recovered, _ = self.run_refresh(first, response([]), sources=(HF,), minutes=45)
+        self.assertIsNone(recovered['sources'][HF['id']]['error'])
+        self.assertEqual([(e['entity_id'], e['kind']) for e in recovered['events'] if e['source_id'] == HF['id']],
+                         [('org/b', 'missing')])
+
     def test_pagination_cannot_leave_the_source_or_loop(self):
         for url in ['https://other.example/page', HF['url']]:
             with self.subTest(url=url):
