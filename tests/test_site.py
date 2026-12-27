@@ -218,6 +218,35 @@ class SiteTests(unittest.TestCase):
                 self.assertNotIn('href="https://example.com/retired"', html)
                 self.assertIn('Old catalog title', html)  # Retained in the historical diff.
 
+    def test_catalog_maker_is_displayed_and_searchable_from_the_latest_record(self):
+        source = 'AI Tracker 目录'
+        base = {'source_id': 'aitracker-catalog', 'entity_id': 'stable-slug', 'published_at': None}
+        original = {'name': 'Comet', 'url': 'https://example.com/comet', 'maker': 'First Studio'}
+        added = {**base, 'id': 'new', 'kind': 'added', 'before': None, 'after': original,
+                 'observed_at': '2026-10-22T00:00:00Z'}
+        for maker, kind, expected in [(' R&D Lab ', 'changed', 'R&amp;D Lab'),
+                                      ('R&D Lab', 'missing', 'R&amp;D Lab'),
+                                      (None, 'changed', '来源未注明'),
+                                      ('  ', 'changed', '来源未注明'),
+                                      (['unknown'], 'changed', '来源未注明')]:
+            with self.subTest(maker=maker, kind=kind):
+                record = {**original, 'maker': maker}
+                latest = {**base, 'id': 'latest', 'kind': kind,
+                          'before': record if kind == 'missing' else original,
+                          'after': None if kind == 'missing' else record,
+                          'observed_at': '2026-10-22T01:00:00Z'}
+                first = {**added, 'after': record} if kind == 'missing' else added
+                state = {'sources': {}, 'events': [first, latest], 'checked_at': None}
+                snapshot = {'fetched_at': added['observed_at'], 'catalog': {'pages': []},
+                            'feed': {'items': []}}
+                with mock.patch.object(self.builder, 'load_state', return_value=state), \
+                     mock.patch.object(self.builder.json, 'loads', return_value=snapshot), \
+                     mock.patch.object(self.builder, 'render_page') as render:
+                    self.builder.updates()
+                html = render.call_args.args[3]
+                self.assertIn(f'data-search="Comet {expected} {source} ', html)
+                self.assertIn(f'<p class="update-maker">{expected} · {source}</p>', html)
+
     def test_failed_build_keeps_previous_complete_site(self):
         self.build()
         root = self.builder.OUT
