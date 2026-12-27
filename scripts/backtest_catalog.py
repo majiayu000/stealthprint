@@ -106,7 +106,8 @@ def norm(text):
 def named_leads(seen, chronicle, start):
     index = {}
     for model_id, row in seen.items():
-        slug = re.sub(r"-(preview|instruct|chat|it)$", "", model_id.split("/", 1)[-1].split(":")[0])
+        # A preview can predate a separately announced final release. Keep its qualifier.
+        slug = re.sub(r"-(instruct|chat|it)$", "", model_id.split("/", 1)[-1].split(":")[0])
         index.setdefault(norm(slug), []).append((row["first"], model_id))
     rows = []
     for model in chronicle:

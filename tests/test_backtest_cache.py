@@ -57,6 +57,28 @@ class CatalogCacheTests(unittest.TestCase):
         self.assertEqual((report["window"], report["snapshots"]), ([FIRST, SECOND], 2))
         self.assertEqual(self.run_backtest({})[1], [])
 
+    def test_named_leads_keep_preview_and_final_releases_separate(self):
+        def catalog(*ids):
+            return json.dumps({"data": [{"id": model_id} for model_id in ids]}).encode()
+
+        models = [
+            {"id": name, "name": name, "dates": {"announced": "2025-01-03"}}
+            for name in ("comet", "comet-preview", "moon", "plain")
+        ]
+        (self.root / "chronicle.json").write_text(json.dumps(models))
+        report, _ = self.run_backtest({
+            FIRST: catalog("fixture/comet-preview", "fixture/moon-preview", "fixture/plain-it"),
+            SECOND: catalog("fixture/comet"),
+        })
+        matches = {row["chronicle"]: (row["catalog"], row["first_seen"], row["lead_days"])
+                   for row in report["named"]}
+        self.assertEqual(matches, {
+            "comet": ("fixture/comet", "2025-01-02", 1),
+            "comet-preview": ("fixture/comet-preview", "2025-01-01", 2),
+            "plain": ("fixture/plain-it", "2025-01-01", 2),
+        })
+        self.assertEqual(report["named_summary"]["matched"], 3)
+
     def test_no_usable_days_leaves_report_unchanged(self):
         out = self.root / "report.json"
         out.write_text("previous report")
