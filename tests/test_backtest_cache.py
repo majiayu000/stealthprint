@@ -100,6 +100,30 @@ class CatalogCacheTests(unittest.TestCase):
         self.assertEqual(report["snapshots"], 2)
         self.assertEqual(self.run_backtest({})[1], [])  # Usable archives stay reusable.
 
+    def test_invalid_chronicle_never_replaces_a_previous_report(self):
+        chronicle = self.root / "chronicle.json"
+        out = self.root / "report.json"
+        for payload in ({"error": "temporarily unavailable"}, {"models": {}}, {"models": ""},
+                        {"models": None}, None, ""):
+            with self.subTest(payload=payload):
+                chronicle.write_text(json.dumps(payload))
+                out.write_text("previous report")
+                with self.assertRaises(SystemExit) as failure:
+                    self.run_backtest({FIRST: VALID, SECOND: VALID})
+                self.assertEqual(failure.exception.code, 2)
+                self.assertEqual(out.read_text(), "previous report")
+
+    def test_empty_and_populated_chronicle_collections_remain_valid(self):
+        model = {"id": "model", "name": "Model", "dates": {"announced": "2025-01-03"}}
+        for rows in ([], [model]):
+            for payload in (rows, {"models": rows}):
+                with self.subTest(payload=payload):
+                    (self.root / "chronicle.json").write_text(json.dumps(payload))
+                    report, _ = self.run_backtest({FIRST: VALID, SECOND: VALID})
+                    self.assertEqual(report["named_summary"]["matched"], len(rows))
+                    self.assertEqual([r["chronicle"] for r in report["named"]],
+                                     [r["id"] for r in rows])
+
     def test_no_usable_days_leaves_report_unchanged(self):
         out = self.root / "report.json"
         out.write_text("previous report")

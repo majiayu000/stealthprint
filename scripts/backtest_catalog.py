@@ -156,7 +156,10 @@ def main(argv=None):
         chronicle = json.loads(get(args.chronicle))
     else:
         chronicle = json.load(open(args.chronicle, encoding="utf-8"))
-    chronicle = chronicle if isinstance(chronicle, list) else chronicle.get("models", [])
+    if isinstance(chronicle, dict):
+        chronicle = chronicle.get("models")
+    if not isinstance(chronicle, list):
+        ap.error("expected a chronicle array or an object with a models array")
     named = named_leads(seen, chronicle, start)
 
     events = {}
