@@ -163,6 +163,37 @@ class SiteTests(unittest.TestCase):
         changed = (self.builder.OUT / 'updates/index.html').read_text()
         self.assertEqual(anchors, [value for value in Document(changed).ids if value.startswith('update-')])
 
+    def test_observed_story_replaces_its_historical_copy_when_permalink_changes(self):
+        old_url = 'https://live.aitracker.bot/old'
+        new_url = 'https://live.aitracker.bot/current'
+        published = '2026-10-17T08:00:00Z'
+        historical = {'id': 'story-id', 'url': old_url, 'date_published': published,
+                      'title': 'Archived title', 'tags': ['release'], 'content_text': 'Superseded summary'}
+        sibling = {**historical, 'id': 'another-story', 'content_text': 'Independent summary'}
+        for url, siblings in [(new_url, []), (new_url, [sibling]), (old_url, [])]:
+            with self.subTest(url=url, siblings=len(siblings)):
+                snapshot = {'fetched_at': published,
+                            'catalog': {'pages': [{'path': '/old', 'model': 'Catalog title', 'maker': 'Lab'}]},
+                            'feed': {'items': [historical, *siblings]}}
+                event = {'id': 'observation-id', 'source_id': 'aitracker-feed', 'entity_id': 'story-id',
+                         'kind': 'reported', 'observed_at': published, 'published_at': published,
+                         'before': None, 'after': {'name': 'Current title', 'url': url,
+                                                   'summary': 'Observed summary', 'tags': ['release']}}
+                state = {'sources': {}, 'checked_at': published, 'events': [event]}
+                with mock.patch.object(self.builder, 'load_state', return_value=state), \
+                     mock.patch.object(self.builder.json, 'loads', return_value=snapshot), \
+                     mock.patch.object(self.builder, 'render_page') as render:
+                    self.builder.updates()
+                html = render.call_args.args[3]
+                self.assertNotIn('Superseded summary', html)
+                self.assertIn('Observed summary', html)
+                self.assertIn(f'href="{url}"', html)
+                self.assertEqual(html.count('class="update-row"'), 1 + len(siblings))
+                if siblings:
+                    self.assertIn('Independent summary', html)
+                if url == old_url:
+                    self.assertIn('<h2>Catalog title</h2>', html)
+
     def test_catalog_row_uses_latest_name_and_source_link(self):
         old = {'name': 'Old catalog title', 'url': 'https://example.com/retired'}
         current = {'name': 'Revised catalog title', 'url': 'https://example.com/current'}

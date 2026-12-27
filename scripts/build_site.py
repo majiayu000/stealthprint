@@ -460,12 +460,15 @@ def updates():
     source_names = {source["id"]: source["name"] for source in SOURCES}
     source_kinds = {source["id"]: source["kind"] for source in SOURCES}
     groups = {}
-    historical_ids = set()
+    # A feed story keeps its ID even if its source permalink changes.
+    observed_story_ids = {event["entity_id"] for event in monitor["events"]
+                          if event["source_id"] == "aitracker-feed" and event["kind"] == "reported"}
     for group in group_updates(snapshot):
         key = ("aitracker-feed", group["url"])
         groups[key] = {**group, "source_id": "aitracker-feed", "identity": group["url"], "events": []}
         for item in group["events"]:
-            historical_ids.add(item["id"])
+            if item["id"] in observed_story_ids:
+                continue
             groups[key]["events"].append({"id": item["id"], "kind": "reported", "historical": True,
                 "date": item["date_published"], "published_at": item["date_published"],
                 "after": {"summary": item["content_text"], "tags": item["tags"]}})
@@ -475,13 +478,12 @@ def updates():
         if key not in groups:
             groups[key] = {"source_id": event["source_id"], "url": record["url"],
                            "model": record["name"], "maker": source_names[event["source_id"]], "identity": key[1], "events": []}
-        if event["kind"] == "reported" and event["entity_id"] in historical_ids:
-            groups[key]["events"] = [item for item in groups[key]["events"] if item["id"] != event["entity_id"]]
         groups[key]["events"].append({**event, "candidates": candidate_ids(event, source_kinds[event['source_id']], monitor["events"]),
                                      "date": event["published_at"] if event["kind"] == "reported" else event["observed_at"]})
     for group in groups.values():
         group["events"].sort(key=lambda item: parse_time(item["date"]), reverse=True)
-    groups = sorted(groups.values(), key=lambda group: parse_time(group["events"][0]["date"]), reverse=True)
+    groups = sorted((group for group in groups.values() if group["events"]),
+                    key=lambda group: parse_time(group["events"][0]["date"]), reverse=True)
 
     def label(event):
         if event.get("candidates"):
