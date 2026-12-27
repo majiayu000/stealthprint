@@ -109,14 +109,18 @@ if (updateSearch) {
         (signal.value !== '' && !row.dataset.signals.split(' ').includes(signal.value));
       if (!row.hidden) visible++;
     }
-    count.textContent = query || kind.value || signal.value
+    const filtered = Boolean(query || kind.value || signal.value);
+    count.textContent = filtered
       ? `本页匹配 ${visible} 组 · 筛选范围：${archiveSummary}`
       : archiveSummary;
-    document.getElementById('update-empty').hidden = visible !== 0;
+    document.getElementById('update-empty').hidden = !filtered || visible !== 0;
   }
   updateSearch.addEventListener('input', filterUpdates);
   kind.addEventListener('change', filterUpdates);
   signal.addEventListener('change', filterUpdates);
+  filterUpdates();
+  // Session history can restore controls after pageshow without firing input/change.
+  window.addEventListener('pageshow', () => setTimeout(filterUpdates, 0));
 }
 
 function updateFreshness() {
