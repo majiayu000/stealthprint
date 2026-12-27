@@ -1,10 +1,13 @@
 """Drive the catalog backtest CLI with synthetic archive responses only."""
 import contextlib
+import errno
 import gzip
 import io
 import json
 from pathlib import Path
+import os
 import runpy
+import stat
 import sys
 import tempfile
 import unittest
@@ -146,6 +149,56 @@ class CatalogCacheTests(unittest.TestCase):
         })
         self.assertEqual(report["snapshots"], 2)
         self.assertEqual(self.run_backtest({})[1], [])  # Usable archives stay reusable.
+
+    def test_failed_report_write_keeps_last_complete_report(self):
+        out = self.root / "report.json"
+        previous = b'{"previous":"complete"}'
+        out.write_bytes(previous)
+        original_open = open
+
+        @contextlib.contextmanager
+        def partial_write_then_fail(stream):
+            with stream:
+                write = stream.write
+
+                def fail(text):
+                    write(text[:8])
+                    stream.flush()
+                    raise OSError(errno.ENOSPC, "synthetic disk full")
+
+                with patch.object(stream, "write", side_effect=fail):
+                    yield stream
+
+        def open_fixture(path, mode="r", *args, **kwargs):
+            stream = original_open(path, mode, *args, **kwargs)
+            return partial_write_then_fail(stream) if mode == "w" else stream
+
+        original_files = set(self.root.iterdir())
+        with patch("builtins.open", side_effect=open_fixture), self.assertRaises(OSError) as error:
+            self.run_backtest({FIRST: VALID, SECOND: VALID})
+        self.assertEqual(error.exception.errno, errno.ENOSPC)
+        self.assertEqual(out.read_bytes(), previous)
+        self.assertEqual(set(self.root.iterdir()), original_files)
+        report, requests = self.run_backtest({})
+        self.assertEqual((report["snapshots"], requests), (2, []))
+
+    @unittest.skipUnless(os.name == "posix", "POSIX symlink, modes and hard links")
+    def test_report_update_preserves_output_links_and_permissions(self):
+        out = self.root / "report.json"
+        target = self.root / "actual.json"
+        target.write_text("previous")
+        target.chmod(0o640)
+        out.symlink_to(target.name)
+        report, _ = self.run_backtest({FIRST: VALID, SECOND: VALID})
+        self.assertTrue(out.is_symlink())
+        self.assertEqual(json.loads(target.read_text()), report)
+        self.assertEqual(stat.S_IMODE(target.stat().st_mode), 0o640)
+        other = self.root / "alias.json"
+        os.link(target, other)
+        target.write_text("previous")
+        report, _ = self.run_backtest({})
+        self.assertTrue(target.samefile(other))
+        self.assertEqual(json.loads(other.read_text()), report)
 
     def test_invalid_chronicle_never_replaces_a_previous_report(self):
         chronicle = self.root / "chronicle.json"
