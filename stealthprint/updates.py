@@ -33,9 +33,9 @@ SOURCES = (
      "url": "https://models.dev/api.json"},
     {"id": "huggingface-deepseek", "name": "Hugging Face · DeepSeek", "kind": "huggingface", "interval": 900,
      "url": "https://huggingface.co/api/models?author=deepseek-ai&sort=lastModified&direction=-1&limit=100&full=true"},
-    {"id": "openai-sdk", "name": "OpenAI SDK", "kind": "sdk", "interval": 900,
+    {"id": "openai-sdk", "name": "OpenAI SDK", "kind": "sdk", "model_alias": "ChatModel", "interval": 900,
      "url": "https://api.github.com/repos/openai/openai-python/contents/src/openai/types/shared/chat_model.py?ref=main"},
-    {"id": "anthropic-sdk", "name": "Anthropic SDK", "kind": "sdk", "interval": 900,
+    {"id": "anthropic-sdk", "name": "Anthropic SDK", "kind": "sdk", "model_alias": "Model", "interval": 900,
      "url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/contents/src/anthropic/types/model.py?ref=main"},
     {"id": "huggingface-qwen", "name": "Hugging Face · Qwen", "kind": "huggingface", "interval": 900,
      "url": "https://huggingface.co/api/models?author=Qwen&sort=lastModified&direction=-1&limit=100&full=true"},
@@ -154,7 +154,8 @@ def _array_field(payload, key):
     return rows
 
 
-def _normalize(kind, payload):
+def _normalize(source, payload):
+    kind = source["kind"]
     if not isinstance(payload, list if kind == "huggingface" else dict):
         raise ValueError("Source response has an invalid top-level shape")
     if kind == "feed":
@@ -204,13 +205,24 @@ def _normalize(kind, payload):
             raise ValueError("Unsupported SDK file encoding")
         tree = ast.parse(base64.b64decode(payload["content"]).decode("utf-8"))
         models = set()
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name) and node.value.id == "Literal":
-                for child in ast.walk(node.slice):
-                    if isinstance(child, ast.Constant) and isinstance(child.value, str):
-                        models.add(child.value)
+        alias = source["model_alias"]
+        # Other aliases, function annotations and class fields can use Literal too.
+        for statement in tree.body:
+            if isinstance(statement, ast.Assign):
+                targets = statement.targets
+            elif isinstance(statement, ast.AnnAssign) and statement.value is not None:
+                targets = [statement.target]
+            else:
+                continue
+            if not any(isinstance(target, ast.Name) and target.id == alias for target in targets):
+                continue
+            for node in ast.walk(statement.value):
+                if isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name) and node.value.id == "Literal":
+                    values = node.slice.elts if isinstance(node.slice, ast.Tuple) else [node.slice]
+                    models.update(value.value for value in values
+                                  if isinstance(value, ast.Constant) and isinstance(value.value, str))
         if not models:
-            raise ValueError("SDK file contains no model literals")
+            raise ValueError(f"SDK file contains no model literals for {alias}")
         notes = [node.value.value for node in tree.body if isinstance(node, ast.Expr)
                  and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str)]
         return _index([("model-types", {"name": payload["name"], "url": payload["html_url"],
@@ -244,7 +256,7 @@ def _collect(source, previous, deadline):
             inventory, envelope = _collect_gemini_build(data, previous, responses, deadline)
             return inventory, headers, envelope
         if source["kind"] != "huggingface":
-            return _normalize(source["kind"], data), headers, {"responses": responses}
+            return _normalize(source, data), headers, {"responses": responses}
         if not isinstance(data, list):
             raise ValueError("Hugging Face page must be a JSON array")
         records.extend(data)
@@ -253,7 +265,7 @@ def _collect(source, previous, deadline):
         if url and (urlsplit(url).scheme, urlsplit(url).netloc, urlsplit(url).path) != (
                 urlsplit(source["url"]).scheme, urlsplit(source["url"]).netloc, urlsplit(source["url"]).path):
             raise ValueError("Pagination left the source endpoint")
-    return _normalize(source["kind"], records), responses[0]["headers"], {"responses": responses}
+    return _normalize(source, records), responses[0]["headers"], {"responses": responses}
 
 
 def _gemini_identifiers(text):

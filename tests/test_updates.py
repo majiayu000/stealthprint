@@ -14,7 +14,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.response import addinfourl
 
-from stealthprint.updates import SOURCES, group_updates, load_state, refresh_monitor
+from stealthprint.updates import SOURCES, candidate_ids, group_updates, load_state, refresh_monitor
 
 
 NOW = datetime(2026, 10, 20, tzinfo=timezone.utc)
@@ -268,7 +268,7 @@ class UpdateTests(unittest.TestCase):
         def sdk(text):
             return response({'encoding': 'base64', 'content': base64.b64encode(text.encode()).decode(),
                              'name': 'chat_model.py', 'html_url': 'https://github.com/example/model.py'})
-        initial = 'from typing import Literal\nModel = Literal["model-a"]\nraise RuntimeError("must not execute")\n'
+        initial = 'from typing import Literal\nChatModel = Literal["model-a"]\nraise RuntimeError("must not execute")\n'
         first, _ = self.run_refresh(sdk(initial), sources=(SDK,))
         self.assertEqual(first['sources'][SDK['id']]['inventory']['model-types']['models'], ['model-a'])
         same, _ = self.run_refresh(sdk(initial.replace(' = ', '=')), sources=(SDK,), minutes=15)
@@ -276,6 +276,40 @@ class UpdateTests(unittest.TestCase):
         changed, _ = self.run_refresh(sdk(initial + '\n"""model-a is no longer supported"""\n'), sources=(SDK,), minutes=30)
         self.assertEqual(changed['events'][0]['kind'], 'changed')
         self.assertIn('no longer', changed['events'][0]['after']['notes'][0])
+
+    def test_sdk_metadata_literals_are_not_model_candidates(self):
+        for source, alias, other_alias in [(SDK, 'ChatModel', 'Model'),
+                                           (next(s for s in SOURCES if s['id'] == 'anthropic-sdk'),
+                                            'Model', 'ChatModel')]:
+            with self.subTest(source=source['id']):
+                def refresh(declarations, minutes):
+                    text = 'from typing import Literal, Union\nfrom typing_extensions import TypeAlias\n' + declarations
+                    return self.run_refresh(response({
+                        'encoding': 'base64', 'content': base64.b64encode(text.encode()).decode(),
+                        'name': 'model.py', 'html_url': 'https://example.com/model.py',
+                    }), sources=(source,), minutes=minutes)[0]
+
+                initial = f'{alias}: TypeAlias = Union[Literal["known"], str]\n'
+                baseline = refresh(initial, 0)
+                unrelated = (f'{other_alias} = Literal["helper"]\n'
+                             'def status(value: Literal["ready"]): pass\n'
+                             'class Options:\n    mode: Literal["fast"]\n')
+                unchanged = refresh(initial + unrelated, 15)
+                self.assertEqual(unchanged['events'], baseline['events'])
+                self.assertEqual(unchanged['sources'][source['id']]['evidence'],
+                                 baseline['sources'][source['id']]['evidence'])
+
+                changed = refresh(initial.replace('"known"', '"known", "new"') + unrelated, 30)
+                self.assertEqual(candidate_ids(changed['events'][-1], 'sdk', changed['events']), ['new'])
+                saved = changed['sources'][source['id']]
+                self.assertEqual(saved['inventory']['model-types']['models'], ['known', 'new'])
+
+                failed = refresh(unrelated, 45)
+                self.assertIn(alias, failed['sources'][source['id']]['error'])
+                self.assertEqual(failed['events'], changed['events'])
+                for field in ('inventory', 'evidence', 'last_success_at'):
+                    self.assertEqual(failed['sources'][source['id']][field], saved[field])
+                self.assertEqual(load_state(self.directory), failed)
 
     def test_raw_evidence_round_trips_and_filename_hash_matches(self):
         state, _ = self.run_refresh(response(catalog('model/a'), {'date': 'today', 'etag': 'v1'}))
