@@ -140,12 +140,19 @@ def _index(rows):
     return result
 
 
+def _array_field(payload, key):
+    rows = payload[key]
+    if not isinstance(rows, list):
+        raise ValueError(f"Source field {key!r} must be a JSON array")
+    return rows
+
+
 def _normalize(kind, payload):
     if not isinstance(payload, list if kind == "huggingface" else dict):
         raise ValueError("Source response has an invalid top-level shape")
     if kind == "feed":
         rows = []
-        for item in payload["items"]:
+        for item in _array_field(payload, "items"):
             parse_time(item["date_published"])
             if not isinstance(item["content_text"], str) or not isinstance(item["tags"], list):
                 raise ValueError("Feed item has invalid text or tags")
@@ -156,21 +163,22 @@ def _normalize(kind, payload):
     if kind == "tracker":
         return _index((item["slug"], {"name": item["model"], "maker": item.get("maker"),
                       "url": "https://live.aitracker.bot" + item["path"], "stage": item["stage"]})
-                      for item in payload["pages"])
+                      for item in _array_field(payload, "pages"))
     if kind == "openrouter":
         links = payload.get("links", {})
         if not isinstance(links, dict):
             raise ValueError("OpenRouter pagination metadata is invalid")
         if links.get("next"):
             raise ValueError("OpenRouter returned an incomplete paginated catalog")
-        if payload.get("total_count", len(payload["data"])) != len(payload["data"]):
+        items = _array_field(payload, "data")
+        if payload.get("total_count", len(items)) != len(items):
             raise ValueError("OpenRouter catalog count does not match total_count")
         fields = ("canonical_slug", "alias_target", "context_length", "architecture", "pricing",
                   "supported_parameters", "expiration_date")
         return _index((item["id"], {"name": item["name"],
                       "url": "https://openrouter.ai/" + quote(item["id"], safe="/:"),
                       **{key: sorted(item[key]) if key == "supported_parameters" and isinstance(item.get(key), list)
-                         else item.get(key) for key in fields}}) for item in payload["data"])
+                         else item.get(key) for key in fields}}) for item in items)
     if kind == "models-dev":
         models = payload["opencode"]["models"]
         if not isinstance(models, dict):

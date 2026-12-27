@@ -136,6 +136,41 @@ class UpdateTests(unittest.TestCase):
                 state['sources']['openrouter']['next_check_at'] = NOW.isoformat()
                 (self.directory / 'state.json').write_text(json.dumps(state))
 
+    def test_nested_collection_fields_must_be_arrays(self):
+        tracker = next(source for source in SOURCES if source['kind'] == 'tracker')
+        pages = {'pages': [{'slug': 'a', 'model': 'A', 'path': '/a', 'stage': 'release'}]}
+        for source, records, key in [(ROUTER, catalog('a'), 'data'), (tracker, pages, 'pages'),
+                                     (FEED, feed('a'), 'items')]:
+            for invalid in ({}, ''):
+                with self.subTest(source=source['id'], invalid=invalid), tempfile.TemporaryDirectory() as tmp:
+                    def refresh(payload, minutes):
+                        with patch('stealthprint.updates._fetch', return_value=response(payload)):
+                            return refresh_monitor(tmp, sources=(source,), now=NOW + timedelta(minutes=minutes))
+
+                    baseline = refresh(records, 0)
+                    before = baseline['sources'][source['id']]
+                    broken = refresh({key: invalid}, 15)
+                    saved = broken['sources'][source['id']]
+                    self.assertIsNotNone(saved['error'])
+                    for field in ('inventory', 'evidence', 'last_success_at'):
+                        self.assertEqual(saved[field], before[field])
+                    self.assertEqual(broken['events'], baseline['events'])
+                    self.assertEqual(load_state(tmp), broken)
+
+                    # An actual empty list is still valid. Catalogs lose their entry;
+                    # a rolling feed retains its earlier story without retracting it.
+                    recovered = refresh({key: []}, 30)
+                    current = recovered['sources'][source['id']]
+                    self.assertIsNone(current['error'])
+                    self.assertEqual(current['last_success_at'], (NOW + timedelta(minutes=30)).isoformat())
+                    if source == FEED:
+                        self.assertEqual(current['inventory'], before['inventory'])
+                        self.assertEqual(recovered['events'], baseline['events'])
+                    else:
+                        self.assertEqual(current['inventory'], {})
+                        self.assertEqual([(e['entity_id'], e['kind']) for e in recovered['events']],
+                                         [('a', 'missing')])
+
     def test_malformed_source_fields_are_isolated_at_the_parser_boundary(self):
         invalid_date = feed('bad-date')
         invalid_date['items'][0]['date_published'] = None
