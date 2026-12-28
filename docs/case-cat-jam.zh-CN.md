@@ -51,7 +51,7 @@ cutoff 不是硬墙而是**语料类型加权的渐变**：知道 Kimi K2（07-1
 ## 复现
 
 ```bash
-pip install "stealthprint @ git+https://github.com/majiayu000/stealthprint.git"
+python -m pip install "stealthprint[all] @ git+https://github.com/majiayu000/stealthprint.git@v0.2.0"
 
 export STEALTHPRINT_BASE_URL="https://opencode.ai/zen/go/v1"
 export STEALTHPRINT_MODEL="cat-jam-free"

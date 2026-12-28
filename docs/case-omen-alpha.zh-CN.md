@@ -66,7 +66,7 @@
 对任何 OpenAI 兼容端点可复跑（不限 omen-alpha）：
 
 ```bash
-pip install "stealthprint @ git+https://github.com/majiayu000/stealthprint.git#egg=stealthprint[all]"
+python -m pip install "stealthprint[all] @ git+https://github.com/majiayu000/stealthprint.git@v0.2.0"
 
 # 目标配置
 export STEALTHPRINT_BASE_URL="https://opencode.ai/zen/go/v1"

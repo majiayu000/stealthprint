@@ -91,7 +91,7 @@ error string.
 Works against any OpenAI-compatible endpoint (not limited to omen-alpha):
 
 ```bash
-pip install "stealthprint @ git+https://github.com/majiayu000/stealthprint.git#egg=stealthprint[all]"
+python -m pip install "stealthprint[all] @ git+https://github.com/majiayu000/stealthprint.git@v0.2.0"
 
 export STEALTHPRINT_BASE_URL="https://opencode.ai/zen/go/v1"
 export STEALTHPRINT_MODEL="omen-alpha"
