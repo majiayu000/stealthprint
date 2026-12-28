@@ -256,6 +256,39 @@ class WatchTests(unittest.TestCase):
         r = watch.run_watch(self.state, fetch=catalog("a/x"), verbose=False)
         self.assertEqual(r["removed"], [])
 
+    def test_partial_catalog_cannot_establish_a_watch_baseline(self):
+        def partial(*args, **kwargs):
+            return [{"id": "keep"}, {"name": "unidentified"}]
+
+        with self.assertRaisesRegex(RuntimeError, "model id"):
+            watch.run_watch(self.state, fetch=partial, verbose=False)
+        self.assertFalse(os.path.exists(os.path.join(self.state, "openrouter", "latest.json")))
+        self.assertTrue(watch.run_watch(self.state, fetch=catalog("keep", "old"), verbose=False)["baseline"])
+
+    def test_partial_catalog_cannot_advance_watch_state(self):
+        latest = os.path.join(self.state, "openrouter", "latest.json")
+        calls = []
+
+        def poll(fetch):
+            return watch.run_watch(self.state, fetch=fetch, on_added=calls.append,
+                                   queue_webhook=True, verbose=False)
+
+        def partial(*args, **kwargs):
+            return [{"id": "keep"}, {"id": "new"}, {"name": "unidentified"}]
+
+        poll(catalog("keep", "old"))
+        with open(latest, "rb") as stream:
+            snapshot = stream.read()
+        with self.assertRaisesRegex(RuntimeError, "model id"):
+            poll(partial)
+        with open(latest, "rb") as stream:
+            self.assertEqual(stream.read(), snapshot)
+        self.assertEqual(self.sightings(), [])
+        self.assertFalse(os.path.exists(os.path.join(self.state, "openrouter", watch.WEBHOOK_PENDING)))
+        self.assertEqual(calls, [])
+        recovered = poll(catalog("keep", "new", "old"))
+        self.assertEqual((recovered["added"], recovered["removed"], calls), (["new"], [], [["new"]]))
+
     def test_malformed_entries_are_ignored(self):
         index = watch.index_catalog([{"id": ""}, {"id": 3}, "x", {"id": "ok", "created": True}])
         self.assertEqual(list(index), ["ok"])
