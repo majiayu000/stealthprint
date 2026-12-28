@@ -11,17 +11,29 @@ new model means changing two parameters and rerunning the same playbook.
 
 ## Install
 
+Install the [v0.2.0 source](https://github.com/majiayu000/stealthprint/tree/v0.2.0)
+from GitHub with Python 3.9+ and Git. In a virtual environment, run:
+
 ```bash
-pip install stealthprint
-# or with fingerprint-layer dependencies (tokenizers, tiktoken, Pillow):
-pip install "stealthprint[all]"
-# or as an isolated command-line tool:
-pipx install "stealthprint[all]"    # or: uv tool install "stealthprint[all]"
+python -m pip install "stealthprint[all] @ git+https://github.com/majiayu000/stealthprint.git@v0.2.0"
+stealthprint --help
 ```
 
-`fetch_tokenizers.sh`, `tokenizers.lock` and the `fingerprints/` library live in
-this repository; clone it to use them. To track unreleased changes, install from
-GitHub: `pip install "stealthprint[all] @ git+https://github.com/majiayu000/stealthprint.git"`.
+This includes tokenizers, tiktoken and Pillow. For the base package, omit
+`[all]`. To install the CLI in isolation instead, choose one of these commands:
+
+```bash
+pipx install "stealthprint[all] @ git+https://github.com/majiayu000/stealthprint.git@v0.2.0"
+# or
+uv tool install "stealthprint[all] @ git+https://github.com/majiayu000/stealthprint.git@v0.2.0"
+```
+
+These commands use the Git tag directly. They need neither a PyPI release
+of stealthprint nor a wheel attached to the GitHub release. To try unreleased
+changes, replace `@v0.2.0` with `@main`.
+
+Clone the repository if you need `fetch_tokenizers.sh`, `tokenizers.lock`,
+the `fingerprints/` library or the website build scripts.
 
 ## Investigation website
 

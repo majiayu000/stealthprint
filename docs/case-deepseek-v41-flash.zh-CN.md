@@ -90,7 +90,7 @@ opencode zen（`/zen/go/v1`，OpenAI 兼容）与 commandcode.ai
 ## 复现
 
 ```bash
-pip install "stealthprint @ git+https://github.com/majiayu000/stealthprint.git"
+python -m pip install "stealthprint[all] @ git+https://github.com/majiayu000/stealthprint.git@v0.2.0"
 
 # opencode 端（OpenAI 兼容，需 Go 订阅头）
 export STEALTHPRINT_BASE_URL="https://opencode.ai/zen/go/v1"
