@@ -33,6 +33,17 @@ class BlindEvalTests(unittest.TestCase):
         self.assertEqual(result["precision_by_tier"]["high"], {"n": 3, "precision": 0.667})
         self.assertEqual(result["precision_by_tier"]["medium"], {"n": 1, "precision": 0.0})
 
+    def test_missing_vendor_metadata_is_not_an_attribution(self):
+        truth = {
+            "equivalent": [["a", "b"], ["x", "y", "z"]],
+            "candidate_vendor": {"a": "first", "x": "first", "y": "second"},
+            "models": {m: {"vocab": m, "vendor": "first"} for m in ("solo", "a", "x")},
+        }
+        result = blind_eval.score_rows([row(m, m, 10) for m in truth["models"]], truth)
+        self.assertEqual([r["vendor"] for r in result["rows"]], [None, None, "ambiguous"])
+        self.assertEqual(result["vendor_attribution"], {"correct": 0, "ambiguous": 1, "wrong": 0})
+        self.assertEqual(result["positive_accuracy"], 1.0)
+
     def test_vendor_attribution_separates_shared_vocabularies(self):
         truth = {"equivalent": [["qwen3", "mimo-v2.5"]],
                  "candidate_vendor": {"qwen3": "qwen", "mimo-v2.5": "xiaomi", "deepseek": "deepseek"},
