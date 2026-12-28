@@ -244,6 +244,16 @@ class RunSurveyTests(unittest.TestCase):
         self.assertEqual(r["surveyed"], 1)
         self.assertEqual(len(r["measured"]) + sum(len(v) for v in r["classes"].values()), 1)
 
+    def test_duplicate_catalog_ids_do_not_consume_the_model_limit(self):
+        self.models = ["m-ok", "m-ok", "m-paid", "m-muse"]
+        with mock.patch.object(survey, "_measure", wraps=survey._measure) as measure:
+            result = self.run_survey(max_models=2)
+        self.assertEqual([call.args[1] for call in measure.call_args_list], ["m-ok", "m-paid"])
+        self.assertEqual(result["catalog_size"], 4)  # raw entries returned by the catalog
+        self.assertEqual(result["surveyed"], 2)
+        self.assertEqual(list(result["measured"]), ["m-ok"])
+        self.assertEqual(result["classes"], {"paid_401": ["m-paid"]})
+
     def test_unknown_probe_rejected(self):
         p1, p2 = patch_env()
         with p1, p2:
