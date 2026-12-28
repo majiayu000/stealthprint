@@ -79,9 +79,16 @@ def index_catalog(entries):
         if not isinstance(entry, dict) or not isinstance(entry.get("id"), str) or not entry["id"]:
             continue
         created = entry.get("created")
+        if isinstance(created, (int, float)) and not isinstance(created, bool):
+            try:
+                datetime.fromtimestamp(created, timezone.utc)
+            except (OverflowError, OSError, ValueError):
+                created = None  # Optional upstream metadata must not prevent a sighting.
+        else:
+            created = None
         out[entry["id"]] = {
             "name": entry.get("name"),
-            "created": created if isinstance(created, (int, float)) and not isinstance(created, bool) else None,
+            "created": created,
             "context_length": entry.get("context_length"),
         }
     return out
