@@ -103,6 +103,19 @@ class CatalogCacheTests(unittest.TestCase):
         })
         self.assertEqual(report["named_summary"]["matched"], 3)
 
+    def test_named_leads_keep_numeric_version_boundaries(self):
+        models = [{"id": model, "name": model, "dates": {"announced": "2025-01-03"}}
+                  for model in ("orbit-2-10", "orbit-21-0", "orbit-210")]
+        (self.root / "chronicle.json").write_text(json.dumps(models))
+        report, _ = self.run_backtest({
+            FIRST: b'{"data":[{"id":"fixture/orbit-2.10-instruct"}]}',
+            SECOND: b'{"data":[{"id":"fixture/orbit-21.0:free"}]}',
+        })
+        self.assertEqual([(r["chronicle"], r["catalog"], r["lead_days"]) for r in report["named"]], [
+            ("orbit-2-10", "fixture/orbit-2.10-instruct", 2),
+            ("orbit-21-0", "fixture/orbit-21.0:free", 1),
+        ])
+
     def test_different_archive_observations_remain_visible_when_first_seen_ties(self):
         third = "20250103000000"
         names = ("observed", "backdated")
