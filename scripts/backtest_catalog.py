@@ -107,7 +107,8 @@ def first_seen(snaps):
 
 
 def norm(text):
-    return re.sub(r"[^a-z0-9]", "", text.lower())
+    # Ignore name punctuation, but keep each numeric component intact (2.10 != 21.0).
+    return tuple(re.findall(r"[0-9]+|[a-z]", text.lower()))
 
 
 def named_leads(seen, chronicle, start):
