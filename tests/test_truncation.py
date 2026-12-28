@@ -210,6 +210,17 @@ class StreamTests(unittest.TestCase):
         out = tr.stream_boundaries(self.client(["ab", "cd", "e"], 3), "abcde")
         self.assertEqual(out["boundaries"], [2, 4, 5])
 
+    def test_added_whitespace_is_not_stream_boundary_evidence(self):
+        for chunks in (["ab", "cd", "e\n"], [" ab", "cd", "e"]):
+            with self.subTest(chunks=chunks):
+                out = tr.stream_boundaries(self.client(chunks, 3), "abcde")
+                self.assertFalse(out["per_token"])
+                self.assertNotIn("boundaries", out)
+
+    def test_whitespace_in_requested_text_keeps_its_coordinates(self):
+        out = tr.stream_boundaries(self.client([" ab", "cd", "e "], 3), " abcde ")
+        self.assertEqual(out["boundaries"], [3, 5, 7])
+
     def test_batched_stream_gives_none(self):
         out = tr.stream_boundaries(self.client(["abcdefghijklmnopqrstuvwxyz"], 13), "abcdefghijklmnopqrstuvwxyz")
         self.assertFalse(out["per_token"])
