@@ -1,7 +1,11 @@
 """Blind-evaluation scoring on synthetic survey rows; no network."""
+from contextlib import redirect_stdout
 import importlib.util
+from io import StringIO
+import json
 import os
 import unittest
+from unittest.mock import patch
 
 _spec = importlib.util.spec_from_file_location(
     "blind_eval", os.path.join(os.path.dirname(__file__), "..", "scripts", "blind_eval.py"))
@@ -54,6 +58,27 @@ class BlindEvalTests(unittest.TestCase):
         result = blind_eval.score_rows([row("q", "qwen3", 10, complete=False), row("zzz", "qwen3", 10)], TRUTH)
         self.assertEqual(result["graded"], 0)
         self.assertIn("q", result["missing"])
+
+    def test_observed_verdict_requires_complete_valid_measurements(self):
+        rows = [row("partial", "demo", 1, n=1, complete=False),
+                row("flat", "demo", 9), row("reversed", "demo", 9),
+                row("valid", "demo", 10)]
+        for item, final in zip(rows, [2, 0, -1, 2]):
+            n = item["scores"]["demo"]["n"]
+            item["deltas"] = {str(i): 2 if i < n - 1 else final for i in range(n)}
+            item["base_api"] = 7
+            item["class"] = None
+        inputs = {"truth.json": json.dumps({"models": {}, "observe": [r["model"] for r in rows]}),
+                  "rows.jsonl": "\n".join(map(json.dumps, rows))}
+        stdout = StringIO()
+        with patch("builtins.open", side_effect=lambda path, **kw: StringIO(inputs[path])), redirect_stdout(stdout):
+            blind_eval.main(["score", "rows.jsonl", "--truth", "truth.json"])
+        report = json.loads(stdout.getvalue())
+        self.assertEqual(report["graded"], 0)
+        for name in ["partial", "flat", "reversed", "valid"]:
+            expected = ("demo", "high") if name == "valid" else (None, "none")
+            self.assertEqual(report["observed"][name],
+                             {"l1_best": expected[0], "tier": expected[1], "base_api": 7, "class": None})
 
 
 if __name__ == "__main__":
