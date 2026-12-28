@@ -52,6 +52,26 @@ class WatchTests(unittest.TestCase):
         self.assertEqual(events[0]["observed_at"], now.isoformat())
         self.assertTrue(events[0]["catalog_created"].startswith("2025-10-09"))
 
+    def test_unusable_creation_dates_do_not_repeat_new_model_callbacks(self):
+        watch.run_watch(self.state, fetch=catalog("keep"), verbose=False)
+        rows = [{"id": "keep"}, {"id": "epoch", "created": 0},
+                {"id": "out-of-range", "created": 253402300800},
+                {"id": "overflow", "created": 10 ** 100},
+                {"id": "not-finite", "created": float("inf")}]
+        calls = []
+        for _ in range(2):
+            watch.run_watch(self.state, fetch=lambda *a, **kw: rows,
+                            on_added=calls.append, verbose=False)
+        self.assertEqual(calls, [["epoch", "not-finite", "out-of-range", "overflow"]])
+        self.assertEqual({e["model"]: e["catalog_created"] for e in self.sightings()},
+                         {"epoch": "1970-01-01T00:00:00+00:00", "not-finite": None,
+                          "out-of-range": None, "overflow": None})
+        with open(os.path.join(self.state, "openrouter", "latest.json"), encoding="utf-8") as stream:
+            models = json.load(stream)["models"]
+        self.assertEqual({m: row["created"] for m, row in models.items()},
+                         {"keep": None, "epoch": 0, "not-finite": None,
+                          "out-of-range": None, "overflow": None})
+
     def test_unchanged_catalog_appends_nothing(self):
         watch.run_watch(self.state, fetch=catalog("a/x"), verbose=False)
         watch.run_watch(self.state, fetch=catalog("a/x"), verbose=False)
