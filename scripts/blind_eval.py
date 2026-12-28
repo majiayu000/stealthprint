@@ -53,8 +53,10 @@ def vendor_outcome(guess, vendor, truth, groups):
     vendors = truth.get("candidate_vendor", {})
     group = next((g for g in groups if guess in g), {guess})
     implied = {vendors.get(c) for c in group}
-    if len(implied) > 1:
+    if len(implied - {None}) > 1:
         return "ambiguous"
+    if None in implied:
+        return None  # Incomplete metadata cannot establish a vendor.
     return "correct" if implied == {vendor} else "wrong"
 
 
