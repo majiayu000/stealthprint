@@ -60,6 +60,25 @@ class CatalogCacheTests(unittest.TestCase):
         self.assertEqual((report["window"], report["snapshots"]), ([FIRST, SECOND], 2))
         self.assertEqual(self.run_backtest({})[1], [])
 
+    def test_incomplete_catalog_pages_are_retried(self):
+        third = "20250103000000"
+        stamps = (FIRST, SECOND, third)
+        row = {"id": "fixture/partial"}
+        complete = b'{"data":[],"total_count":0,"links":{"next":null}}'
+        report, requests = self.run_backtest({
+            FIRST: complete,
+            SECOND: json.dumps({"data": [row], "links": {"next": "?page=2"}}).encode(),
+            third: json.dumps({"data": [row], "total_count": 2}).encode(),
+        }, stamps=stamps)
+        self.assertEqual(requests, list(stamps))
+        self.assertEqual((report["snapshots"], report["catalog_ids"]), (1, 0))
+        self.assertEqual(report["archive_coverage"]["unavailable_timestamps"], [SECOND, third])
+        repaired, requests = self.run_backtest({SECOND: VALID, third: complete}, stamps=stamps)
+        self.assertEqual(requests, [SECOND, third])
+        self.assertEqual((repaired["snapshots"], repaired["catalog_ids"]), (3, 1))
+        self.assertEqual(repaired["archive_coverage"]["unavailable_timestamps"], [])
+        self.assertEqual(self.run_backtest({}, stamps=stamps)[1], [])
+
     def test_report_distinguishes_an_unusable_snapshot_from_an_unlisted_day(self):
         third = "20250103000000"
         empty = b'{"data": []}'

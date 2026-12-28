@@ -46,6 +46,11 @@ def catalog_rows(body):
         for row in rows
     ):
         raise ValueError("expected a catalog data array with model IDs")
+    links = payload.get("links", {})
+    total = payload.get("total_count", len(rows))
+    if (not isinstance(links, dict) or links.get("next") or
+            type(total) is not int or total != len(rows)):
+        raise ValueError("archive snapshot is not a complete catalog")
     return rows
 
 
