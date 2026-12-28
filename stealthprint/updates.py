@@ -243,6 +243,38 @@ def _normalize(source, payload):
     raise ValueError("Unknown source kind: " + kind)
 
 
+_LINK_TARGET = re.compile(r'[ \t,]*<([^<>]*)>')
+_LINK_PARAM = re.compile(
+    r'\s*;\s*([^=,;\s]+)(?:\s*=\s*(?:"((?:[^"\\]|\\.)*)"|([^",;\s]+)))?'
+)
+
+
+def _next_link(header):
+    """Find a next relation without treating quoted titles or URI commas as separators."""
+    pos, target = 0, None
+    while pos < len(header):
+        match = _LINK_TARGET.match(header, pos)
+        if not match:
+            if not header[pos:].strip(' \t,'):
+                break
+            raise ValueError("Malformed catalog Link header")
+        href, params = match[1], {}
+        pos = match.end()
+        while (param := _LINK_PARAM.match(header, pos)):
+            value = re.sub(r'\\(.)', r'\1', param[2]) if param[2] is not None else param[3]
+            params.setdefault(param[1].lower(), value or "")
+            pos = param.end()
+        while pos < len(header) and header[pos] in ' \t':
+            pos += 1
+        if pos < len(header) and header[pos] != ',':
+            raise ValueError("Malformed catalog Link separator")
+        if "next" in params.get("rel", "").lower().split():
+            if "anchor" in params or not href or target not in (None, href):
+                raise ValueError("Ambiguous catalog pagination link")
+            target = href
+    return target
+
+
 def _collect(source, previous, deadline):
     request_headers = {}
     if source["kind"] != "huggingface":
@@ -275,9 +307,9 @@ def _collect(source, previous, deadline):
         if not isinstance(data, list):
             raise ValueError("Hugging Face page must be a JSON array")
         records.extend(data)
-        link = re.search(r'<([^>]+)>;\s*rel="next"', headers.get("link", ""))
+        link = _next_link(headers.get("link", ""))
         # A Link target is a URI reference relative to the page that supplied it.
-        url = urljoin(url, link.group(1)) if link else None
+        url = urljoin(url, link) if link is not None else None
         if url and (urlsplit(url).scheme, urlsplit(url).netloc, urlsplit(url).path) != (
                 urlsplit(source["url"]).scheme, urlsplit(source["url"]).netloc, urlsplit(source["url"]).path):
             raise ValueError("Pagination left the source endpoint")
