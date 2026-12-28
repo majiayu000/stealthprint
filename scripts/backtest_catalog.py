@@ -18,6 +18,7 @@ import statistics
 import sys
 import tempfile
 import time
+import unicodedata
 import urllib.request
 import zlib
 from datetime import date, datetime, timezone
@@ -113,7 +114,9 @@ def first_seen(snaps):
 
 def norm(text):
     # Ignore name punctuation, but keep each numeric component intact (2.10 != 21.0).
-    return tuple(re.findall(r"[0-9]+|[a-z]", text.lower()))
+    text = unicodedata.normalize("NFC", text.lower())
+    return tuple(token for token in re.findall(r"\d+|.", text)
+                 if token.isalnum() or unicodedata.category(token[0]).startswith("M"))
 
 
 def named_leads(seen, chronicle, start):
@@ -121,7 +124,9 @@ def named_leads(seen, chronicle, start):
     for model_id, row in seen.items():
         # A preview can predate a separately announced final release. Keep its qualifier.
         slug = re.sub(r"-(instruct|chat|it)$", "", model_id.split("/", 1)[-1].split(":")[0])
-        index.setdefault(norm(slug), []).append((row["first"], model_id))
+        key = norm(slug)
+        if key:
+            index.setdefault(key, []).append((row["first"], model_id))
     rows = []
     for model in chronicle:
         announced = str((model.get("dates") or {}).get("announced") or "")

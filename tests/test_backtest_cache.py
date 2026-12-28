@@ -122,6 +122,25 @@ class CatalogCacheTests(unittest.TestCase):
         })
         self.assertEqual(report["named_summary"]["matched"], 3)
 
+    def test_named_leads_preserve_unicode_names_and_reject_empty_keys(self):
+        names = ("海月-2", "深海-2", "!!!", "cafe\u0301-3", "कल-4", "काल-4")
+        models = [{"id": name, "name": name, "dates": {"announced": "2025-01-03"}}
+                  for name in names]
+        (self.root / "chronicle.json").write_text(json.dumps(models))
+
+        def catalog(*slugs):
+            return json.dumps({"data": [{"id": "fixture/" + slug} for slug in slugs]}).encode()
+
+        report, _ = self.run_backtest({
+            FIRST: catalog("春风-2", "---", "café-3", "कल-4"),
+            SECOND: catalog("海月-2", "काल-4"),
+        })
+        self.assertEqual([(row["chronicle"], row["catalog"], row["lead_days"])
+                          for row in report["named"]], [
+            ("海月-2", "fixture/海月-2", 1), ("cafe\u0301-3", "fixture/café-3", 2),
+            ("कल-4", "fixture/कल-4", 2), ("काल-4", "fixture/काल-4", 1),
+        ])
+
     def test_named_leads_keep_numeric_version_boundaries(self):
         models = [{"id": model, "name": model, "dates": {"announced": "2025-01-03"}}
                   for model in ("orbit-2-10", "orbit-21-0", "orbit-210")]
