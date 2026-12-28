@@ -471,7 +471,7 @@ def updates():
                 continue
             groups[key]["events"].append({"id": item["id"], "kind": "reported", "historical": True,
                 "date": item["date_published"], "published_at": item["date_published"],
-                "after": {"summary": item["content_text"], "tags": item["tags"]}})
+                "after": {"summary": item["content_text"], "tags": item.get("tags", [])}})
     for event in monitor["events"]:
         record = event["after"] or event["before"]
         key = (event["source_id"], record["url"] if event["source_id"] == "aitracker-feed" else event["entity_id"])
