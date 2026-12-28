@@ -222,7 +222,8 @@ def run_survey(client_factory, models, tokenizers_dir="tok", probe_names=None,
                       "retries": retries, "delay": delay}
         # JSON normalizes tuple probe rows so comparison survives a round trip.
         experiment = json.loads(json.dumps(experiment))
-    todo = [m for m in models if not filter_sub or filter_sub in m]
+    # A repeated catalog id is the same endpoint: survey it once per pass.
+    todo = list(dict.fromkeys(m for m in models if not filter_sub or filter_sub in m))
     if out_path and os.path.exists(out_path):
         done = _done_models(out_path, experiment)
         todo = [m for m in todo if m not in done]
