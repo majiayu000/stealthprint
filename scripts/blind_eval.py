@@ -17,8 +17,14 @@ import sys
 TRUTH = os.path.join(os.path.dirname(__file__), "..", "eval", "blind_truth.json")
 
 
+def _nonpositive_delta(row):
+    return any(d <= 0 for d in (row.get("deltas") or {}).values())
+
+
 def verdict(row, high=1.0, medium=0.8):
     """(candidate or None, tier) from a survey row's L1 scores."""
+    if not row.get("complete") or _nonpositive_delta(row):
+        return None, "none"
     best = row.get("best")
     score = (row.get("scores") or {}).get(best) if best else None
     if not score or not score.get("n"):
@@ -62,7 +68,7 @@ def score_rows(rows, truth):
             continue
         # Every probe adds nonempty text, so a nonpositive delta means the
         # endpoint's counter is not text-proportional; no vocabulary verdict.
-        if any(d <= 0 for d in (row.get("deltas") or {}).values()):
+        if _nonpositive_delta(row):
             invalid[model] = "nonpositive_delta"
             continue
         guess, tier = verdict(row)
