@@ -72,11 +72,13 @@ def fetch_catalog(url, api_key=None, timeout=60):
     return data
 
 
-def index_catalog(entries):
-    """Map id -> minimal metadata kept in snapshots."""
+def index_catalog(entries, *, strict=False):
+    """Map id -> snapshot metadata; reject unidentified entries in a polling pass."""
     out = {}
     for entry in entries:
         if not isinstance(entry, dict) or not isinstance(entry.get("id"), str) or not entry["id"]:
+            if strict:
+                raise RuntimeError("catalog contains an entry without a valid model id")
             continue
         created = entry.get("created")
         if isinstance(created, (int, float)) and not isinstance(created, bool):
@@ -177,7 +179,7 @@ def run_watch(state_dir, source="openrouter", api_key=None, fetch=fetch_catalog,
     with _one_pass(directory):
         latest_path = os.path.join(directory, "latest.json")
         sightings_path = os.path.join(directory, "sightings.jsonl")
-        current = index_catalog(fetch(url, api_key=api_key))
+        current = index_catalog(fetch(url, api_key=api_key), strict=True)
         if not current:
             raise RuntimeError("catalog is empty; refusing to treat every id as removed")
 
