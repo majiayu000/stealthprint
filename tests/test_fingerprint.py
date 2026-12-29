@@ -309,6 +309,24 @@ class EvidenceExclusionTests(unittest.TestCase):
         self.assertTrue(row["vision_uncounted"])
         self.assertNotIn("vision", row)
 
+    def test_segmentation_requires_the_same_echoed_text(self):
+        def compare(left, right):
+            def profile(model, samples):
+                return {"model": model, "segmentation": {"per_token_chunks": True, "samples": [
+                    {"name": name, "pieces": pieces} for name, pieces in samples.items()]}}
+            return fp.match_profile(profile("a", left), {"b": profile("b", right)})[0]
+
+        left = {"s": ["ab", " cd"]}
+        for pieces in (["wx", " yz"], ["w", "xyz"]):
+            with self.subTest(pieces=pieces):
+                result = compare(left, {"s": pieces})
+                self.assertEqual(result["verdict"], "no_overlap")
+                self.assertNotIn("segmentation_f1", result)
+        self.assertEqual(compare(left, {"s": ["ab", " cd"]})["verdict"], "match")
+        self.assertEqual(compare(left, {"s": ["a", "b cd"]})["verdict"], "different")
+        self.assertEqual(compare(dict(left, shared=["ok"]),
+                                 {"s": ["w", "xyz"], "shared": ["ok"]})["segmentation_f1"], 1.0)
+
     def test_batched_stream_is_not_segmentation_evidence(self):
         batched = {"per_token_chunks": False, "samples": [{"name": "s", "pieces": ["ab cd"]}]}
         per_token = {"per_token_chunks": True, "samples": [{"name": "s", "pieces": ["ab", " cd"]}]}
