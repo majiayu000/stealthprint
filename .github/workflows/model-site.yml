@@ -15,7 +15,7 @@ on:
       - 'docs/**'
       - 'tests/test_updates.py'
       - 'tests/test_build_updates.py'
-      - 'tests/test_site.py'
+      - 'tests/test_site*.py'
       - 'pyproject.toml'
 
 permissions:
@@ -58,7 +58,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_updates.py -v
           python -m unittest discover -s tests -p test_build_updates.py -v
-          python -m unittest discover -s tests -p test_site.py -v
+          python -m unittest discover -s tests -p 'test_site*.py' -v
       - name: Build and report source health
         run: |
           python scripts/build_site.py
