@@ -33,7 +33,7 @@ const document = {
 // Controls can already have restored values when the deferred script starts.
 kind.value = 'amber';
 const listeners = {}, timers = [];
-const script = require('node:fs').readFileSync(0, 'utf8');
+const script = require('node:fs').readFileSync(process.argv[2], 'utf8');
 function start() {
   runInNewContext(script, {
     document, window: {addEventListener(name, fn) { listeners[name] = fn; }},
@@ -72,6 +72,6 @@ assert.equal(empty.hidden, true);
 search.value = 'needle'; search.input(); assert.equal(empty.hidden, false);
 search.value = ''; search.input(); assert.equal(empty.hidden, true);
 """
-        result = subprocess.run(["node", "-e", harness], input=SCRIPT.read_text(encoding="utf-8"),
-                                text=True, capture_output=True)
+        result = subprocess.run(["node", "-", str(SCRIPT)], input=harness,
+                                encoding="utf-8", capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
