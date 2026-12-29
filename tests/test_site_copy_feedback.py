@@ -14,7 +14,7 @@ class CopyFeedbackTests(unittest.TestCase):
         harness = """
 const assert = require('node:assert/strict');
 const {runInNewContext} = require('node:vm');
-const source = require('node:fs').readFileSync(0, 'utf8');
+const source = require('node:fs').readFileSync(process.argv[2], 'utf8');
 const code = {textContent: 'example', parentElement: {before() {}}};
 const button = {setAttribute(k, v) {this[k] = v;}, addEventListener(k, v) {this[k] = v;}};
 const requests = [], timers = new Map();
@@ -56,6 +56,6 @@ function feedback(text, aria) {
   feedback('请选中文本复制', '复制失败，请选中文本复制');
 })().catch(error => {console.error(error); process.exitCode = 1;});
 """
-        result = subprocess.run(["node", "-e", harness], input=SCRIPT.read_text(encoding="utf-8"),
-                                text=True, capture_output=True)
+        result = subprocess.run(["node", "-", str(SCRIPT)], input=harness,
+                                encoding="utf-8", capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)

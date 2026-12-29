@@ -14,7 +14,7 @@ class CandidateNavigationTests(unittest.TestCase):
         harness = """
 const assert = require('node:assert/strict');
 const { runInNewContext } = require('node:vm');
-const script = require('node:fs').readFileSync(0, 'utf8');
+const script = require('node:fs').readFileSync(process.argv[2], 'utf8');
 
 function openCase(suffix) {
   const location = new URL('https://example.invalid/case/?candidate=A' + suffix);
@@ -56,6 +56,6 @@ assert.equal(deepLink.scrolls.at(-1), 'probe-details');
 assert.deepEqual(openCase('').scrolls, ['probe-details']);
 assert.deepEqual(openCase('#probe-details').scrolls, ['probe-details']);
 """
-        result = subprocess.run(["node", "-e", harness], input=SCRIPT.read_text(encoding="utf-8"),
-                                text=True, capture_output=True)
+        result = subprocess.run(["node", "-", str(SCRIPT)], input=harness,
+                                encoding="utf-8", capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
