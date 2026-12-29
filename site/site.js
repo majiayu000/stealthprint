@@ -46,17 +46,24 @@ document.querySelectorAll('pre > code').forEach(code => {
   button.className = 'copy-button';
   button.textContent = '复制';
   button.setAttribute('aria-label', '复制这段代码');
+  let copyAttempt = 0;
+  let resetTimer;
   button.addEventListener('click', async () => {
+    const attempt = ++copyAttempt;
+    clearTimeout(resetTimer);
+    button.textContent = '复制中';
+    button.setAttribute('aria-label', '正在复制代码');
+    let copied = false;
     try {
       await navigator.clipboard.writeText(code.textContent);
-      button.textContent = '已复制';
-      button.setAttribute('aria-label', '代码已复制');
+      copied = true;
     } catch (error) {
       console.error('Unable to copy code:', error);
-      button.textContent = '请选中文本复制';
-      button.setAttribute('aria-label', '复制失败，请选中文本复制');
     }
-    setTimeout(() => {
+    if (attempt !== copyAttempt) return;
+    button.textContent = copied ? '已复制' : '请选中文本复制';
+    button.setAttribute('aria-label', copied ? '代码已复制' : '复制失败，请选中文本复制');
+    resetTimer = setTimeout(() => {
       button.textContent = '复制';
       button.setAttribute('aria-label', '复制这段代码');
     }, 2500);
