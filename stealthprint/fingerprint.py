@@ -503,6 +503,9 @@ def compare_profiles(a, b):
         pa, pb = {s["name"]: s["pieces"] for s in sa["samples"]}, {s["name"]: s["pieces"] for s in sb["samples"]}
         tp = fp = fn = 0
         for name in set(pa) & set(pb):
+            # Probe names can be reused across custom or revised corpora.
+            if "".join(pa[name]) != "".join(pb[name]):
+                continue
             x, y, z = boundary_scores(pa[name], pb[name])
             tp, fp, fn = tp + x, fp + y, fn + z
         if tp + fp + fn:
