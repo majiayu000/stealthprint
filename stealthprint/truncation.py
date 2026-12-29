@@ -150,8 +150,7 @@ def stream_boundaries(client, text, effort=None, extra=None):
     if err:
         return {"per_token": False, "error": str(err.get("body"))[:300]}
     joined = "".join(d["chunks"])
-    lead = len(joined) - len(joined.lstrip())
-    if joined.strip() != text:
+    if joined != text:
         return {"per_token": False, "reason": "not an exact echo"}
     usage = d.get("usage") or {}
     details = usage.get("completion_tokens_details") or {}
@@ -161,7 +160,7 @@ def stream_boundaries(client, text, effort=None, extra=None):
     per_token = visible > 0 and len(d["chunks"]) >= MIN_CHUNK_TOKEN_RATIO * visible and median <= MAX_MEDIAN_CHUNK_CHARS
     out = {"per_token": per_token, "chunks": len(d["chunks"]), "visible_tokens": visible}
     if per_token:
-        position, boundaries = -lead, set()
+        position, boundaries = 0, set()
         for chunk in d["chunks"]:
             position += len(chunk)
             if position > 0:
