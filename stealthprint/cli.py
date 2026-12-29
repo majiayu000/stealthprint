@@ -3,6 +3,7 @@ import contextlib
 import json
 import os
 import sys
+import tempfile
 
 from .client import ChatClient
 from .i18n import set_lang, get_lang, VALID_LANGS, load_probes, t
@@ -38,15 +39,11 @@ def emit(result, as_json):
 
 def write_json(path, value):
     """Replace path in one step: a failed or interrupted write leaves the previous file whole."""
-    temporary = path + ".tmp"
-    try:
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(path))) as directory:
+        temporary = os.path.join(directory, "output.json")
         with open(temporary, "w", encoding="utf-8") as fh:
             json.dump(value, fh, ensure_ascii=False, indent=1)
         os.replace(temporary, path)
-    except BaseException:
-        with contextlib.suppress(OSError):
-            os.remove(temporary)
-        raise
 
 
 def build_parser():

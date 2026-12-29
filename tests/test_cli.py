@@ -1,8 +1,28 @@
+import json
 import os
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import patch
 
-from stealthprint.cli import build_parser, run_watch
+from stealthprint.cli import build_parser, run_watch, write_json
+
+
+class JsonOutputTests(unittest.TestCase):
+    def test_preserves_neighbor_on_success_and_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "report.json"
+            neighbor = Path(directory) / "report.json.tmp"
+            neighbor.write_bytes(b"unrelated")
+            write_json(str(output), {"name": "示例"})
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8")), {"name": "示例"})
+            self.assertEqual(neighbor.read_bytes(), b"unrelated")
+            before = output.read_bytes()
+            with self.assertRaises(TypeError):
+                write_json(str(output), {"bad": object()})
+            self.assertEqual(output.read_bytes(), before)
+            self.assertEqual(neighbor.read_bytes(), b"unrelated")
+            self.assertEqual(set(Path(directory).iterdir()), {output, neighbor})
 
 
 class FlagPlacementTests(unittest.TestCase):
