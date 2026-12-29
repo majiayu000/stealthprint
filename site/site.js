@@ -101,10 +101,10 @@ if (updateSearch) {
   const count = document.getElementById('update-count');
   const archiveSummary = count.textContent;
   function filterUpdates() {
-    const query = updateSearch.value.trim().toLocaleLowerCase();
+    const query = updateSearch.value.trim().toLocaleLowerCase().normalize('NFC');
     let visible = 0;
     for (const row of rows) {
-      row.hidden = !row.dataset.search.toLocaleLowerCase().includes(query) ||
+      row.hidden = !row.dataset.search.toLocaleLowerCase().normalize('NFC').includes(query) ||
         (kind.value !== '' && row.dataset.kind !== kind.value) ||
         (signal.value !== '' && !row.dataset.signals.split(' ').includes(signal.value));
       if (!row.hidden) visible++;
