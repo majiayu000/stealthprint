@@ -16,7 +16,7 @@ class UpdateFilterTests(unittest.TestCase):
 const assert = require('node:assert/strict');
 const { runInNewContext } = require('node:vm');
 const rows = Array.from({length: 200}, (_, index) => ({
-  dataset: {search: index === 0 ? 'Needle' : 'Other', kind: 'blue', signals: 'change'},
+  dataset: {search: index === 0 ? 'Needle Café Andre\\u0301' : 'Other', kind: 'blue', signals: 'change'},
 }));
 function control() {
   return {value: '', addEventListener(name, fn) { this[name] = fn; }};
@@ -53,6 +53,9 @@ listeners.pageshow({persisted: false});
 kind.value = ''; search.value = 'Needle';
 while (timers.length) timers.shift()();
 check(1);
+search.value = 'Cafe\\u0301'; search.input(); check(1);
+search.value = 'ANDRÉ'; search.input(); check(1);
+search.value = 'cafe'; search.input(); check(0);
 search.value = 'NEEDLE'; search.input(); check(1);
 kind.value = 'amber'; kind.change(); check(0);
 kind.value = ''; kind.change(); check(1);
