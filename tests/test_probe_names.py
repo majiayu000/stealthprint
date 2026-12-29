@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import mock_open, patch
 
 from stealthprint.i18n import load_probes
 
@@ -14,6 +15,22 @@ class ProbeNameTests(unittest.TestCase):
             path = Path(directory) / "probes.json"
             path.write_text(json.dumps(data), encoding="utf-8")
             return load_probes(path)
+
+    def test_rejects_malformed_json_documents(self):
+        samples = [None, ["base", "probes"], {"base": 1, "probes": [["n", "t"]]}]
+        for rows in (None, "ab", {"xy": "text"}, ["xy"], [None], [[]],
+                     [["n"]], [["n", "t", "extra"]], [["n", 7]]):
+            samples.append({"base": "", "probes": rows})
+        for document in samples:
+            with self.subTest(document=document):
+                with patch("builtins.open", mock_open(read_data=json.dumps(document))):
+                    with self.assertRaises(ValueError):
+                        load_probes("custom.json")
+
+    def test_preserves_valid_empty_text_and_extra_metadata(self):
+        document = {"base": "", "probes": [["样例", ""]], "note": 7}
+        with patch("builtins.open", mock_open(read_data=json.dumps(document))):
+            self.assertEqual(load_probes("custom.json"), document)
 
     def test_rejects_empty_name(self):
         with self.assertRaisesRegex(ValueError, "nonempty"):
