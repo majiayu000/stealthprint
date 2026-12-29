@@ -1,6 +1,6 @@
 # stealthprint
 
-[English](README.md) · [中文](README.zh-CN.md)
+[English](https://github.com/majiayu000/stealthprint/blob/main/README.md) · [中文](https://github.com/majiayu000/stealthprint/blob/main/README.zh-CN.md)
 
 A reusable library for fingerprinting stealth / anonymous models served behind
 any OpenAI-compatible endpoint. The library is **bound to no model name** —
@@ -58,7 +58,7 @@ JSON files retain the exact source bytes.
 
 Initial catalogs establish baselines without announcing old models as new. A failed source keeps its saved evidence while other sources continue. Catalog presence, source-reported releases, and independent API measurements remain separate. No model inference calls or model credentials are used.
 
-See the [design and operational acceptance record](docs/model-monitoring-design.zh-CN.md) for the source list and rollback procedure.
+See the [design and operational acceptance record](https://github.com/majiayu000/stealthprint/blob/main/docs/model-monitoring-design.zh-CN.md) for the source list and rollback procedure.
 
 ## CLI
 
@@ -108,7 +108,7 @@ Events the webhook did not accept stay in `webhook-pending.jsonl` and are sent a
 on the next `--webhook` run, so a receiver can see an event twice.
 A sighting says when an id appeared, not who
 built it, and `stealth_hint` is a naming heuristic.
-[Backtest on 180 archived OpenRouter catalogs](docs/watch-backtest.zh-CN.md):
+[Backtest on 180 archived OpenRouter catalogs](https://github.com/majiayu000/stealthprint/blob/main/docs/watch-backtest.zh-CN.md):
 all 10 confirmed stealth releases appeared before launch, median 7 days early.
 `scripts/blind_eval.py` measures L1 verdict accuracy on named models.
 
@@ -213,7 +213,7 @@ Data keys stay English regardless of display language.
 | L6b vision grid | `vision-grid` | Image token cost over 7 sizes fitted to `ceil(w/p)*ceil(h/p)+c`; patch size, constant and (no) resizing fingerprint the encoder |
 | count check | `count-check` | Does usage behave like a tokenizer: letters cost the same, concatenation adds up, repeats match. On failure (exit 1), L1 and vision counts can neither identify nor exclude a model |
 | truncation | `truncation` | Token boundaries read from where `max_tokens` cuts an echo, so it works when usage is untrusted. A tokenizer passes only if every cut is a boundary and none is over budget. Picks the lowest accepted `reasoning_effort` and widens the budget while thinking eats it. A pass is not unique proof: another tokenizer may split these texts the same way |
-| profiles | `profile` / `match` | Run the count check+L1+L1b+L4b+L6b into `fingerprints/<model>.json`, adding truncation when counts are untrusted (`--with-truncation` forces it). The profile is saved after every layer; a file that already exists is replaced only when the run finishes, with progress kept in `<out>.partial` until then. `match` compares offline against the library (see [fingerprints/README.md](fingerprints/README.md))  Exits 0 on a match, 3 on no match, 4 on insufficient evidence; a `--library` directory that does not exist is an error (exit 1). |
+| profiles | `profile` / `match` | Run the count check+L1+L1b+L4b+L6b into `fingerprints/<model>.json`, adding truncation when counts are untrusted (`--with-truncation` forces it). The profile is saved after every layer; a file that already exists is replaced only when the run finishes, with progress kept in `<out>.partial` until then. `match` compares offline against the library (see [fingerprints/README.md](https://github.com/majiayu000/stealthprint/blob/main/fingerprints/README.md))  Exits 0 on a match, 3 on no match, 4 on insufficient evidence; a `--library` directory that does not exist is an error (exit 1). |
 | sentinel | `sentinel` | Re-measure a stored profile cheaply (about 25 requests): `unchanged`, `changed` (exit 1) or `unverifiable`. A run that fails is recorded as `error` and exits 2, so exit 1 always means a change. Schedule it yourself, e.g. with cron and `--out sentinel.jsonl`; each run spends quota |
 
 Self-identification ("who are you"), prompt injection, censorship probes and
@@ -270,30 +270,30 @@ Worked cases and an unresolved investigation, with measurement details:
   special-token adjudication against mimo/dots), 1M-class context (842K needle
   ladder 5/5), week-level cutoff [2025-07-11, 07-22], +509 large template;
   likely a qwen3-max-class flagship (medium confidence).
-  [中文](docs/case-cat-jam.zh-CN.md)
+  [中文](https://github.com/majiayu000/stealthprint/blob/main/docs/case-cat-jam.zh-CN.md)
 - **deepseek-v4.1-flash integrity check** (2026-10-15, two gateways):
   named-model anti-impersonation/anti-downgrade — vocab 24/24, commandcode
   line 1,028,571-token needle at full window; dual-method quantization
   verdict (logprob A/B median 9.5e-7 / 30-probe consistency 23/30); the
   `fast` variant is the same weights on a higher-throughput deployment.
-  [中文](docs/case-deepseek-v41-flash.zh-CN.md)
+  [中文](https://github.com/majiayu000/stealthprint/blob/main/docs/case-deepseek-v41-flash.zh-CN.md)
 - **space-bunny-free → MiniMax** (2026-09-24): 24/24 vocab (Kimi 13/24, GLM
   7/24), same-gateway delta identity with `minimax-m3`/`m2.5`, successful input ≥1M, usual +143 residual with an archived +157 outlier, color recognition samples and stable counts in the tested repeats. Exact generation, visual architecture and pool composition remain unverified.
-  [docs/case-space-bunny.md](docs/case-space-bunny.md) ·
-  [中文](docs/case-space-bunny.zh-CN.md)
+  [docs/case-space-bunny.md](https://github.com/majiayu000/stealthprint/blob/main/docs/case-space-bunny.md) ·
+  [中文](https://github.com/majiayu000/stealthprint/blob/main/docs/case-space-bunny.zh-CN.md)
 - **omen-alpha → evidence supports GLM-5.3-Flash class** (2026-09-04): GLM-5 vocab 24/24, ~1M
   context, Flash-class image+video, +24 stealth wrapper vs named
   `glm-5.3-flash`, Rust serving stack.
-  [docs/case-omen-alpha.md](docs/case-omen-alpha.md) ·
-  [中文](docs/case-omen-alpha.zh-CN.md)
+  [docs/case-omen-alpha.md](https://github.com/majiayu000/stealthprint/blob/main/docs/case-omen-alpha.md) ·
+  [中文](https://github.com/majiayu000/stealthprint/blob/main/docs/case-omen-alpha.zh-CN.md)
 - **union-alpha → Unbiased Pareto** (2026-09-16): OpenRouter free preview
   unmasked at EOL by its own 404; successor fingerprint-continuous
   (B-channel delta pairs exact), billing counter masquerading as an
   unproducible mystery counter.
-  [docs/case-union-alpha.md](docs/case-union-alpha.md) ·
-  [中文](docs/case-union-alpha.zh-CN.md)
+  [docs/case-union-alpha.md](https://github.com/majiayu000/stealthprint/blob/main/docs/case-union-alpha.md) ·
+  [中文](https://github.com/majiayu000/stealthprint/blob/main/docs/case-union-alpha.zh-CN.md)
 
-- **pixel-canary — identity unresolved** (2026-09-26): candidate-tokenizer and named-model comparisons did not establish identity. See the [Chinese investigation and measurement links](docs/case-pixel-canary.zh-CN.md) for limits and unsuccessful comparisons.
+- **pixel-canary — identity unresolved** (2026-09-26): candidate-tokenizer and named-model comparisons did not establish identity. See the [Chinese investigation and measurement links](https://github.com/majiayu000/stealthprint/blob/main/docs/case-pixel-canary.zh-CN.md) for limits and unsuccessful comparisons.
 
 ## License
 
