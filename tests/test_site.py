@@ -163,6 +163,21 @@ class SiteTests(unittest.TestCase):
         changed = (self.builder.OUT / 'updates/index.html').read_text()
         self.assertEqual(anchors, [value for value in Document(changed).ids if value.startswith('update-')])
 
+    def test_historical_feed_story_without_tags_renders_beside_release(self):
+        published = '2026-10-17T08:00:00Z'
+        story = {'id': 'untagged', 'url': 'https://example.com/untagged',
+                 'date_published': published, 'title': 'Untagged story', 'content_text': 'Neutral update'}
+        release = {**story, 'id': 'release', 'url': 'https://example.com/release',
+                   'title': 'Tagged story', 'content_text': 'Release update', 'tags': ['release']}
+        snapshot = {'fetched_at': published, 'catalog': {'pages': []}, 'feed': {'items': [story, release]}}
+        with mock.patch.object(self.builder.json, 'loads', return_value=snapshot), \
+             mock.patch.object(self.builder, 'render_page') as render:
+            self.builder.updates()
+        html = render.call_args.args[3]
+        self.assertEqual(html.count('class="update-row"'), 2)
+        self.assertIn('<strong>来源消息</strong><p>Neutral update</p>', html)
+        self.assertIn('<strong>发布消息 · 来源报告</strong><p>Release update</p>', html)
+
     def test_observed_story_replaces_its_historical_copy_when_permalink_changes(self):
         old_url = 'https://live.aitracker.bot/old'
         new_url = 'https://live.aitracker.bot/current'
