@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-29T16:14:53.741031+00:00",
+  "checked_at": "2026-12-29T16:36:23.933523+00:00",
   "events": [
     {
       "after": {
@@ -349809,15 +349809,32 @@
       "observed_at": "2026-12-29T16:03:36.469429+00:00",
       "published_at": null,
       "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "maker": "OpenBMB",
+        "name": "minicpm-o-5_5-vl-only-dspark",
+        "stage": "release",
+        "url": "https://live.aitracker.bot/minicpm-o-5-5-vl-only-dspark"
+      },
+      "before": null,
+      "before_evidence": "evidence/378f66633a39facc03d11ab4bb4032c987b0f4b45d3836545d29027aae449dc2.json.gz",
+      "entity_id": "minicpm-o-5-5-vl-only-dspark",
+      "evidence": "evidence/9fc981404754f5b0b9421daf085399dcb52e62510e3d15b8f1c01dec18d8830f.json.gz",
+      "id": "ae49cabc5c6f95892137ddd5",
+      "kind": "added",
+      "observed_at": "2026-12-29T16:36:23.933523+00:00",
+      "published_at": null,
+      "source_id": "aitracker-catalog"
     }
   ],
   "sources": {
     "aitracker-catalog": {
       "baseline_at": "2026-10-19T22:29:44.347714+00:00",
-      "checked_at": "2026-12-29T16:03:36.469429+00:00",
+      "checked_at": "2026-12-29T16:36:23.933523+00:00",
       "error": null,
-      "etag": "W/\"19614-EvD2+u55criEUb10It4rZ/2g7vI\"",
-      "evidence": "evidence/378f66633a39facc03d11ab4bb4032c987b0f4b45d3836545d29027aae449dc2.json.gz",
+      "etag": "W/\"19757-OqKy/GLlxeSeCL7d4W/CmLCaOpo\"",
+      "evidence": "evidence/9fc981404754f5b0b9421daf085399dcb52e62510e3d15b8f1c01dec18d8830f.json.gz",
       "interval": 900,
       "inventory": {
         "agent-venus-uni-merge-qwen4-35b-a3b": {
@@ -351176,6 +351193,12 @@
           "stage": "release",
           "url": "https://live.aitracker.bot/ming-3.0-tts-tiny"
         },
+        "minicpm-o-5-5-vl-only-dspark": {
+          "maker": "OpenBMB",
+          "name": "minicpm-o-5_5-vl-only-dspark",
+          "stage": "release",
+          "url": "https://live.aitracker.bot/minicpm-o-5-5-vl-only-dspark"
+        },
         "minicpm-o-5.5": {
           "maker": "",
           "name": "MiniCPM-o-5.5",
@@ -352084,25 +352107,25 @@
         }
       },
       "kind": "tracker",
-      "last_changed_at": "2026-12-29T08:57:51.207087+00:00",
+      "last_changed_at": "2026-12-29T16:36:23.933523+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-29T16:03:36.469429+00:00",
+      "last_success_at": "2026-12-29T16:36:23.933523+00:00",
       "name": "AI Tracker 目录",
-      "next_check_at": "2026-12-29T16:18:36.469429+00:00",
+      "next_check_at": "2026-12-29T16:51:23.933523+00:00",
       "url": "https://live.aitracker.bot/api/model-pages"
     },
     "aitracker-feed": {
-      "checked_at": "2026-12-29T16:12:36.569414+00:00",
+      "checked_at": "2026-12-29T16:36:23.933523+00:00",
       "error": "ValueError: Source has an empty or duplicate identifier",
       "interval": 300,
       "kind": "feed",
       "name": "AI Tracker 消息",
-      "next_check_at": "2026-12-29T16:17:36.569414+00:00",
+      "next_check_at": "2026-12-29T16:41:23.933523+00:00",
       "url": "https://live.aitracker.bot/feeds/all.json"
     },
     "anthropic-sdk": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-29T16:03:36.469429+00:00",
+      "checked_at": "2026-12-29T16:36:23.933523+00:00",
       "error": null,
       "etag": "\"c6d0c5a7ec39f7c60b92b987dec79be65e63673e\"",
       "evidence": "evidence/b9ce16a2dca938f9c1a4fab3a44369b91a560b4ac66617e643f68c2cee14ae5c.json.gz",
@@ -352142,9 +352165,9 @@
       "kind": "sdk",
       "last_changed_at": "2026-12-22T01:47:00.082099+00:00",
       "last_modified": "Mon, 21 Dec 2026 19:29:20 GMT",
-      "last_success_at": "2026-12-29T16:03:36.469429+00:00",
+      "last_success_at": "2026-12-29T16:36:23.933523+00:00",
       "name": "Anthropic SDK",
-      "next_check_at": "2026-12-29T16:18:36.469429+00:00",
+      "next_check_at": "2026-12-29T16:51:23.933523+00:00",
       "url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/contents/src/anthropic/types/model.py?ref=main"
     },
     "gemini-cli-build": {
@@ -352276,9 +352299,9 @@
     },
     "huggingface-deepseek": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-29T16:03:36.469429+00:00",
+      "checked_at": "2026-12-29T16:36:23.933523+00:00",
       "error": null,
-      "etag": "W/\"45a7c-80ceYC4yqLntvgugsJxQ1Dt/q7o\"",
+      "etag": "W/\"45a7c-wToVH+sXaSGkm/CtsW1+baFKS2Y\"",
       "evidence": "evidence/57fb90a562a2052308428132c76e939d4d4c4b73bfc29a2e913c6483a1b834e9.json.gz",
       "interval": 900,
       "inventory": {
@@ -358273,16 +358296,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-14T21:29:26.171108+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-29T16:03:36.469429+00:00",
+      "last_success_at": "2026-12-29T16:36:23.933523+00:00",
       "name": "Hugging Face · DeepSeek",
-      "next_check_at": "2026-12-29T16:18:36.469429+00:00",
+      "next_check_at": "2026-12-29T16:51:23.933523+00:00",
       "url": "https://huggingface.co/api/models?author=deepseek-ai&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-minimax": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-29T16:03:36.469429+00:00",
+      "checked_at": "2026-12-29T16:36:23.933523+00:00",
       "error": null,
-      "etag": "W/\"388d8-rEpH0PTF+drPC9+kHGkL6hcegBA\"",
+      "etag": "W/\"388d8-zr7MiHEs84Yl6fnWcX3TRnr1H/w\"",
       "evidence": "evidence/0c1284e4bb2763a982aabcf5236cde05c4aa2d7592492bacca0d45456b0e0183.json.gz",
       "interval": 900,
       "inventory": {
@@ -362962,16 +362985,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-11-24T10:21:50.241353+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-29T16:03:36.469429+00:00",
+      "last_success_at": "2026-12-29T16:36:23.933523+00:00",
       "name": "Hugging Face · MiniMax",
-      "next_check_at": "2026-12-29T16:18:36.469429+00:00",
+      "next_check_at": "2026-12-29T16:51:23.933523+00:00",
       "url": "https://huggingface.co/api/models?author=MiniMaxAI&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-mistral": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-29T16:03:36.469429+00:00",
+      "checked_at": "2026-12-29T16:36:23.933523+00:00",
       "error": null,
-      "etag": "W/\"2fa03-UgeTtWJ0C7pc18MgfBt6xs3lgPg\"",
+      "etag": "W/\"2fa03-OEU2MycbQft/IMYIAUn4XxUmB0o\"",
       "evidence": "evidence/8feda3393f70c7d1d9d001916b152a83da0ac06c76904873a37b6c4fad354dd2.json.gz",
       "interval": 900,
       "inventory": {
@@ -366686,16 +366709,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-21T09:45:34.477807+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-29T16:03:36.469429+00:00",
+      "last_success_at": "2026-12-29T16:36:23.933523+00:00",
       "name": "Hugging Face · Mistral",
-      "next_check_at": "2026-12-29T16:18:36.469429+00:00",
+      "next_check_at": "2026-12-29T16:51:23.933523+00:00",
       "url": "https://huggingface.co/api/models?author=mistralai&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-moonshot": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-29T16:03:36.469429+00:00",
+      "checked_at": "2026-12-29T16:36:23.933523+00:00",
       "error": null,
-      "etag": "W/\"1112a-4YsiFznfUnPOcuF+BOXQehDB7SM\"",
+      "etag": "W/\"1112a-JW65tMkp2Zbyu7sAwQFJZOjYDso\"",
       "evidence": "evidence/cbea7a318e1f4bf5acd81f17536c8f2924a1d717b7f154e5e466ec80841b3ef7.json.gz",
       "interval": 900,
       "inventory": {
@@ -368185,16 +368208,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-17T11:56:49.026251+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-29T16:03:36.469429+00:00",
+      "last_success_at": "2026-12-29T16:36:23.933523+00:00",
       "name": "Hugging Face · Moonshot",
-      "next_check_at": "2026-12-29T16:18:36.469429+00:00",
+      "next_check_at": "2026-12-29T16:51:23.933523+00:00",
       "url": "https://huggingface.co/api/models?author=moonshotai&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-qwen": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2026-12-29T16:03:36.469429+00:00",
+      "checked_at": "2026-12-29T16:36:23.933523+00:00",
       "error": null,
-      "etag": "W/\"37108-WCdHN4Nb2qGdxNM2QU6GpThYw2Q\"",
+      "etag": "W/\"37108-LpNaE8BpMVlFFF8SLN8UMsqD2E8\"",
       "evidence": "evidence/4df72b0f1589cf6fadf0c06ee94014d9a5f26e0923e0842a27531a8fcc960aa1.json.gz",
       "interval": 900,
       "inventory": {
@@ -384181,14 +384204,14 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-08T08:11:59.179081+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-29T16:03:36.469429+00:00",
+      "last_success_at": "2026-12-29T16:36:23.933523+00:00",
       "name": "Hugging Face · Qwen",
-      "next_check_at": "2026-12-29T16:18:36.469429+00:00",
+      "next_check_at": "2026-12-29T16:51:23.933523+00:00",
       "url": "https://huggingface.co/api/models?author=Qwen&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "models-dev": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-29T16:03:36.469429+00:00",
+      "checked_at": "2026-12-29T16:36:23.933523+00:00",
       "error": null,
       "etag": "\"97ad50abb514f7295f4e3450afb63a55\"",
       "evidence": "evidence/2e621b4b3fcee96e472874de1a64d0386ca8afca207a315b126aa835998c4cfa.json.gz",
@@ -388873,14 +388896,14 @@
       "kind": "models-dev",
       "last_changed_at": "2026-12-25T05:56:07.230879+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-29T16:03:36.469429+00:00",
+      "last_success_at": "2026-12-29T16:36:23.933523+00:00",
       "name": "models.dev · OpenCode",
-      "next_check_at": "2026-12-29T16:18:36.469429+00:00",
+      "next_check_at": "2026-12-29T16:51:23.933523+00:00",
       "url": "https://models.dev/api.json"
     },
     "openai-sdk": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-29T16:03:36.469429+00:00",
+      "checked_at": "2026-12-29T16:36:23.933523+00:00",
       "error": null,
       "etag": "\"6dde7c2a43fe8a7a84434cc0a76f0ae309fc646d\"",
       "evidence": "evidence/3c0a238a5fed0a39c8fbecd21a44e76e2c0b590374da40a64b69937fe54fb866.json.gz",
@@ -388992,14 +389015,14 @@
       "kind": "sdk",
       "last_changed_at": "2026-12-12T08:16:27.713098+00:00",
       "last_modified": "Sat, 12 Dec 2026 04:21:54 GMT",
-      "last_success_at": "2026-12-29T16:03:36.469429+00:00",
+      "last_success_at": "2026-12-29T16:36:23.933523+00:00",
       "name": "OpenAI SDK",
-      "next_check_at": "2026-12-29T16:18:36.469429+00:00",
+      "next_check_at": "2026-12-29T16:51:23.933523+00:00",
       "url": "https://api.github.com/repos/openai/openai-python/contents/src/openai/types/shared/chat_model.py?ref=main"
     },
     "openrouter": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2026-12-29T16:12:36.569414+00:00",
+      "checked_at": "2026-12-29T16:36:23.933523+00:00",
       "error": null,
       "etag": null,
       "evidence": "evidence/47bbb0e927b66ce72e0f5c37aa4d4162c460e6f577749582eb7cff33ea1104fc.json.gz",
@@ -410432,9 +410455,9 @@
       "kind": "openrouter",
       "last_changed_at": "2026-12-29T16:03:36.469429+00:00",
       "last_modified": null,
-      "last_success_at": "2026-12-29T16:12:36.569414+00:00",
+      "last_success_at": "2026-12-29T16:36:23.933523+00:00",
       "name": "OpenRouter · 文本输出",
-      "next_check_at": "2026-12-29T16:17:36.569414+00:00",
+      "next_check_at": "2026-12-29T16:41:23.933523+00:00",
       "url": "https://openrouter.ai/api/v1/models"
     }
   }
