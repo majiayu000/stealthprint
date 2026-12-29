@@ -19,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    config = json.loads((ROOT / "docs/issue9-template-inputs.json").read_text())
-    probes = json.loads((ROOT / "stealthprint/data/probes.json").read_text())
+    config = json.loads((ROOT / "docs/issue9-template-inputs.json").read_text(encoding="utf-8"))
+    probes = json.loads((ROOT / "stealthprint/data/probes.json").read_text(encoding="utf-8"))
     base = probes["base"]
     fixtures = {
         "base": [{"role": "user", "content": base}],
@@ -95,7 +95,7 @@ def main():
         results["models"].append(measured)
         print({v: {k: row.get("overhead", row["status"]) for k, row in rows.items()} for v, rows in measured["variants"].items()}, flush=True)
     output = ROOT / "docs/issue9-template-results.json"
-    output.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n")
+    output.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Saved", output, flush=True)
 
 
