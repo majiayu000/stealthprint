@@ -496,9 +496,16 @@ def refresh_monitor(directory, sources=SOURCES, now=None):
                 error.close()
         state["sources"][source["id"]] = status
     state["checked_at"] = observed_at
-    temporary = directory / "state.json.tmp"
+    while True:
+        temporary = directory / ("state.json." + uuid.uuid4().hex + ".tmp")
+        try:
+            stream = temporary.open("x", encoding="utf-8")
+        except FileExistsError:
+            continue
+        break
     try:
-        temporary.write_text(json.dumps(state, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        with stream:
+            stream.write(json.dumps(state, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
         temporary.replace(directory / "state.json")
     finally:
         temporary.unlink(missing_ok=True)
