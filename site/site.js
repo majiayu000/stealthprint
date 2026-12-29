@@ -1,7 +1,9 @@
+let activeCandidate = null;
 function selectCandidate(button, updateUrl = true) {
   const payload = JSON.parse(document.getElementById('probe-data').textContent);
   const candidate = payload[button.dataset.candidate];
   if (!candidate) return;
+  activeCandidate = button.dataset.candidate;
   document.querySelectorAll('[data-candidate]').forEach(item => {
     item.setAttribute('aria-pressed', String(item === button));
   });
@@ -95,9 +97,26 @@ function revealHash() {
 }
 window.addEventListener('hashchange', revealHash);
 
-const selectedCandidate = new URL(location.href).searchParams.get('candidate');
-const selectedButton = [...document.querySelectorAll('[data-candidate]')].find(button => button.dataset.candidate === selectedCandidate);
-if (selectedButton) selectCandidate(selectedButton, false);
+const caseButtons = [...document.querySelectorAll('[data-candidate]')];
+if (caseButtons.length) {
+  const selection = document.getElementById('probe-selection');
+  const initialSelection = selection.textContent;
+  function restoreCandidate() {
+    const name = new URL(location.href).searchParams.get('candidate');
+    if (name === activeCandidate) return;
+    const button = caseButtons.find(item => item.dataset.candidate === name);
+    if (button) {
+      selectCandidate(button, false);
+    } else if (activeCandidate !== null) {
+      activeCandidate = null;
+      caseButtons.forEach(item => item.setAttribute('aria-pressed', 'false'));
+      document.getElementById('probe-rows').replaceChildren();
+      selection.textContent = initialSelection;
+    }
+  }
+  window.addEventListener('popstate', restoreCandidate);
+  restoreCandidate();
+}
 revealHash();
 
 const updateSearch = document.getElementById('update-search');
