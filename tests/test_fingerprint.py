@@ -154,6 +154,15 @@ class ProfileMatchTests(unittest.TestCase):
         self.assertEqual(rows[0]["verdict"], "match")
         self.assertEqual(rows[1]["verdict"], "different")
 
+    def test_library_directory_with_brackets_is_literal(self):
+        with tempfile.TemporaryDirectory() as root:
+            for dirname, model in (("run[1]", "wanted"), ("run1", "decoy")):
+                directory = os.path.join(root, dirname)
+                os.mkdir(directory)
+                with open(os.path.join(directory, "profile.json"), "w", encoding="utf-8") as fh:
+                    json.dump({"model": model}, fh)
+            self.assertEqual(set(fp.load_library(os.path.join(root, "run[1]"))), {"wanted"})
+
     def test_library_roundtrip(self):
         with tempfile.TemporaryDirectory() as d:
             with open(os.path.join(d, "m.json"), "w") as fh:
