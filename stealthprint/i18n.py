@@ -135,9 +135,17 @@ def load_probes(path=None):
         path = os.path.join(os.path.dirname(__file__), "data", "probes.json")
     with open(path, encoding="utf-8") as stream:
         data = json.load(stream)
-    if "base" not in data or "probes" not in data:
+    if not isinstance(data, dict) or "base" not in data or "probes" not in data:
         raise ValueError("probe file must contain 'base' and 'probes'")
-    names = [item[0] for item in data["probes"]]
+    if not isinstance(data["base"], str):
+        raise ValueError("probe base must be a string")
+    probes = data["probes"]
+    if not isinstance(probes, list):
+        raise ValueError("probes must be a list of [name, text] pairs")
+    for i, item in enumerate(probes, 1):
+        if not isinstance(item, list) or len(item) != 2 or not isinstance(item[1], str):
+            raise ValueError(f"probe {i} must be a [name, text] pair with string text")
+    names = [item[0] for item in probes]
     if any(not isinstance(name, str) or not name for name in names):
         raise ValueError("probe names must be nonempty strings")
     if len(names) != len(set(names)) or "base" in names or not names:
