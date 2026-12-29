@@ -7,6 +7,7 @@ import http.client
 import json
 from pathlib import Path
 import sys
+import tempfile
 import urllib.request
 
 out = Path(sys.argv[1])
@@ -71,11 +72,18 @@ candidates = [
 ]
 # Vocabularies published as tiktoken files rather than tokenizer.json.
 TIKTOKEN_FILES = {'kimi-k2': 'tiktoken.model'}
+def replace_bytes(destination, data):
+    # Only remove files inside a staging directory created by this invocation.
+    with tempfile.TemporaryDirectory(dir=destination.parent) as staging:
+        pending = Path(staging) / 'pending'
+        pending.write_bytes(data)
+        pending.replace(destination)
+
+
 failed = []
 for repo, name in candidates:
     remote = TIKTOKEN_FILES.get(name, 'tokenizer.json')
     destination = out / (name + ('.tiktoken' if name in TIKTOKEN_FILES else '.json'))
-    temporary = out / (name + '.download')
     try:
         pin = pinned.get(name)
         source = sources.get(name) or pin
@@ -98,16 +106,12 @@ for repo, name in candidates:
         digest = hashlib.sha256(raw).hexdigest()
         if source and source['sha256'] != digest:
             raise ValueError('pinned candidate hash mismatch')
-        temporary.write_bytes(raw)
-        temporary.replace(destination)
+        replace_bytes(destination, raw)
         sources[name] = {'repo': repo, 'revision': revision, 'sha256': digest}
         if not pin:
             unpinned[name] = sources[name]
-        pending = out / 'sources.lock.tmp'
-        pending.write_text(json.dumps(sources, indent=2) + '\n')
-        pending.replace(manifest)
+        replace_bytes(manifest, (json.dumps(sources, indent=2) + '\n').encode('utf-8'))
     except (OSError, ValueError, KeyError, http.client.HTTPException) as error:
-        temporary.unlink(missing_ok=True)
         failed.append(name)
         print(f'FAILED {name}: {error}; existing candidate retained', file=sys.stderr)
 if committed and unpinned:
