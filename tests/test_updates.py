@@ -42,6 +42,34 @@ def hf_model(name):
     return {'id': name, 'sha': 'revision1', 'siblings': [{'rfilename': 'config.json'}]}
 
 
+class PaginationLinkTests(unittest.TestCase):
+    def test_next_relation_variants_preserve_page_two(self):
+        from stealthprint import updates
+
+        target = '?author=deepseek-ai&cursor=two,2'
+        revised = {**hf_model('org/b'), 'sha': 'r2'}
+        before = updates._normalize(HF, [hf_model('org/a'), hf_model('org/b')])
+        for attributes in ('rel=next', 'title="page, two; part B"; REL = "prev NEXT"'):
+            with self.subTest(attributes=attributes):
+                links = f'<?first>; rel=first; title="continue, later", <{target}>; {attributes}'
+                first = response([hf_model('org/a')], {'link': links})
+                with patch.object(updates, '_fetch', side_effect=[first, response([revised])]) as fetch:
+                    after, _, evidence = updates._collect(HF, {}, 0)
+                events = updates._events(HF, before, after, NOW.isoformat(), 'old', 'new', [])
+                self.assertEqual([(e['entity_id'], e['kind']) for e in events], [('org/b', 'changed')])
+                self.assertEqual([c.args[0] for c in fetch.call_args_list], [HF['url'], HF['url'].split('?')[0] + target])
+                self.assertEqual(len(evidence['responses']), 2)
+
+    def test_quoted_title_is_not_a_next_relation(self):
+        from stealthprint import updates
+
+        page = response([hf_model('org/a')], {'link': '<?first>; title="label; rel=next"; rel=first'})
+        with patch.object(updates, '_fetch', side_effect=[page]) as fetch:
+            after, _, _ = updates._collect(HF, {}, 0)
+        self.assertEqual(list(after), ['org/a'])
+        self.assertEqual(fetch.call_count, 1)
+
+
 class UpdateTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
