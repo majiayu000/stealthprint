@@ -275,6 +275,16 @@ def _next_link(header):
     return target
 
 
+def _unique_object(pairs):
+    """Reject ambiguous JSON before a later field can hide catalog evidence."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Source JSON contains a duplicate object member")
+        result[key] = value
+    return result
+
+
 def _collect(source, previous, deadline):
     request_headers = {}
     if source["kind"] != "huggingface":
@@ -297,7 +307,7 @@ def _collect(source, previous, deadline):
         if code != 200:
             raise ValueError("Unexpected source HTTP status: " + str(code))
         text = body.decode("utf-8")
-        data = json.loads(text)
+        data = json.loads(text, object_pairs_hook=_unique_object)
         responses.append({"url": url, "status": code, "headers": headers, "body": text})
         if source["kind"] == "gemini-build":
             inventory, envelope = _collect_gemini_build(data, previous, responses, deadline)

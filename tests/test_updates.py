@@ -70,6 +70,46 @@ class PaginationLinkTests(unittest.TestCase):
         self.assertEqual(fetch.call_count, 1)
 
 
+class AmbiguousCatalogTests(unittest.TestCase):
+    def test_duplicate_members_cannot_create_false_catalog_changes(self):
+        from stealthprint import updates
+
+        model_dev = next(s for s in SOURCES if s['kind'] == 'models-dev')
+        cases = [
+            (ROUTER, b'{"data":[{"id":"keep","name":"keep"},{"id":"old","name":"old"}],'
+                     b'"total_count":2,"data":[{"id":"keep","name":"keep"}],"total_count":1}'),
+            (ROUTER, b'{"data":[{"id":"old","id":"new","name":"new"}],"total_count":1}'),
+            (model_dev, b'{"opencode":{"models":{"same":{"name":"old"},"same":{"name":"new"}}}}'),
+            (FEED, b'{"items":[{"id":"story","title":"Story","url":"https://example.com/story",'
+                   b'"date_published":"2026-10-17T01:00:00Z","content_text":"report",'
+                   b'"tags":["leak"],"tags":["release"]}]}'),
+        ]
+        for source, body in cases:
+            with self.subTest(source=source['id'], body=body), \
+                    patch.object(updates, '_fetch', return_value=(200, {}, body)):
+                with self.assertRaisesRegex(ValueError, 'duplicate object member'):
+                    updates._collect(source, {}, 0)
+
+    def test_duplicate_member_on_later_page_fails_the_whole_collection(self):
+        from stealthprint import updates
+
+        page_one = response([hf_model('org/a')], {'link': '<?cursor=two>; rel=next'})
+        page_two = (200, {}, b'[{"id":"org/b","sha":"old","sha":"new","siblings":[]}]')
+        with patch.object(updates, '_fetch', side_effect=[page_one, page_two]) as fetch:
+            with self.assertRaisesRegex(ValueError, 'duplicate object member'):
+                updates._collect(HF, {}, 0)
+            self.assertEqual(fetch.call_count, 2)
+
+    def test_unique_member_catalog_and_repeated_keys_in_distinct_objects_still_work(self):
+        from stealthprint import updates
+
+        body = response(catalog('keep', 'old'))
+        with patch.object(updates, '_fetch', return_value=body):
+            inventory, _, evidence = updates._collect(ROUTER, {}, 0)
+        self.assertEqual(list(inventory), ['keep', 'old'])
+        self.assertEqual(evidence['responses'][0]['body'], body[2].decode())
+
+
 class UpdateTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
