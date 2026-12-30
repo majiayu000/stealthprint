@@ -8,22 +8,26 @@
 
 ## 安装
 
-需要 Python 3.9 及以上版本和 Git。在虚拟环境中从 GitHub 安装 [v0.2.0 源码](https://github.com/majiayu000/stealthprint/tree/v0.2.0)，然后查看命令帮助。
+需要 Python 3.9 及以上版本。在虚拟环境中从 [PyPI](https://pypi.org/project/stealthprint/) 安装，然后查看命令帮助。
 
 ```bash
-python -m pip install "stealthprint[all] @ git+https://github.com/majiayu000/stealthprint.git@v0.2.0"
+python -m pip install "stealthprint[all]"
 stealthprint --help
 ```
 
 这条命令会同时安装 tokenizers、tiktoken 和 Pillow。只需要基础包时，去掉 `[all]` 即可。想单独安装命令行工具，可改用以下任一命令。
 
 ```bash
-pipx install "stealthprint[all] @ git+https://github.com/majiayu000/stealthprint.git@v0.2.0"
+pipx install "stealthprint[all]"
 # 或
-uv tool install "stealthprint[all] @ git+https://github.com/majiayu000/stealthprint.git@v0.2.0"
+uv tool install "stealthprint[all]"
 ```
 
-以上命令直接读取 Git 标签，无需等待 stealthprint 发布到 PyPI 或在 GitHub 发行页上传 wheel。要试用尚未发布的改动，可将 `@v0.2.0` 换成 `@main`。
+要试用尚未发布的改动，可从 `main` 分支安装（需要 Git）：
+
+```bash
+python -m pip install "stealthprint[all] @ git+https://github.com/majiayu000/stealthprint.git@main"
+```
 
 如需 `fetch_tokenizers.sh`、`tokenizers.lock`、`fingerprints/` 指纹库或网站构建脚本，请克隆仓库。
 
