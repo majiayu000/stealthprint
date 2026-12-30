@@ -7,7 +7,6 @@ vocab candidates. Models whose /chat/completions fails fall back to /responses
 with the same retry budget (the Muse line only speaks the Responses API).
 """
 
-import contextlib
 import json
 import os
 import threading
@@ -63,8 +62,13 @@ class RequestBudget:
     def take(self):
         with self._lock, open(self.path + ".lock", "a") as lock:
             if fcntl:
-                with contextlib.suppress(OSError):  # a filesystem without flock: as on Windows
+                try:
                     fcntl.flock(lock, fcntl.LOCK_EX)
+                except OSError as error:
+                    raise BudgetExhausted(
+                        "cannot lock shared request budget %s; no request reserved: %s"
+                        % (self.path, error)
+                    ) from error
             self.spent = max(self.spent, self._saved())
             if self.spent >= self.limit:
                 raise BudgetExhausted("request budget of %d used up" % self.limit)
