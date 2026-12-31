@@ -575,8 +575,17 @@ def same_model_verdict(cmp):
 def load_library(path):
     lib = {}
     for f in sorted(glob.glob(os.path.join(glob.escape(os.fspath(path)), "*.json"))):
-        with open(f, encoding="utf-8") as fh:
-            prof = json.load(fh)
+        try:
+            with open(f, encoding="utf-8") as fh:
+                prof = json.load(fh)
+        except UnicodeDecodeError as error:
+            raise ValueError(f"library file {f} is not valid UTF-8: {error}") from error
+        except json.JSONDecodeError as error:
+            raise ValueError(f"library file {f} is not valid JSON: {error}") from error
+        except OSError as error:
+            raise ValueError(f"cannot read library file {f}: {error}") from error
+        if not isinstance(prof, dict):
+            raise ValueError(f"library file {f} must be a JSON object, got {type(prof).__name__}")
         lib[prof.get("model") or os.path.basename(f)[:-5]] = prof
     return lib
 

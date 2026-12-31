@@ -177,9 +177,26 @@ def main(argv=None):
             # Exit 4 means the comparison lacked evidence; a library that is not there compared nothing.
             sys.exit("no library directory at %s: pass --library a directory of profile JSON files "
                      "(fingerprints/ in the repository)" % args.library)
-        with open(args.profile_path, encoding="utf-8") as fh:
-            target = json.load(fh)
-        rows = fingerprint.match_profile(target, fingerprint.load_library(args.library))
+        try:
+            with open(args.profile_path, encoding="utf-8") as fh:
+                target = json.load(fh)
+        except FileNotFoundError:
+            sys.exit(f"profile file not found: {args.profile_path}")
+        except IsADirectoryError:
+            sys.exit(f"profile path is a directory, not a JSON file: {args.profile_path}")
+        except UnicodeDecodeError as error:
+            sys.exit(f"profile {args.profile_path} is not valid UTF-8: {error}")
+        except json.JSONDecodeError as error:
+            sys.exit(f"profile {args.profile_path} is not valid JSON: {error}")
+        except OSError as error:
+            sys.exit(f"cannot read profile {args.profile_path}: {error}")
+        if not isinstance(target, dict):
+            sys.exit(f"profile {args.profile_path} must be a JSON object, got {type(target).__name__}")
+        try:
+            library = fingerprint.load_library(args.library)
+        except ValueError as error:
+            sys.exit(str(error))
+        rows = fingerprint.match_profile(target, library)
         integrity = target.get("count_integrity")
         if not args.json:
             if fingerprint.counts_untrusted(target):
