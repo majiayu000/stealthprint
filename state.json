@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T15:17:35.270618+00:00",
+  "checked_at": "2027-01-01T21:44:00.421001+00:00",
   "events": [
     {
       "after": {
@@ -359970,12 +359970,386 @@
       "observed_at": "2027-01-01T15:17:35.270618+00:00",
       "published_at": null,
       "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "image",
+            "text",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Gemma"
+        },
+        "canonical_slug": "google/gemma-4-31b-it-20260402",
+        "context_length": 262144,
+        "expiration_date": null,
+        "name": "Google: Gemma 4 31B",
+        "pricing": {
+          "completion": "0.000000098",
+          "input_cache_read": "0.000000029",
+          "prompt": "0.000000059"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/google/gemma-4-31b-it"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "image",
+            "text",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Gemma"
+        },
+        "canonical_slug": "google/gemma-4-31b-it-20260402",
+        "context_length": 262144,
+        "expiration_date": null,
+        "name": "Google: Gemma 4 31B",
+        "pricing": {
+          "completion": "0.000000069",
+          "input_cache_read": "0.000000021",
+          "prompt": "0.000000041"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/google/gemma-4-31b-it"
+      },
+      "before_evidence": "evidence/3e260903a9aa5f5a1029c440b02634e190c2bf5550cc0ee0abe6bdc0cdb1e3b7.json.gz",
+      "entity_id": "google/gemma-4-31b-it",
+      "evidence": "evidence/304f2f6c8385aa6c17540fcc8ac5ad39fb2e61c56c54dfa475c4436880385e0a.json.gz",
+      "id": "8a28db0f821cfce20b10d269",
+      "kind": "changed",
+      "observed_at": "2027-01-01T21:44:00.421001+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Mistral"
+        },
+        "canonical_slug": "mistralai/mistral-5-flash-20261217",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "Mistral: Mistral 5 Flash",
+        "pricing": {
+          "completion": "0.00000048",
+          "input_cache_read": "0.00000002",
+          "prompt": "0.000000168"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logprobs",
+          "max_tokens",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/mistralai/mistral-5-flash"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Mistral"
+        },
+        "canonical_slug": "mistralai/mistral-5-flash-20261217",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "Mistral: Mistral 5 Flash",
+        "pricing": {
+          "completion": "0.00000024",
+          "input_cache_read": "0.00000001",
+          "prompt": "0.000000084"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logprobs",
+          "max_tokens",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/mistralai/mistral-5-flash"
+      },
+      "before_evidence": "evidence/3e260903a9aa5f5a1029c440b02634e190c2bf5550cc0ee0abe6bdc0cdb1e3b7.json.gz",
+      "entity_id": "mistralai/mistral-5-flash",
+      "evidence": "evidence/304f2f6c8385aa6c17540fcc8ac5ad39fb2e61c56c54dfa475c4436880385e0a.json.gz",
+      "id": "af7f37de5c17fdc1d0f5877c",
+      "kind": "changed",
+      "observed_at": "2027-01-01T21:44:00.421001+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Mistral"
+        },
+        "canonical_slug": "mistralai/mistral-5-nano-20261217",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "Mistral: Mistral 5 Nano",
+        "pricing": {
+          "completion": "0.00000024",
+          "input_cache_read": "0.00000001",
+          "prompt": "0.000000084"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logprobs",
+          "max_tokens",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/mistralai/mistral-5-nano"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Mistral"
+        },
+        "canonical_slug": "mistralai/mistral-5-nano-20261217",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "Mistral: Mistral 5 Nano",
+        "pricing": {
+          "completion": "0.00000012",
+          "input_cache_read": "0.000000005",
+          "prompt": "0.000000042"
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logprobs",
+          "max_tokens",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "top_logprobs",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/mistralai/mistral-5-nano"
+      },
+      "before_evidence": "evidence/3e260903a9aa5f5a1029c440b02634e190c2bf5550cc0ee0abe6bdc0cdb1e3b7.json.gz",
+      "entity_id": "mistralai/mistral-5-nano",
+      "evidence": "evidence/304f2f6c8385aa6c17540fcc8ac5ad39fb2e61c56c54dfa475c4436880385e0a.json.gz",
+      "id": "0c62bd15fdda09da4058eb58",
+      "kind": "changed",
+      "observed_at": "2027-01-01T21:44:00.421001+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
+    },
+    {
+      "after": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": "none",
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "river/river-1-base-20261231",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "River: River-1 Base",
+        "pricing": {
+          "completion": "0.0000025",
+          "input_cache_read": "0.00000005",
+          "prompt": "0.0000005"
+        },
+        "supported_parameters": [
+          "max_tokens",
+          "seed",
+          "stop",
+          "temperature",
+          "top_k",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/river/river-1-base"
+      },
+      "before": {
+        "alias_target": null,
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "instruct_type": "none",
+          "modality": "text->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "canonical_slug": "river/river-1-base-20261231",
+        "context_length": 1048576,
+        "expiration_date": null,
+        "name": "River: River-1 Base",
+        "pricing": {
+          "completion": "0.000005",
+          "input_cache_read": "0.0000001",
+          "prompt": "0.000001"
+        },
+        "supported_parameters": [
+          "max_tokens",
+          "seed",
+          "stop",
+          "temperature",
+          "top_k",
+          "top_p"
+        ],
+        "url": "https://openrouter.ai/river/river-1-base"
+      },
+      "before_evidence": "evidence/3e260903a9aa5f5a1029c440b02634e190c2bf5550cc0ee0abe6bdc0cdb1e3b7.json.gz",
+      "entity_id": "river/river-1-base",
+      "evidence": "evidence/304f2f6c8385aa6c17540fcc8ac5ad39fb2e61c56c54dfa475c4436880385e0a.json.gz",
+      "id": "baa537389c2943fce32f5fca",
+      "kind": "changed",
+      "observed_at": "2027-01-01T21:44:00.421001+00:00",
+      "published_at": null,
+      "source_id": "openrouter"
     }
   ],
   "sources": {
     "aitracker-catalog": {
       "baseline_at": "2026-10-19T22:29:44.347714+00:00",
-      "checked_at": "2027-01-01T15:17:35.270618+00:00",
+      "checked_at": "2027-01-01T21:44:00.421001+00:00",
       "error": null,
       "etag": "W/\"19a4c-HeNu24WzVevo+EFMSAJNPpx+mWo\"",
       "evidence": "evidence/6c7d8dfd4112afd15b67dacc5f1dfa687c1b77993431958f1ae7e531eeeb07df.json.gz",
@@ -362271,23 +362645,23 @@
       "kind": "tracker",
       "last_changed_at": "2027-01-01T00:00:12.785481+00:00",
       "last_modified": null,
-      "last_success_at": "2027-01-01T15:17:35.270618+00:00",
+      "last_success_at": "2027-01-01T21:44:00.421001+00:00",
       "name": "AI Tracker 目录",
-      "next_check_at": "2027-01-01T15:32:35.270618+00:00",
+      "next_check_at": "2027-01-01T21:59:00.421001+00:00",
       "url": "https://live.aitracker.bot/api/model-pages"
     },
     "aitracker-feed": {
-      "checked_at": "2027-01-01T15:17:35.270618+00:00",
+      "checked_at": "2027-01-01T21:44:00.421001+00:00",
       "error": "ValueError: Source has an empty or duplicate identifier",
       "interval": 300,
       "kind": "feed",
       "name": "AI Tracker 消息",
-      "next_check_at": "2027-01-01T15:22:35.270618+00:00",
+      "next_check_at": "2027-01-01T21:49:00.421001+00:00",
       "url": "https://live.aitracker.bot/feeds/all.json"
     },
     "anthropic-sdk": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2027-01-01T15:17:35.270618+00:00",
+      "checked_at": "2027-01-01T21:44:00.421001+00:00",
       "error": null,
       "etag": "\"c6d0c5a7ec39f7c60b92b987dec79be65e63673e\"",
       "evidence": "evidence/b9ce16a2dca938f9c1a4fab3a44369b91a560b4ac66617e643f68c2cee14ae5c.json.gz",
@@ -362327,9 +362701,9 @@
       "kind": "sdk",
       "last_changed_at": "2026-12-22T01:47:00.082099+00:00",
       "last_modified": "Mon, 21 Dec 2026 19:29:20 GMT",
-      "last_success_at": "2027-01-01T15:17:35.270618+00:00",
+      "last_success_at": "2027-01-01T21:44:00.421001+00:00",
       "name": "Anthropic SDK",
-      "next_check_at": "2027-01-01T15:32:35.270618+00:00",
+      "next_check_at": "2027-01-01T21:59:00.421001+00:00",
       "url": "https://api.github.com/repos/anthropics/anthropic-sdk-python/contents/src/anthropic/types/model.py?ref=main"
     },
     "gemini-cli-build": {
@@ -362340,7 +362714,7 @@
         "version": "0.74.1"
       },
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2027-01-01T15:17:35.270618+00:00",
+      "checked_at": "2027-01-01T21:44:00.421001+00:00",
       "error": null,
       "etag": null,
       "evidence": "evidence/34990d549efc87e793c5e23b41b96317609dfe08af05409c8711f8e946118196.json.gz",
@@ -362454,16 +362828,16 @@
       "kind": "gemini-build",
       "last_changed_at": "2026-10-28T06:21:39.408622+00:00",
       "last_modified": null,
-      "last_success_at": "2027-01-01T15:17:35.270618+00:00",
+      "last_success_at": "2027-01-01T21:44:00.421001+00:00",
       "name": "Gemini CLI · 公开构建",
-      "next_check_at": "2027-01-01T16:17:35.270618+00:00",
+      "next_check_at": "2027-01-01T22:44:00.421001+00:00",
       "url": "https://registry.npmjs.org/@google/gemini-cli-core/latest"
     },
     "huggingface-deepseek": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2027-01-01T15:17:35.270618+00:00",
+      "checked_at": "2027-01-01T21:44:00.421001+00:00",
       "error": null,
-      "etag": "W/\"45a77-/tIfKRgu0vkTEuvOSXOEJ92edvs\"",
+      "etag": "W/\"45a78-Z27E1mi4yZZlfmKkrCbdUEPyGZI\"",
       "evidence": "evidence/57fb90a562a2052308428132c76e939d4d4c4b73bfc29a2e913c6483a1b834e9.json.gz",
       "interval": 900,
       "inventory": {
@@ -368458,16 +368832,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-14T21:29:26.171108+00:00",
       "last_modified": null,
-      "last_success_at": "2027-01-01T15:17:35.270618+00:00",
+      "last_success_at": "2027-01-01T21:44:00.421001+00:00",
       "name": "Hugging Face · DeepSeek",
-      "next_check_at": "2027-01-01T15:32:35.270618+00:00",
+      "next_check_at": "2027-01-01T21:59:00.421001+00:00",
       "url": "https://huggingface.co/api/models?author=deepseek-ai&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-minimax": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2027-01-01T15:17:35.270618+00:00",
+      "checked_at": "2027-01-01T21:44:00.421001+00:00",
       "error": null,
-      "etag": "W/\"388d9-scwImg6EU9BGUBVB44fPgB32kGU\"",
+      "etag": "W/\"388d9-CSWtx1Y/yci5SqyMHkwAU8aFhsw\"",
       "evidence": "evidence/0c1284e4bb2763a982aabcf5236cde05c4aa2d7592492bacca0d45456b0e0183.json.gz",
       "interval": 900,
       "inventory": {
@@ -373147,16 +373521,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-11-24T10:21:50.241353+00:00",
       "last_modified": null,
-      "last_success_at": "2027-01-01T15:17:35.270618+00:00",
+      "last_success_at": "2027-01-01T21:44:00.421001+00:00",
       "name": "Hugging Face · MiniMax",
-      "next_check_at": "2027-01-01T15:32:35.270618+00:00",
+      "next_check_at": "2027-01-01T21:59:00.421001+00:00",
       "url": "https://huggingface.co/api/models?author=MiniMaxAI&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-mistral": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2027-01-01T15:17:35.270618+00:00",
+      "checked_at": "2027-01-01T21:44:00.421001+00:00",
       "error": null,
-      "etag": "W/\"2fa05-qqEpLymQQTJJIiMDyAeQWM2PwkM\"",
+      "etag": "W/\"2fa05-xk7x1O6MllbxAnq6XyhLzOAuuTM\"",
       "evidence": "evidence/8feda3393f70c7d1d9d001916b152a83da0ac06c76904873a37b6c4fad354dd2.json.gz",
       "interval": 900,
       "inventory": {
@@ -376871,16 +377245,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-21T09:45:34.477807+00:00",
       "last_modified": null,
-      "last_success_at": "2027-01-01T15:17:35.270618+00:00",
+      "last_success_at": "2027-01-01T21:44:00.421001+00:00",
       "name": "Hugging Face · Mistral",
-      "next_check_at": "2027-01-01T15:32:35.270618+00:00",
+      "next_check_at": "2027-01-01T21:59:00.421001+00:00",
       "url": "https://huggingface.co/api/models?author=mistralai&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-moonshot": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2027-01-01T15:17:35.270618+00:00",
+      "checked_at": "2027-01-01T21:44:00.421001+00:00",
       "error": null,
-      "etag": "W/\"11129-6nAqqH+UCYv7r725Pc/Shtu0KVw\"",
+      "etag": "W/\"11129-ZZWLRyWLd2v0w3KaQ3uOnez7xJE\"",
       "evidence": "evidence/cbea7a318e1f4bf5acd81f17536c8f2924a1d717b7f154e5e466ec80841b3ef7.json.gz",
       "interval": 900,
       "inventory": {
@@ -378370,16 +378744,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-17T11:56:49.026251+00:00",
       "last_modified": null,
-      "last_success_at": "2027-01-01T15:17:35.270618+00:00",
+      "last_success_at": "2027-01-01T21:44:00.421001+00:00",
       "name": "Hugging Face · Moonshot",
-      "next_check_at": "2027-01-01T15:32:35.270618+00:00",
+      "next_check_at": "2027-01-01T21:59:00.421001+00:00",
       "url": "https://huggingface.co/api/models?author=moonshotai&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "huggingface-qwen": {
       "baseline_at": "2026-10-28T06:21:39.408622+00:00",
-      "checked_at": "2027-01-01T15:17:35.270618+00:00",
+      "checked_at": "2027-01-01T21:44:00.421001+00:00",
       "error": null,
-      "etag": "W/\"37107-7P607Q3Z3xH2e0MawAY3sziAiRI\"",
+      "etag": "W/\"37107-8WaUfO77qMEXPfkC1Wgcapvf+G4\"",
       "evidence": "evidence/4df72b0f1589cf6fadf0c06ee94014d9a5f26e0923e0842a27531a8fcc960aa1.json.gz",
       "interval": 900,
       "inventory": {
@@ -394366,16 +394740,16 @@
       "kind": "huggingface",
       "last_changed_at": "2026-12-08T08:11:59.179081+00:00",
       "last_modified": null,
-      "last_success_at": "2027-01-01T15:17:35.270618+00:00",
+      "last_success_at": "2027-01-01T21:44:00.421001+00:00",
       "name": "Hugging Face · Qwen",
-      "next_check_at": "2027-01-01T15:32:35.270618+00:00",
+      "next_check_at": "2027-01-01T21:59:00.421001+00:00",
       "url": "https://huggingface.co/api/models?author=Qwen&sort=lastModified&direction=-1&limit=100&full=true"
     },
     "models-dev": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2027-01-01T15:17:35.270618+00:00",
+      "checked_at": "2027-01-01T21:44:00.421001+00:00",
       "error": null,
-      "etag": "\"399acc91b6808465d102b55527b62ada\"",
+      "etag": "\"06e60e44432fde1d9494a0b56acbb030\"",
       "evidence": "evidence/1efec3431fd637a5c8822d604e3ab82e97a67ee1f4be5a61ac1f28e9a27cb8cb.json.gz",
       "interval": 900,
       "inventory": {
@@ -399083,14 +399457,14 @@
       "kind": "models-dev",
       "last_changed_at": "2026-12-31T03:31:48.269378+00:00",
       "last_modified": null,
-      "last_success_at": "2027-01-01T15:17:35.270618+00:00",
+      "last_success_at": "2027-01-01T21:44:00.421001+00:00",
       "name": "models.dev · OpenCode",
-      "next_check_at": "2027-01-01T15:32:35.270618+00:00",
+      "next_check_at": "2027-01-01T21:59:00.421001+00:00",
       "url": "https://models.dev/api.json"
     },
     "openai-sdk": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2027-01-01T15:17:35.270618+00:00",
+      "checked_at": "2027-01-01T21:44:00.421001+00:00",
       "error": null,
       "etag": "\"6dde7c2a43fe8a7a84434cc0a76f0ae309fc646d\"",
       "evidence": "evidence/3c0a238a5fed0a39c8fbecd21a44e76e2c0b590374da40a64b69937fe54fb866.json.gz",
@@ -399202,17 +399576,17 @@
       "kind": "sdk",
       "last_changed_at": "2026-12-12T08:16:27.713098+00:00",
       "last_modified": "Sat, 12 Dec 2026 04:21:54 GMT",
-      "last_success_at": "2027-01-01T15:17:35.270618+00:00",
+      "last_success_at": "2027-01-01T21:44:00.421001+00:00",
       "name": "OpenAI SDK",
-      "next_check_at": "2027-01-01T15:32:35.270618+00:00",
+      "next_check_at": "2027-01-01T21:59:00.421001+00:00",
       "url": "https://api.github.com/repos/openai/openai-python/contents/src/openai/types/shared/chat_model.py?ref=main"
     },
     "openrouter": {
       "baseline_at": "2026-10-19T18:04:35.626127+00:00",
-      "checked_at": "2027-01-01T15:17:35.270618+00:00",
+      "checked_at": "2027-01-01T21:44:00.421001+00:00",
       "error": null,
       "etag": null,
-      "evidence": "evidence/3e260903a9aa5f5a1029c440b02634e190c2bf5550cc0ee0abe6bdc0cdb1e3b7.json.gz",
+      "evidence": "evidence/304f2f6c8385aa6c17540fcc8ac5ad39fb2e61c56c54dfa475c4436880385e0a.json.gz",
       "interval": 300,
       "inventory": {
         "aion-labs/aion-2.0": {
@@ -404977,9 +405351,9 @@
           "expiration_date": null,
           "name": "Google: Gemma 4 31B",
           "pricing": {
-            "completion": "0.000000069",
-            "input_cache_read": "0.000000021",
-            "prompt": "0.000000041"
+            "completion": "0.000000098",
+            "input_cache_read": "0.000000029",
+            "prompt": "0.000000059"
           },
           "supported_parameters": [
             "frequency_penalty",
@@ -406955,9 +407329,9 @@
           "expiration_date": null,
           "name": "Mistral: Mistral 5 Flash",
           "pricing": {
-            "completion": "0.00000024",
-            "input_cache_read": "0.00000001",
-            "prompt": "0.000000084"
+            "completion": "0.00000048",
+            "input_cache_read": "0.00000002",
+            "prompt": "0.000000168"
           },
           "supported_parameters": [
             "frequency_penalty",
@@ -406998,9 +407372,9 @@
           "expiration_date": null,
           "name": "Mistral: Mistral 5 Nano",
           "pricing": {
-            "completion": "0.00000012",
-            "input_cache_read": "0.000000005",
-            "prompt": "0.000000042"
+            "completion": "0.00000024",
+            "input_cache_read": "0.00000001",
+            "prompt": "0.000000084"
           },
           "supported_parameters": [
             "frequency_penalty",
@@ -416311,9 +416685,9 @@
           "expiration_date": null,
           "name": "River: River-1 Base",
           "pricing": {
-            "completion": "0.000005",
-            "input_cache_read": "0.0000001",
-            "prompt": "0.000001"
+            "completion": "0.0000025",
+            "input_cache_read": "0.00000005",
+            "prompt": "0.0000005"
           },
           "supported_parameters": [
             "max_tokens",
@@ -420784,11 +421158,11 @@
         }
       },
       "kind": "openrouter",
-      "last_changed_at": "2027-01-01T15:17:35.270618+00:00",
+      "last_changed_at": "2027-01-01T21:44:00.421001+00:00",
       "last_modified": null,
-      "last_success_at": "2027-01-01T15:17:35.270618+00:00",
+      "last_success_at": "2027-01-01T21:44:00.421001+00:00",
       "name": "OpenRouter · 文本输出",
-      "next_check_at": "2027-01-01T15:22:35.270618+00:00",
+      "next_check_at": "2027-01-01T21:49:00.421001+00:00",
       "url": "https://openrouter.ai/api/v1/models"
     }
   }
